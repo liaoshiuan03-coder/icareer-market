@@ -11,26 +11,32 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-famil
 .top{top:0;padding-top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pill{background:rgba(251,244,228,.94);border:2px solid #3a291c;border-radius:99px;padding:6px 14px;font-size:16px;text-decoration:none;color:#3a291c;min-height:44px;display:inline-flex;align-items:center}
 .bot{bottom:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
-/* 寶可夢風格的對話框 */
-.card{position:relative;background:#fbf4e4;border:3px solid #3a291c;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 #3a291c}
-.card b{font-size:20px;display:block;line-height:1.2}
+/* 下方名牌（名字、個性、收服狀態、拍照鈕） */
+.card{background:#fbf4e4;border:3px solid #3a291c;border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 #3a291c}
+.card b{font-size:19px;display:block;line-height:1.25}
 .card .tag{display:inline-block;font-size:12px;background:#3a291c;color:#fbf4e4;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
-.card .line{font-size:17px;line-height:1.45;min-height:50px;margin-top:4px}
-.card small{font-size:13px;color:#7a6450;display:block;margin-top:2px}
+.card small{font-size:13px;color:#7a6450;display:block;margin-top:3px}
 .card div.txt{flex:1;min-width:0}
-.next{position:absolute;right:92px;bottom:8px;font-size:12px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
 .shut{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid #3a291c;background:#b23a2a;color:#fff;font:inherit;font-size:15px;font-weight:700}
 .hint{text-align:center;color:#fff;text-shadow:0 1px 4px #000;font-size:17px;margin-bottom:10px}
+.tap{text-align:center;color:#fff;text-shadow:0 1px 4px #000;font-size:14px;margin-bottom:8px;display:none;animation:blink 1.2s steps(2) infinite}
+.found .tap{display:block}
+@keyframes blink{50%{opacity:.35}}
 .frame{position:fixed;z-index:15;left:50%;top:50%;width:min(62vw,300px);aspect-ratio:600/840;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.75);border-radius:12px;pointer-events:none}
 .found .frame{display:none}
+/* 吉祥物頭上的對話泡泡：位置由程式每一格畫面跟著吉祥物移動 */
+#bubble{position:fixed;left:0;top:0;z-index:17;max-width:min(70vw,280px);background:#fff;border:3px solid #3a291c;border-radius:18px;padding:9px 13px;font-size:17px;line-height:1.4;box-shadow:0 3px 0 #3a291c;transform:translate(-50%,-100%) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none;--tx:50%}
+#bubble.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+#bubble::after,#bubble::before{content:"";position:absolute;left:var(--tx);transform:translateX(-50%);border-style:solid}
+#bubble::before{bottom:-17px;border-width:16px 11px 0;border-color:#3a291c transparent transparent}
+#bubble::after{bottom:-11px;border-width:12px 8px 0;border-color:#fff transparent transparent}
 /* 發現角色時的白光 */
 #flash{position:fixed;inset:0;z-index:18;background:#fff;opacity:0;pointer-events:none}
 #flash.on{animation:flash .5s ease-out}
 @keyframes flash{0%{opacity:.85}100%{opacity:0}}
 /* 「野生的 XX 出現了！」橫幅 */
-#banner{position:fixed;left:50%;top:22%;z-index:19;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#b23a2a;color:#fff;border:3px solid #3a291c;border-radius:12px;padding:8px 16px;font-size:20px;font-weight:700;white-space:nowrap;pointer-events:none;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
-#banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#banner{position:fixed;left:50%;top:max(80px,calc(env(safe-area-inset-top) + 76px));z-index:19;transform:translateX(-50%) scale(.6);opacity:0;background:#b23a2a;color:#fff;border:3px solid #3a291c;border-radius:12px;padding:6px 14px;font-size:18px;font-weight:700;white-space:nowrap;pointer-events:none;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+#banner.on{opacity:1;transform:translateX(-50%) scale(1)}
 #load,#err{position:fixed;inset:0;z-index:30;background:#f3e7cf;display:grid;place-content:center;text-align:center;padding:24px;font-size:18px}
 #err{display:none}
 #err a{color:#b23a2a}
@@ -50,11 +56,12 @@ video{z-index:0!important}
 <div class="frame"></div>
 <div id="flash"></div>
 <div id="banner"></div>
+<div id="bubble"><span id="line"></span></div>
 <div class="ui top"><a class="pill" href="./">← 集章護照</a><span class="pill" id="cnt">對準攤位海報</span></div>
 <div class="ui bot"><div class="hint" id="hint">把整張攤位海報放進虛線框裡</div>
+  <div class="tap">點畫面跟牠說話</div>
   <div class="card" id="card" style="display:none">
-    <div class="txt"><b><span id="nm"></span><span class="tag" id="tag"></span></b><div class="line" id="line"></div><small id="st"></small></div>
-    <span class="next">點畫面跟牠說話 ▼</span>
+    <div class="txt"><b><span id="nm"></span><span class="tag" id="tag"></span></b><small id="st"></small></div>
     <button class="shut" id="snap" type="button">拍照</button>
   </div>
 </div>
@@ -69,22 +76,23 @@ video{z-index:0!important}
 <script>
 {
 /* ===== 每隻吉祥物的個性 =====
-   kind：牠平常怎麼動（hop 跳跳、sway 搖擺、wiggle 扭扭、squish 軟Q、float 飄浮）
+   kind：平常怎麼動（hop 跳跳、sway 搖擺、wiggle 扭扭、squish 軟Q、float 飄浮）
+   enter：出場方式（jump 從海報跳出來、spin 轉圈圈、flip 翻身、boing 彈簧彈出、grow 慢慢長出來）
    intro：剛出現時說的話；lines：點畫面時輪流說的話 */
 const P=[
- {id:'rev',name:'章魚燒「審查小丸」',booth:'審查部',type:'龜毛認真型',kind:'hop',
+ {id:'rev',name:'章魚燒「審查小丸」',booth:'審查部',type:'龜毛認真型',kind:'hop',enter:'jump',
   intro:'等等！先讓我審查一下你……嗯，格式正確，准你通過！',
   lines:['八隻腳，可以同時審八份文件。','錯字？在我面前藏不住的。','被我審過的東西，都很燙口喔！','這張海報的對齊……我給過。']},
- {id:'hr',name:'烤玉米「人資玉米仔」',booth:'人資部',type:'熱情暖心型',kind:'sway',
+ {id:'hr',name:'烤玉米「人資玉米仔」',booth:'人資部',type:'熱情暖心型',kind:'sway',enter:'spin',
   intro:'嗨嗨！你今天有喝水嗎？玉米仔超關心你的！',
   lines:['每一粒玉米，都是一位好同事！','有心事都可以跟我說，我「粒粒」在心。','工作累了記得伸展一下喔～','你笑起來比烤玉米還香！']},
- {id:'edu',name:'糖葫蘆「學習串串」',booth:'教育訓練部',type:'好奇好學型',kind:'wiggle',
+ {id:'edu',name:'糖葫蘆「學習串串」',booth:'教育訓練部',type:'好奇好學型',kind:'wiggle',enter:'flip',
   intro:'咦咦？你也是來學新東西的嗎？我們一起加油！',
   lines:['知識就像糖葫蘆，一顆一顆串起來！','考你：我身上有幾顆山楂？','外表甜甜的，內在可是很有料。','今天學到一件新事了嗎？']},
- {id:'plan',name:'刈包「企劃包包」',booth:'綜合企劃部',type:'點子爆發型',kind:'squish',
+ {id:'plan',name:'刈包「企劃包包」',booth:'綜合企劃部',type:'點子爆發型',kind:'squish',enter:'boing',
   intro:'我有個超棒的點子！……等等，我先寫進企劃書。',
   lines:['什麼都能包進來，這就是企劃！','KPI？交給我，我包了。','下一季的計畫我已經想好了（大概）。','腦力激盪中……噗咻！']},
- {id:'tree',name:'榕樹精靈「榕榕」',booth:'點心兌換處',type:'沉穩長輩型',kind:'float',
+ {id:'tree',name:'榕樹精靈「榕榕」',booth:'點心兌換處',type:'沉穩長輩型',kind:'float',enter:'grow',
   intro:'沙沙……年輕人，我在這裡等你很久了。',
   lines:['根扎得深，才長得高。慢慢來。','我看過很多人來來去去，你很特別。','集滿四章，就來找我換點心吧。','聽，那是風在幫你加油。']}
 ];
@@ -96,22 +104,38 @@ const tier=id=>{if(id==='tree'){if(n<4)return 0;let t=0;for(const k in S.stamps)
 const got=id=>id==='tree'?n>=4:!!S.stamps[id];
 document.getElementById('cnt').textContent='已集 '+n+' 章';
 
-/* 平常的動作（放在中間那層，不會和跳躍、彈出打架） */
+const SIZE=1.7;            /* 吉祥物大小：海報寬度的倍數 */
+const BASE='0 0.2 0.4';    /* 吉祥物站的位置（稍微浮在海報前面） */
+
+/* 平常的動作（中間那層） */
 const IDLE={
- hop:   'animation__idle="property: position; from: 0 0 0; to: 0 0.14 0; dir: alternate; loop: true; dur: 380; easing: easeOutQuad"',
+ hop:   'animation__idle="property: position; from: 0 0 0; to: 0 0.16 0; dir: alternate; loop: true; dur: 380; easing: easeOutQuad"',
  sway:  'animation__idle="property: rotation; from: 0 0 -9; to: 0 0 9; dir: alternate; loop: true; dur: 1100; easing: easeInOutSine"',
  wiggle:'animation__idle="property: rotation; from: 0 0 -14; to: 0 0 14; dir: alternate; loop: true; dur: 260; easing: easeInOutSine"',
  squish:'animation__idle="property: scale; from: 1.08 0.9 1; to: 0.93 1.08 1; dir: alternate; loop: true; dur: 520; easing: easeInOutSine"',
- float: 'animation__idle="property: position; from: 0 -0.05 0; to: 0 0.12 0; dir: alternate; loop: true; dur: 2200; easing: easeInOutSine"'
+ float: 'animation__idle="property: position; from: 0 -0.05 0; to: 0 0.14 0; dir: alternate; loop: true; dur: 2200; easing: easeInOutSine"'
+};
+/* 出場動作（外層，收到 pop 事件才播放） */
+const ENTER={
+ jump: `animation__e1="property: position; from: 0 -0.7 0.4; to: 0 1.1 0.4; dur: 380; easing: easeOutQuad; startEvents: pop"
+        animation__e2="property: position; from: 0 1.1 0.4; to: ${BASE}; dur: 600; delay: 380; easing: easeOutBounce; startEvents: pop"
+        animation__e3="property: scale; from: 0.3 0.3 0.3; to: 1 1 1; dur: 380; easing: easeOutQuad; startEvents: pop"`,
+ spin: `animation__e1="property: rotation; from: 0 0 -720; to: 0 0 0; dur: 1000; easing: easeOutCubic; startEvents: pop"
+        animation__e3="property: scale; from: 0.05 0.05 0.05; to: 1 1 1; dur: 700; easing: easeOutBack; startEvents: pop"`,
+ flip: `animation__e1="property: rotation; from: 0 -720 0; to: 0 0 0; dur: 1000; easing: easeOutCubic; startEvents: pop"
+        animation__e3="property: scale; from: 0.2 0.2 0.2; to: 1 1 1; dur: 600; easing: easeOutBack; startEvents: pop"`,
+ boing:`animation__e3="property: scale; from: 0.05 0.05 0.05; to: 1 1 1; dur: 1200; easing: easeOutElastic; startEvents: pop"`,
+ grow: `animation__e1="property: position; from: 0 -0.8 0.4; to: ${BASE}; dur: 1600; easing: easeOutSine; startEvents: pop"
+        animation__e3="property: scale; from: 0.01 0.01 0.01; to: 1 1 1; dur: 1600; easing: easeOutSine; startEvents: pop"`
 };
 
 const as=document.getElementById('as'),tg=document.getElementById('targets');
 const $=id=>document.getElementById(id);
-let cur=null,li=0,typer=null;
+let cur=null,curEl=null,li=0,typer=null;
 
 /* 打字機效果，一個字一個字跑出來 */
 function say(t){
-  clearInterval(typer);const el=$('line');el.textContent='';let i=0;
+  clearInterval(typer);const el=$('line');el.textContent='';let i=0;$('bubble').classList.add('on');
   typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(typer)},45);
 }
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
@@ -119,43 +143,62 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 P.forEach((p,i)=>{
   const im=document.createElement('img');im.id='c-'+p.id;im.src='img/'+p.id+'-'+tier(p.id)+'.png';im.crossOrigin='anonymous';as.appendChild(im);
   const e=document.createElement('a-entity');e.setAttribute('mindar-image-target','targetIndex: '+i);
-  /* 三層：外層負責「彈出」和「被點時跳一下」，中層是個性動作，內層是圖片
-     尺寸 1.4 ≈ 海報寬度的 1.4 倍，會從海報上冒出來 */
+  /* 三層：外層＝出場動作＋被點時跳一下；中層＝個性動作；內層＝圖片
+     .head 是頭頂上方的一個看不見的點，對話泡泡會跟著它走 */
   e.innerHTML=`
-  <a-ring radius-inner="0.55" radius-outer="0.62" position="0 0 0.05" color="#fff4c2" material="transparent: true; opacity: 0"
-    animation__burst="property: scale; from: 0.3 0.3 0.3; to: 2.2 2.2 2.2; dur: 650; easing: easeOutCubic; startEvents: burst"
+  <a-ring radius-inner="0.6" radius-outer="0.68" position="0 0.1 0.05" color="#fff4c2" material="transparent: true; opacity: 0"
+    animation__burst="property: scale; from: 0.3 0.3 0.3; to: 2.4 2.4 2.4; dur: 650; easing: easeOutCubic; startEvents: burst"
     animation__fade="property: material.opacity; from: 0.95; to: 0; dur: 650; easing: easeOutCubic; startEvents: burst"></a-ring>
-  <a-circle radius="0.5" position="0 -0.55 0.02" color="#3a291c" opacity="0.22" scale="1 0.25 1"></a-circle>
-  <a-entity class="jump" position="0 0.15 0.35"
-    animation__pop="property: scale; from: 0.1 0.1 0.1; to: 1 1 1; dur: 650; easing: easeOutElastic; startEvents: pop"
-    animation__spin="property: rotation; from: 0 0 -360; to: 0 0 0; dur: 600; easing: easeOutCubic; startEvents: pop"
-    animation__jump="property: position; from: 0 0.15 0.35; to: 0 0.55 0.35; dur: 220; dir: alternate; loop: 2; easing: easeOutQuad; startEvents: jump">
+  <a-circle radius="0.55" position="0 -0.62 0.02" color="#3a291c" opacity="0.22" scale="1 0.25 1"></a-circle>
+  <a-entity class="jump" position="${BASE}" scale="0.01 0.01 0.01" ${ENTER[p.enter]}
+    animation__jump="property: position; from: ${BASE}; to: 0 0.6 0.4; dur: 220; dir: alternate; loop: 2; easing: easeOutQuad; startEvents: jump">
+    <a-entity class="head" position="0 ${(SIZE/2+0.05).toFixed(2)} 0"></a-entity>
     <a-entity ${IDLE[p.kind]}>
-      <a-image src="#c-${p.id}" width="1.4" height="1.4" transparent="true"></a-image>
+      <a-image src="#c-${p.id}" width="${SIZE}" height="${SIZE}" transparent="true"></a-image>
     </a-entity>
   </a-entity>`;
   e.addEventListener('targetFound',()=>{
-    cur=p;li=0;
+    cur=p;curEl=e;li=0;
     document.body.classList.add('found');$('hint').style.display='none';
     $('card').style.display='flex';$('nm').textContent=p.name;$('tag').textContent=p.type;
     $('st').textContent=got(p.id)?'已收服・'+TN[tier(p.id)]:(p.id==='tree'?'集滿 4 章就能收服榕榕':'到'+p.booth+'玩遊戲、蓋章就能收服牠');
-    /* 出場：白光 + 橫幅 + 光圈 + 旋轉彈出 + 震動 */
+    /* 出場：白光＋橫幅＋光圈＋各自的出場動作＋震動 */
     $('flash').classList.remove('on');void $('flash').offsetWidth;$('flash').classList.add('on');
     const b=$('banner');b.textContent=(got(p.id)?'你的夥伴 ':'野生的 ')+p.name.replace(/「.*」/,'')+(got(p.id)?' 來打招呼了！':' 出現了！');
     b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1800);
     e.querySelector('a-ring').emit('burst');e.querySelector('.jump').emit('pop');
     buzz([40,60,40]);
-    say(p.intro);
+    /* 等出場動作差不多結束再開口 */
+    clearTimeout(e._say);$('bubble').classList.remove('on');e._say=setTimeout(()=>{if(cur===p)say(p.intro)},p.enter==='grow'?1300:800);
   });
-  e.addEventListener('targetLost',()=>{cur=null;clearInterval(typer);document.body.classList.remove('found');$('hint').style.display='';$('card').style.display='none';$('banner').classList.remove('on')});
+  e.addEventListener('targetLost',()=>{
+    cur=null;curEl=null;clearInterval(typer);clearTimeout(e._say);
+    const j=e.querySelector('.jump');j.setAttribute('scale','0.01 0.01 0.01');j.setAttribute('position',BASE);j.setAttribute('rotation','0 0 0');
+    document.body.classList.remove('found');$('hint').style.display='';$('card').style.display='none';$('banner').classList.remove('on');$('bubble').classList.remove('on');
+  });
   tg.appendChild(e);
 });
+
+/* 每一格畫面：把吉祥物頭頂的位置換算成螢幕座標，讓泡泡跟著牠 */
+const V=new AFRAME.THREE.Vector3();
+function place(){
+  requestAnimationFrame(place);
+  const bub=$('bubble');if(!curEl||!sc.camera)return;
+  curEl.querySelector('.head').object3D.getWorldPosition(V);V.project(sc.camera);
+  const r=sc.canvas.getBoundingClientRect();
+  let x=r.left+(V.x+1)/2*r.width,y=r.top+(1-V.y)/2*r.height;
+  const bw=bub.offsetWidth,bh=bub.offsetHeight,W=innerWidth;
+  const top=bh+96;                       /* 不要蓋到上方按鈕和橫幅 */
+  const cx=Math.min(Math.max(x,bw/2+10),W-bw/2-10);
+  const cy=Math.min(Math.max(y,top),innerHeight-180);
+  bub.style.left=cx+'px';bub.style.top=cy+'px';
+  bub.style.setProperty('--tx',Math.min(Math.max(bw/2+(x-cx),22),bw-22)+'px');  /* 尾巴指向吉祥物 */
+}
 
 /* 點畫面任何地方（按鈕除外）：角色跳一下，說下一句話 */
 document.addEventListener('click',ev=>{
   if(!cur||ev.target.closest('button,a,#shot'))return;
-  const ent=document.querySelectorAll('#targets > a-entity')[P.indexOf(cur)];
-  ent&&ent.querySelector('.jump').emit('jump');
+  curEl.querySelector('.jump').emit('jump');
   buzz(25);
   say(cur.lines[li++%cur.lines.length]);
 });
@@ -163,18 +206,37 @@ document.addEventListener('click',ev=>{
 const sc=document.getElementById('sc');
 const fail=m=>{$('load').style.display='none';$('err').style.display='grid';if(m)$('emsg').textContent=m};
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)fail('這個瀏覽器不支援網頁相機。請用 Safari 或 Chrome 開啟，或回集章護照改用「拍照合照」。');
-sc.addEventListener('arReady',()=>{$('load').style.display='none';document.querySelectorAll('video').forEach(v=>{v.setAttribute('playsinline','');v.muted=true;v.style.zIndex='0';v.play&&v.play().catch(()=>{})})});
+sc.addEventListener('arReady',()=>{$('load').style.display='none';document.querySelectorAll('video').forEach(v=>{v.setAttribute('playsinline','');v.muted=true;v.style.zIndex='0';v.play&&v.play().catch(()=>{})});place()});
 sc.addEventListener('arError',()=>fail());
+
+/* 在照片上畫圓角框 */
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+
 $('snap').onclick=()=>{
   const v=document.querySelector('video'),gl=sc.canvas;if(!v||!gl)return;
   const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.scale(d,d);
-  x.drawImage(v,parseFloat(v.style.left)||0,parseFloat(v.style.top)||0,parseFloat(v.style.width)||W,parseFloat(v.style.height)||H);
-  sc.renderer.render(sc.object3D,sc.camera);x.drawImage(gl,0,0,W,H);
-  /* 合照下方加上角色說的話 */
-  const said=$('line').textContent;
-  x.fillStyle='rgba(251,244,228,.92)';x.fillRect(0,H-64,W,64);x.fillStyle='#3a291c';x.textBaseline='middle';
-  x.font='700 17px "LXGW WenKai TC",sans-serif';x.fillText('iCareer 職涯生活節・'+$('nm').textContent,12,H-44);
-  x.font='15px "LXGW WenKai TC",sans-serif';x.fillText('「'+(said.length>24?said.slice(0,24)+'…':said)+'」',12,H-20);
+  /* 相機畫面和 3D 畫布都照它們在螢幕上的真實位置和大小畫，吉祥物才不會被縮小 */
+  const vr=v.getBoundingClientRect();x.drawImage(v,vr.left,vr.top,vr.width,vr.height);
+  sc.renderer.render(sc.object3D,sc.camera);
+  const gr=gl.getBoundingClientRect();x.drawImage(gl,gr.left,gr.top,gr.width,gr.height);
+  /* 把對話泡泡也畫進照片 */
+  const bub=$('bubble'),said=$('line').textContent;
+  if(said&&bub.classList.contains('on')){
+    const br=bub.getBoundingClientRect();
+    x.fillStyle='#3a291c';rr(x,br.left,br.top+3,br.width,br.height,18);x.fill();
+    x.fillStyle='#fff';x.strokeStyle='#3a291c';x.lineWidth=3;rr(x,br.left+1.5,br.top+1.5,br.width-3,br.height-3,17);x.fill();x.stroke();
+    const tx=br.left+parseFloat(getComputedStyle(bub).getPropertyValue('--tx'));
+    x.beginPath();x.moveTo(tx-10,br.top+br.height-3);x.lineTo(tx,br.top+br.height+14);x.lineTo(tx+10,br.top+br.height-3);x.closePath();x.fill();
+    x.beginPath();x.moveTo(tx-10,br.top+br.height-1.5);x.lineTo(tx,br.top+br.height+14);x.lineTo(tx+10,br.top+br.height-1.5);x.stroke();
+    x.fillStyle='#fff';x.fillRect(tx-8,br.top+br.height-6,16,5);
+    x.fillStyle='#3a291c';x.font='17px "LXGW WenKai TC",sans-serif';x.textBaseline='top';
+    const maxW=br.width-26;let row='',yy=br.top+10;
+    for(const ch of said){if(x.measureText(row+ch).width>maxW){x.fillText(row,br.left+13,yy);row=ch;yy+=24}else row+=ch}
+    x.fillText(row,br.left+13,yy);
+  }
+  /* 下方活動名稱 */
+  x.fillStyle='rgba(251,244,228,.92)';x.fillRect(0,H-40,W,40);x.fillStyle='#3a291c';x.textBaseline='middle';
+  x.font='700 17px "LXGW WenKai TC",sans-serif';x.fillText('iCareer 職涯生活節・'+$('nm').textContent,12,H-20);
   try{$('simg').src=cv.toDataURL('image/jpeg',.9);$('shot').style.display='flex'}catch(e){}
 };
 $('sclose').onclick=()=>{$('shot').style.display='none'};
