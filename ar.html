@@ -6,7 +6,7 @@
 <title>iCareer AR 鏡頭</title>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"LXGW WenKai TC","PingFang TC","Noto Sans TC",sans-serif;color:#3a291c}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:"LXGW WenKai TC","PingFang TC","Noto Sans TC",sans-serif;color:#3a291c}
 .ui{position:fixed;left:0;right:0;z-index:20;padding:12px max(12px,env(safe-area-inset-left)) 12px max(12px,env(safe-area-inset-right))}
 .top{top:0;padding-top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pill{background:rgba(251,244,228,.94);border:2px solid #3a291c;border-radius:99px;padding:6px 14px;font-size:16px;text-decoration:none;color:#3a291c;min-height:44px;display:inline-flex;align-items:center}
@@ -38,7 +38,7 @@ button.pill{font:inherit;cursor:pointer}
 <div class="ui bot"><div class="hint" id="hint">把整張攤位海報放進虛線框裡</div><div class="card" id="card" style="display:none"><div><b id="nm"></b><small id="st"></small></div><button class="shut" id="snap" type="button">拍照</button></div></div>
 <div id="shot"><img id="simg" alt="AR 合照"><p>長按照片即可儲存</p><button class="pill" id="sclose" type="button">繼續掃描</button></div>
 
-<a-scene id="sc" mindar-image="imageTargetSrc: targets.mind; maxTrack: 1; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001" color-space="sRGB" renderer="colorManagement: true; preserveDrawingBuffer: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+<a-scene id="sc" background="transparent: true" mindar-image="imageTargetSrc: targets.mind; maxTrack: 1; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001" color-space="sRGB" renderer="colorManagement: true; preserveDrawingBuffer: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
   <a-assets id="as"></a-assets>
   <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
   <a-entity id="targets"></a-entity>
