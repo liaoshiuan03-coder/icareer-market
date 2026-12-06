@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="live-ar" content="1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iCareer 集章護照</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, nostalgic temple-square fair, hand-made and friendly
+   IDEA a paper stamp passport from a market under the old banyan tree
+   PICTURE watercolour banyan, temple roof, lantern strings and two stalls
+   COLOUR paper ground, brown ink, temple red, banyan green, lantern gold, indigo
+   TYPE LXGW WenKai TC (hand-written kai) for everything
+   LAYOUT one phone column: title, scene, booth grid, rewards; sheets slide up for games */
+:root{color-scheme:light;--bg:#f3e7cf;--paper:#fbf4e4;--ink:#3a291c;--mute:#7a6450;--red:#b23a2a;--green:#4d7247;--gold:#d79b2e;--blue:#3d6a8a;--line:#3a291c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(circle at 20% 10%,#f8eed9 0,transparent 40%) fixed;color:var(--ink);font:17px/1.6 "LXGW WenKai TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding-bottom:40px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 10px}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:var(--mute)}
+.cnt{flex:none;text-align:center;border:2px solid var(--red);color:var(--red);border-radius:50%;width:74px;height:74px;display:grid;place-content:center;transform:rotate(-8deg);line-height:1}
+.cnt b{font-size:30px}.cnt span{font-size:13px}
+.scene{position:relative;aspect-ratio:400/220;max-height:46vh;width:100%;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.band{padding:18px 16px 4px}
+h2{font-size:24px;margin:0 0 2px}
+.sub{margin:0 0 12px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.booth{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:14px 6px 16px 8px/8px 16px 6px 14px;padding:24px 8px 10px;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.booth::before,.sh-aw{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--c,#b9a68c) 0 14px,#f7ecd6 14px 28px)}
+.booth b{font-size:18px;line-height:1.2}
+.booth small{font-size:13px;color:var(--mute)}
+.no{position:absolute;top:16px;left:8px;font-size:13px;color:var(--mute)}
+.booth.off{border-style:dashed;opacity:.62;--c:#cdbb9f}
+.booth .stamp{position:absolute;right:-6px;bottom:-6px;width:58px;color:var(--red);opacity:.88;transform:rotate(var(--r))}
+.booth:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cp{position:relative;border:2px dashed var(--line);background:var(--paper);border-radius:10px;padding:14px 12px;text-align:left;min-height:120px}
+.cp b{display:block;font-size:20px;line-height:1.2}
+.cp small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.cp .tag{display:inline-block;margin-top:10px;font-size:14px;padding:2px 10px;border-radius:99px;background:#e6d6b8}
+.cp.ready{border-style:solid;border-color:var(--red)}
+.cp.ready .tag{background:var(--red);color:#fff}
+.cp.used{opacity:.6}
+.note{font-size:15px;color:var(--mute)}
+.note summary{cursor:pointer;color:var(--ink);font-size:17px;min-height:44px;display:flex;align-items:center}
+.note li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px 4px 12px 4px;border:2px solid var(--line);background:var(--red);color:#fff;font-size:18px;font-weight:700}
+.btn.alt{background:var(--paper);color:var(--ink);font-weight:400}
+.btn.sm{min-height:44px;font-size:15px;padding:6px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.modal{position:fixed;inset:0;background:rgba(58,41,28,.45);display:flex;justify-content:center;align-items:flex-end;z-index:9}
+.modal[hidden]{display:none}
+.sheet{position:relative;width:100%;max-width:560px;max-height:94%;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:34px 18px 28px;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh-aw{height:18px;border-radius:18px 18px 0 0}
+.x{position:absolute;top:22px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px}
+.sheet h3{font-size:28px;line-height:1.1;margin:6px 0 6px}
+.sheet h4{font-size:18px;margin:18px 0 6px}
+.kicker{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px;background:#fff8ea}
+.ask{counter-reset:a;list-style:none;padding:0;margin:0}
+.ask li{counter-increment:a;position:relative;padding:8px 10px 8px 40px;margin:6px 0;background:#f4e6c9;border-radius:8px}
+.ask li::before{content:counter(a);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;display:grid;place-content:center}
+.flag{display:inline-block;font-size:13px;background:#efe0bf;border-radius:6px;padding:1px 8px;color:var(--mute)}
+.code{display:flex;gap:10px;align-items:center;margin-top:8px}
+.code input{width:9em;font:inherit;font-size:24px;letter-spacing:.3em;text-align:center;padding:6px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.msg{min-height:1.6em;color:var(--red);font-size:15px;margin-top:6px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tb{flex:1;height:14px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.tb i{display:block;height:100%;width:100%;background:var(--c)}
+.gh span{white-space:nowrap;font-size:15px}
+.gq{margin:0 0 10px;font-size:16px}
+.form{display:grid;gap:6px;border:2px solid var(--line);border-radius:6px;padding:8px;background:#fff}
+.fr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 8px;text-align:left;border:0;border-bottom:1px dashed #cdb998;background:none;padding:8px 4px;min-height:44px}
+.fr span{color:var(--mute);font-size:15px}
+.fr em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--red)}
+.fr em:empty{display:none}
+.fr.ok{background:#fbe3dc;outline:2px solid var(--red);border-radius:6px}
+.fr.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.card{margin:6px auto 14px;max-width:300px;min-height:110px;display:grid;place-content:center;text-align:center;font-size:24px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px;transform:rotate(-1.5deg)}
+.card small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.card.good{background:#e3eedc}.card.bad{background:#fbe3dc}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts .btn{background:#fff8ea;color:var(--ink);font-weight:400;font-size:17px}
+.slots{display:grid;gap:6px;margin-bottom:12px}
+.slot{display:flex;gap:10px;align-items:center;min-height:42px;border:2px dashed #c3ad8a;border-radius:8px;padding:4px 10px;color:var(--mute)}
+.slot.fill{border-style:solid;border-color:var(--c);color:var(--ink);background:#fff}
+.slot i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-content:center;font-size:14px;flex:none}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool .btn{background:#fff;color:var(--ink);font-weight:400;font-size:16px}
+.pool .btn.no{animation:sh .35s;background:#fbe3dc}
+.arena{position:relative;height:330px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(#f6ecd6,#eadbbb);touch-action:none;user-select:none}
+.fall{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);background:#e3eedc}
+.fall.b{background:#fbe3dc}
+.bk{position:absolute;bottom:8px;left:0;width:96px;height:34px;border:2px solid var(--line);border-top:0;border-radius:0 0 30px 30px;background:var(--c);color:#fff;font-size:13px;display:grid;place-content:center}
+.bk.hit{filter:brightness(1.25)}.bk.ouch{background:#8a2a1e}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px;color:var(--mute)}
+.res{text-align:center}
+.stars{font-size:44px;color:var(--gold);letter-spacing:.1em}
+.big{display:block;width:180px;margin:10px auto;color:var(--red);transform:rotate(-10deg);animation:pr .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pr{from{transform:scale(2.2) rotate(0);opacity:0}}
+.ticket{border:2px solid var(--line);border-radius:12px;background:#fff8ea;padding:18px;text-align:center;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket b{font-size:30px;line-height:1.15;display:block}
+.hold{position:relative;overflow:hidden;width:100%;margin-top:16px}
+.hold::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);transition:width 0s}
+.hold.on::after{width:100%;transition:width 1.5s linear}
+.hold span{position:relative}
+.pals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pal{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 2px 4px;text-align:center;font-size:13px;line-height:1.25;min-height:44px}
+.pal svg{display:block;width:100%;aspect-ratio:1}
+.pal.lock svg{filter:brightness(0);opacity:.14}
+.pal.lock{border-style:dashed;cursor:default}
+.hero{display:block;width:min(240px,70%);margin:0 auto;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.tier{display:inline-block;font-size:14px;padding:1px 10px;border-radius:99px;background:#efe0bf}
+.tier.t1{background:#fbe8b8}.tier.t2{background:var(--gold);color:#fff}
+.vers{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.vers div{width:70px;text-align:center;font-size:13px;color:var(--mute)}
+.vers svg{width:100%}
+.vers .no svg{filter:grayscale(1);opacity:.35}
+.mini{display:flex;align-items:center;gap:12px;justify-content:center}
+.mini .stamp{width:64px;color:var(--red);transform:rotate(-10deg)}
+.shot{display:block;width:100%;border:2px solid var(--line);border-radius:10px;margin-top:12px;touch-action:manipulation}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+@media(prefers-reduced-motion:reduce){.sheet,.big,.fr.no,.pool .btn.no,.hero{animation:none}}
+@media(max-width:380px){.grid{gap:8px}.booth b{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div><h1>iCareer 職涯生活節</h1><p>榕樹下職人市集・集章護照</p></div>
+  <div class="cnt" aria-label="已集章數"><b id="cnt">0</b><span>/ 4 章</span></div>
+</header>
+
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf96"/><stop offset="1" stop-color="#f5e6c8"/></linearGradient>
+  <radialGradient id="lf" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#8fae6c"/><stop offset="1" stop-color="#3e6440"/></radialGradient>
+  <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#8a6342"/><stop offset="1" stop-color="#5e4129"/></linearGradient>
+  <pattern id="st" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="#c0402c"/><rect x="7" width="7" height="10" fill="#f6e7c8"/></pattern>
+  <pattern id="st2" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="#3d6a8a"/><rect x="7" width="7" height="10" fill="#f6e7c8"/></pattern>
+  <g id="lan"><line x1="0" y1="-5" x2="0" y2="0" stroke="#5a3b26"/><ellipse cx="0" cy="7" rx="5.5" ry="7" fill="#c8432e"/><ellipse cx="-1.6" cy="5" rx="1.6" ry="3.5" fill="#e6735a"/><rect x="-3" y="-1" width="6" height="2" fill="#e2b04a"/><rect x="-3" y="13" width="6" height="2" fill="#e2b04a"/></g>
+</defs>
+<rect width="400" height="220" fill="url(#sky)"/>
+<g filter="url(#wc)">
+  <g opacity=".55"><rect x="248" y="112" width="120" height="70" fill="#d8a487"/><path d="M226 116 Q262 108 308 98 Q352 108 388 116 Q396 104 402 96 L400 112 Q372 122 308 118 Q246 122 214 112 L210 98 Q216 106 226 116Z" fill="#b8604a"/><rect x="292" y="132" width="32" height="50" fill="#9a4a36"/></g>
+  <g opacity=".5"><rect x="0" y="128" width="70" height="60" fill="#d7b28c"/><path d="M-6 130 L76 130 L66 118 L4 118Z" fill="#a86a4c"/></g>
+  <path d="M0 192 Q200 180 400 194 L400 220 L0 220Z" fill="#d6b484"/>
+  <path d="M150 206 Q164 158 176 128 Q170 108 158 98 L184 102 Q195 116 200 124 Q210 106 226 96 L240 102 Q222 120 218 142 Q220 182 238 206Z" fill="url(#tr)"/>
+  <g stroke="#6b4a30" stroke-width="1.3" opacity=".75" fill="none"><path d="M128 84 Q130 120 126 150"/><path d="M140 88 Q143 120 140 140"/><path d="M262 86 Q260 118 264 146"/><path d="M274 80 Q276 110 272 128"/><path d="M250 90 Q248 112 252 124"/></g>
+  <g fill="url(#lf)"><circle cx="200" cy="44" r="52"/><circle cx="140" cy="62" r="40"/><circle cx="262" cy="60" r="42"/><circle cx="105" cy="78" r="28"/><circle cx="298" cy="80" r="28"/><circle cx="172" cy="84" r="30"/><circle cx="232" cy="86" r="30"/><circle cx="200" cy="8" r="40"/></g>
+  <g fill="#a9c47f" opacity=".5"><circle cx="180" cy="24" r="16"/><circle cx="128" cy="52" r="12"/><circle cx="246" cy="42" r="14"/></g>
+  <g><path d="M14 150 L104 150 L96 134 L22 134Z" fill="url(#st)"/><g fill="#c0402c"><circle cx="20" cy="151" r="4"/><circle cx="38" cy="151" r="4"/><circle cx="56" cy="151" r="4"/><circle cx="74" cy="151" r="4"/><circle cx="92" cy="151" r="4"/></g><rect x="18" y="152" width="3" height="40" fill="#5a3b26"/><rect x="97" y="152" width="3" height="40" fill="#5a3b26"/><rect x="12" y="172" width="94" height="22" fill="#a7744b"/><rect x="12" y="172" width="94" height="4" fill="#c99366"/><g fill="#f6e7c8" stroke="#5a3b26" stroke-width=".8"><rect x="30" y="162" width="9" height="11"/><rect x="44" y="162" width="9" height="11"/><rect x="58" y="162" width="9" height="11"/></g><g fill="#d79b2e"><rect x="31" y="166" width="7" height="6"/><rect x="45" y="166" width="7" height="6" fill="#7a4a2a"/><rect x="59" y="166" width="7" height="6" fill="#9fbf6a"/></g></g>
+  <g><path d="M292 152 L388 152 L380 136 L300 136Z" fill="url(#st2)"/><g fill="#3d6a8a"><circle cx="298" cy="153" r="4"/><circle cx="316" cy="153" r="4"/><circle cx="334" cy="153" r="4"/><circle cx="352" cy="153" r="4"/><circle cx="370" cy="153" r="4"/><circle cx="386" cy="153" r="4"/></g><rect x="296" y="154" width="3" height="40" fill="#5a3b26"/><rect x="381" y="154" width="3" height="40" fill="#5a3b26"/><rect x="290" y="174" width="98" height="22" fill="#a7744b"/><rect x="290" y="174" width="98" height="4" fill="#c99366"/><g fill="#e3a845" stroke="#7a4a2a" stroke-width=".8"><circle cx="318" cy="168" r="5"/><circle cx="330" cy="168" r="5"/><circle cx="342" cy="168" r="5"/><circle cx="354" cy="168" r="5"/></g></g>
+</g>
+<path d="M0 58 Q100 96 200 92 Q300 96 400 56" fill="none" stroke="#5a3b26" stroke-width="1"/>
+<use href="#lan" x="40" y="74"/><use href="#lan" x="82" y="86"/><use href="#lan" x="124" y="91"/><use href="#lan" x="276" y="92"/><use href="#lan" x="318" y="87"/><use href="#lan" x="360" y="74"/>
+<g font-family="LXGW WenKai TC,serif" font-weight="700" text-anchor="middle"><rect x="30" y="112" width="58" height="18" rx="3" fill="#fbf4e4" stroke="#3a291c"/><text x="59" y="125" font-size="12" fill="#3a291c">職系特調</text><rect x="306" y="114" width="68" height="18" rx="3" fill="#fbf4e4" stroke="#3a291c"/><text x="340" y="127" font-size="12" fill="#3a291c">大樹雞蛋糕</text></g>
+</svg>
+</div>
+
+<section class="band">
+  <h2>今日攤位</h2>
+  <p class="sub">點攤位玩 30 秒小遊戲，再找攤位夥伴聊聊、拿暗號蓋章。</p>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="band">
+  <h2>我的市集小夥伴</h2>
+  <p class="sub">每攤蓋章會收到一位小吃夥伴，分數越高版本越稀有；集滿 4 位會遇見榕樹精靈。</p>
+  <div class="pals" id="pals"></div>
+  <a class="btn alt sm" id="arlink" href="ar.html" hidden style="margin-top:12px;text-decoration:none">開啟 AR 鏡頭，掃攤位海報</a>
+</section>
+<section class="band">
+  <h2>兌換點心</h2>
+  <p class="sub">集 2 章換大樹雞蛋糕，集滿 4 章換你的職系特調。</p>
+  <div class="rw" id="rw"></div>
+</section>
+<section class="band note">
+  <details>
+    <summary>試作版的假設與隱私說明</summary>
+    <ul>
+      <li>各單位的工作內容、職位、技能、壓力點都是假設範例，正式版請各單位提供。</li>
+      <li>蓋章用攤位夥伴口頭告知的 4 位數暗號，試玩版會直接顯示暗號。</li>
+      <li>兌換門檻（2 章、4 章）與特調名稱都是暫定。</li>
+      <li>不登入、不上傳：集章紀錄只存在這支手機的瀏覽器裡，清除瀏覽器資料就會消失。</li>
+      <li>兌換時由工作人員在玩家手機上長按核銷，屬誠實制。</li>
+      <li>其餘 8 攤先放佔位，單位名稱也是假設。</li>
+      <li>小夥伴版本：1 星以下一般版、2 星閃亮版、3 星金冠版；已蓋章的攤位可以重玩升級。</li>
+      <li>「AR 合照」目前是拍照後把小夥伴疊上去，照片不會離開手機。即時追蹤海報的 AR 要等部署到公司自己的網站後才能開相機。</li>
+    </ul>
+  </details>
+  <button class="btn alt sm" id="reset" type="button">清除試玩紀錄</button>
+</section>
+</div>
+
+<div class="modal" id="m" hidden><div class="sheet" id="sh" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const B=[
+ {id:'rev',no:'01',name:'審查部',game:'火眼金睛',type:'spot',c:'#b23a2a',code:'3721',sec:30,
+  how:'一份要保書藏了 4 個錯誤，30 秒內點出來。點錯會扣 3 秒。',
+  does:'確認每一份要保書和理賠申請資料正確、風險合理，替公司也替保戶把關。',
+  roles:['核保人員','理賠審查員','醫務審查專員','契約變更專員'],
+  skills:['細心與耐心','保險法規與條款','基礎醫學知識','風險判斷','文字溝通'],
+  stress:['案件量大、要趕時效','灰色地帶要自己下判斷','面對保戶或業務同仁的情緒'],
+  ask:['一份案件從進件到核定，中間會經過哪些人？','你遇過最難判斷的是哪一類案子？（不談個案細節）','新人最常卡在哪個技能？'],
+  tea:'火眼金睛冷萃',taste:'黑咖啡加柑橘，清醒又銳利'},
+ {id:'hr',no:'02',name:'人資部',game:'職缺速配',type:'match',c:'#c2802a',code:'5108',sec:40,
+  how:'看技能卡，40 秒內判斷它最需要哪個人資職位。',
+  does:'從找人、留人到培養人，設計薪酬福利，也陪各單位處理組織和人的問題。',
+  roles:['招募專員','薪酬福利專員','員工關係專員','HRBP 人資夥伴'],
+  skills:['溝通與傾聽','勞動法規','數字與 Excel','保密意識','理解業務'],
+  stress:['用人單位急著要人','薪資季的計算與時程','夾在主管與同仁之間協調'],
+  ask:['你們怎麼判斷一個人適不適合這個職位？','一年之中最忙的是哪幾個月？','如果想轉調人資，可以先培養什麼？'],
+  tea:'識人蜜香紅茶',taste:'蜜香紅茶加一點桂花，溫和好入口'},
+ {id:'edu',no:'03',name:'教育訓練部',game:'課程排排站',type:'order',c:'#3d6a8a',code:'2649',sec:30,
+  how:'把步驟依正確順序點出來，共 2 回合。點錯扣 2 秒。',
+  does:'規劃新人訓、專業證照與主管培訓，讓大家學得到、用得上。',
+  roles:['培訓規劃師','內部講師','數位學習設計師','證照輔導專員'],
+  skills:['課程設計','表達與引導','簡報與教材製作','需求訪談','成效評估'],
+  stress:['學員忙、出席率難掌握','課程要好玩又要有成效','法定訓練時數的期限'],
+  ask:['一門新課從想法到開課大概要多久？','你們怎麼知道一堂課有沒有用？','最近最受歡迎的是哪種課？'],
+  tea:'溫故知新抹茶拿鐵',taste:'抹茶加燕麥奶，越喝越有層次'},
+ {id:'plan',no:'04',name:'綜合企劃部',game:'目標接接樂',type:'catch',c:'#4d7247',code:'8830',sec:30,
+  how:'左右拖曳籃子，接住綠色的「好資源」，躲開紅色的「壓力點」。',
+  does:'整合各單位的資料，擬定年度目標與策略，追蹤進度，向經營層報告。',
+  roles:['策略企劃專員','經營分析師','專案管理專員','經營會議幕僚'],
+  skills:['數據分析','簡報與報告撰寫','跨部門溝通','產業趨勢敏感度','時間管理'],
+  stress:['需求常臨時變動','要整合很多單位的資料','高層報告的時程很緊'],
+  ask:['一份年度計畫是怎麼從無到有的？','你最常用的分析工具是什麼？','哪種背景的人在這裡會如魚得水？'],
+  tea:'全局觀氣泡青檸',taste:'氣泡水加青檸和薄荷，一口看清全局'}
+];
+const MORE=['精算部','資訊部','行銷部','客服中心','法令遵循部','財務部','投資部','通路業務部'];
+const KEY='icareer-proto-v1';
+const LIVE=!!document.querySelector('meta[name=live-ar]');
+let S={stamps:{},used:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stamps)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q);
+const M=$('#m'),SH=$('#sh');
+let stopGame=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const stamp=(b,cls)=>`<svg class="stamp ${cls||''}" viewBox="0 0 100 100" style="--r:${(b.no*7)%16-8}deg"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50" y="${b.name.length>3?50:52}" text-anchor="middle" font-size="${b.name.length>3?15:19}" font-weight="700" fill="currentColor" font-family="LXGW WenKai TC,serif">${b.name}</text><text x="50" y="68" text-anchor="middle" font-size="10" fill="currentColor" font-family="LXGW WenKai TC,serif">職涯生活節</text></svg>`;
+const n=()=>Object.keys(S.stamps).length;
+const best=()=>{let r=null;B.forEach(b=>{const s=S.stamps[b.id];if(s&&(!r||s.stars>S.stamps[r.id].stars))r=b});return r};
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const RW=[{k:'cake',need:2,name:'大樹雞蛋糕',d:'現烤一份，榕樹葉造型'},{k:'drink',need:4,name:'職系特調',d:'依你最拿手的攤位調配'}];
+
+const face=(x,y)=>`<g transform="translate(${x} ${y})"><circle cx="-9" cy="0" r="3.8" fill="#2b1d12"/><circle cx="9" cy="0" r="3.8" fill="#2b1d12"/><circle cx="-8" cy="-1.4" r="1.3" fill="#fff"/><circle cx="10" cy="-1.4" r="1.3" fill="#fff"/><ellipse cx="-16" cy="7" rx="4.5" ry="2.6" fill="#ee8270" opacity=".75"/><ellipse cx="16" cy="7" rx="4.5" ry="2.6" fill="#ee8270" opacity=".75"/><path d="M-4 6 Q0 10.5 4 6" stroke="#2b1d12" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+const kern=()=>{let s='';for(let y=18;y<=96;y+=8)for(let x=40;x<=80;x+=8){const dx=(x-60)/26,dy=(y-58)/46;if(dx*dx+dy*dy<.82)s+=`<rect x="${x-3}" y="${y-3}" width="6.5" height="6.5" rx="2.5" fill="#f7d56a" stroke="#d9a72e" stroke-width=".8"/>`}return s};
+const BODY={
+ rev:()=>`<line x1="92" y1="16" x2="72" y2="46" stroke="#c9a46a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="108" rx="36" ry="5" fill="#3a291c" opacity=".15"/><circle cx="60" cy="68" r="38" fill="#cf8f4e"/><path d="M60 106 A38 38 0 0 1 22 68 Q40 96 60 98Z" fill="#a8693a" opacity=".6"/><path d="M23 62 Q28 31 60 30 Q92 31 97 62 Q88 52 76 58 Q64 48 52 58 Q40 50 23 62Z" fill="#5e3219"/><path d="M34 46 L43 40 L51 46 L60 38 L69 46 L78 40 L87 47" stroke="#fff6e0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6f9a3c"><circle cx="40" cy="40" r="1.8"/><circle cx="66" cy="34" r="1.8"/><circle cx="82" cy="48" r="1.8"/><circle cx="52" cy="50" r="1.6"/></g><path d="M56 34 q4 -6 8 0 q-4 3 -8 0Z" fill="#f2b6a0"/>${face(60,74)}<circle cx="104" cy="88" r="12" fill="#dff1f7" fill-opacity=".7" stroke="#3a291c" stroke-width="3.5"/><path d="M99 83 q3 -3 7 -2" stroke="#fff" stroke-width="2" fill="none"/><line x1="95" y1="97" x2="86" y2="109" stroke="#3a291c" stroke-width="5" stroke-linecap="round"/>`,
+ hr:()=>`<ellipse cx="60" cy="112" rx="30" ry="5" fill="#3a291c" opacity=".15"/><ellipse cx="60" cy="56" rx="27" ry="47" fill="#e9b93c"/>${kern()}<path d="M37 30 L83 22 M37 92 L83 84" stroke="#8a4f22" stroke-width="4" opacity=".5" stroke-linecap="round"/><path d="M60 112 Q32 102 30 64 Q44 92 60 96Z" fill="#7ea35a"/><path d="M60 112 Q88 102 90 64 Q76 92 60 96Z" fill="#5f8a44"/><rect x="44" y="50" width="32" height="20" rx="9" fill="#f7d56a"/>${face(60,58)}`,
+ edu:()=>`<line x1="60" y1="14" x2="60" y2="118" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="114" rx="22" ry="4" fill="#3a291c" opacity=".15"/><g fill="#cf3434"><circle cx="60" cy="26" r="11"/><circle cx="60" cy="50" r="14"/><circle cx="60" cy="84" r="22"/></g><g fill="#fff" opacity=".55"><ellipse cx="55" cy="21" rx="3" ry="4"/><ellipse cx="53" cy="44" rx="3.5" ry="5"/><ellipse cx="49" cy="74" rx="5" ry="7"/></g><path d="M40 10 L60 2 L80 10 L60 18Z" fill="#2b1d12"/><path d="M47 13 L47 20 Q60 25 73 20 L73 13" fill="#3a291c"/><line x1="78" y1="10" x2="80" y2="24" stroke="#e2b04a" stroke-width="2"/><circle cx="80" cy="25" r="2.5" fill="#e2b04a"/>${face(60,88)}`,
+ plan:()=>`<ellipse cx="60" cy="110" rx="44" ry="5" fill="#3a291c" opacity=".15"/><path d="M16 76 Q60 70 104 76 Q100 106 60 106 Q20 106 16 76Z" fill="#fbf4e4" stroke="#d9c7a6" stroke-width="2"/><path d="M14 72 Q60 60 106 72 L104 80 Q60 70 16 80Z" fill="#7a3f22"/><g fill="#7fb05a"><ellipse cx="22" cy="70" rx="6" ry="3.5" transform="rotate(-20 22 70)"/><ellipse cx="98" cy="70" rx="6" ry="3.5" transform="rotate(20 98 70)"/><ellipse cx="74" cy="66" rx="5" ry="3"/></g><g fill="#e8c27a"><circle cx="40" cy="68" r="1.6"/><circle cx="50" cy="66" r="1.6"/><circle cx="86" cy="67" r="1.6"/></g><path d="M14 72 Q14 30 60 30 Q106 30 106 72 Q60 62 14 72Z" fill="#fffaf0" stroke="#d9c7a6" stroke-width="2"/><path d="M28 44 Q40 36 52 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>${face(60,52)}<line x1="108" y1="62" x2="108" y2="24" stroke="#3a291c" stroke-width="2.5"/><path d="M108 24 L126 30 L108 36Z" fill="#4d7247"/>`,
+ tree:()=>`<ellipse cx="60" cy="114" rx="36" ry="5" fill="#3a291c" opacity=".15"/><path d="M50 80 Q48 98 40 112 M56 82 Q56 100 54 114 M64 82 Q64 100 66 114 M70 80 Q72 98 80 112" stroke="#6b4a30" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="46" y="70" width="28" height="18" rx="8" fill="#7a5638"/><g fill="#4f7a48"><circle cx="60" cy="46" r="34"/><circle cx="30" cy="56" r="18"/><circle cx="90" cy="56" r="18"/><circle cx="44" cy="22" r="16"/><circle cx="76" cy="22" r="16"/></g><g fill="#8fb06a"><circle cx="48" cy="30" r="10"/><circle cx="36" cy="50" r="6"/><circle cx="80" cy="34" r="7"/></g><ellipse cx="60" cy="54" rx="22" ry="16" fill="#a9c47f"/>${face(60,52)}<path d="M60 12 q8 -10 14 -4 q-8 2 -14 4Z" fill="#9fc46a"/>`
+};
+const PAL=[
+ {id:'rev',snack:'章魚燒',name:'審查小丸',line:'八隻腳一起翻文件，一個錯字都逃不掉！'},
+ {id:'hr',snack:'烤玉米',name:'人資玉米仔',line:'每一顆玉米粒都是不同的人才，排在一起才最香。'},
+ {id:'edu',snack:'糖葫蘆',name:'學習串串',line:'一顆一顆往上學，裹上糖衣就不怕難。'},
+ {id:'plan',snack:'刈包',name:'企劃包包',line:'各單位的好料我都包得住，還要剛剛好。'},
+ {id:'tree',snack:'榕樹精靈',name:'榕榕',line:'每一條氣根，都是一段職涯故事。謝謝你來聽。'}
+];
+const TN=['一般版','閃亮版','金冠版'];
+const tierOf=id=>{if(id==='tree')return n()>=4?Math.min(2,Math.floor(B.reduce((a,b)=>a+(S.stamps[b.id]?S.stamps[b.id].stars:0),0)/5)):0;const s=S.stamps[id];return s?(s.stars>=3?2:s.stars>=2?1:0):0};
+const has=id=>id==='tree'?n()>=4:!!S.stamps[id];
+const spark=(x,y,r)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="#f2c14e"/>`;
+const pal=(id,t)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -24 148 148">${t>=2?'<circle cx="60" cy="62" r="62" fill="#f7dc8a" opacity=".55"/><circle cx="60" cy="62" r="62" fill="none" stroke="#d79b2e" stroke-width="3"/>':''}${BODY[id]()}${t>=1?spark(-2,30,9)+spark(118,6,7)+spark(124,96,8)+spark(4,100,6):''}${t>=2?'<path d="M42 -6 L47 -20 L54 -9 L60 -23 L66 -9 L73 -20 L78 -6Z" fill="#e2b04a" stroke="#8a5a14" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="-13" r="2.5" fill="#cf3434"/>':''}</svg>`;
+
+function render(){
+  $('#cnt').textContent=n();
+  if(LIVE)$('#arlink').hidden=false;
+  $('#pals').innerHTML=PAL.map(p=>{const h=has(p.id);return `<button type="button" class="pal ${h?'':'lock'}" ${h?`data-pal="${p.id}"`:'disabled'} aria-label="${h?p.name:'尚未收集'}">${pal(p.id,h?tierOf(p.id):0)}${h?p.snack:'？？？'}</button>`}).join('');
+  $('#grid').innerHTML=B.map(b=>{const s=S.stamps[b.id];return `<button class="booth" type="button" data-id="${b.id}" style="--c:${b.c}"><span class="no">${b.no}</span><b>${b.name}</b><small>${s?'已蓋章':b.game}</small>${s?stamp(b):''}</button>`}).join('')+
+    MORE.map((m,i)=>`<div class="booth off"><span class="no">${String(i+5).padStart(2,'0')}</span><b>${m}</b><small>內容待提供</small></div>`).join('');
+  $('#rw').innerHTML=RW.map(r=>{const u=S.used[r.k],ok=n()>=r.need;const nm=r.k==='drink'&&ok&&best()?best().tea:r.name;
+    return `<button type="button" class="cp ${u?'used':ok?'ready':''}" data-cp="${r.k}" ${ok?'':'disabled'}><b>${nm}</b><small>${r.k==='drink'&&ok?'職系特調':r.d}</small><span class="tag">${u?'已兌換 '+hhmm(u):ok?'點我兌換':'還差 '+(r.need-n())+' 章'}</span></button>`}).join('');
+}
+function open(html,c){SH.style.setProperty('--c',c||'#b23a2a');SH.innerHTML='<div class="sh-aw"></div><button class="x" type="button" data-act="close" aria-label="關閉">×</button>'+html;M.hidden=false;SH.scrollTop=0}
+function close(){if(stopGame){stopGame();stopGame=null}M.hidden=true;SH.innerHTML='';render()}
+
+function intro(b){
+  open(`<div class="kicker">攤位 ${b.no}・${b.name}</div><h3>${b.game}</h3><p>${b.how}</p><p class="kicker">分數只是暖身，不影響蓋章；玩完再去跟攤位夥伴聊聊。</p>
+  <div class="row"><button class="btn" type="button" data-act="play" data-id="${b.id}">開始 ${b.sec} 秒挑戰</button><button class="btn alt" type="button" data-act="chat" data-id="${b.id}">先聊聊再玩</button></div>`,b.c);
+}
+function timer(sec,cb){const bar=$('#tbar'),lab=$('#tl');const st=performance.now();let id,pen=0;
+  const f=()=>{const left=sec-(performance.now()-st)/1000-pen;bar.style.width=Math.max(0,left/sec*100)+'%';lab.textContent=Math.max(0,Math.ceil(left))+' 秒';if(left<=0){cb();return}id=requestAnimationFrame(f)};
+  id=requestAnimationFrame(f);return{stop:()=>cancelAnimationFrame(id),add:s=>{pen+=s}}}
+function play(b){
+  open(`<div class="gh"><b>${b.game}</b><div class="tb"><i id="tbar"></i></div><span id="tl">${b.sec} 秒</span></div><div id="ga"></div><div class="kicker" id="sc"></div>`,b.c);
+  G[b.type](b,(s,max)=>{stopGame=null;result(b,s,max)});
+}
+const G={
+ spot(b,end){
+  const F=shuffle([['被保險人','林小榕',0],['出生日期','民國 84 年 2 月 30 日',1,'2 月沒有 30 日'],['身分證字號','A12345678',1,'少一碼，應為 10 碼'],['投保年齡','30 歲',0],['受益人','林大樹（父）',0],['要保人簽名','（空白）',1,'要保人沒有親簽'],['保險金額','100 萬元',0],['職業類別','辦公室行政・第 1 類',0],['填寫日期','2026 年 3 月 1 日',0],['契約生效日','2026 年 2 月 1 日',1,'生效日早於填寫日期'],['聯絡電話','0912-345-678',0]]);
+  let found=0,over=false,T;const ga=$('#ga');
+  ga.innerHTML=`<p class="gq">要保書（虛構範例）：點出 4 個錯誤</p><div class="form">${F.map((r,i)=>`<button type="button" class="fr" data-i="${i}"><span>${r[0]}</span><b>${r[1]}</b><em></em></button>`).join('')}</div>`;
+  const fin=()=>{if(over)return;over=true;T.stop();end(found,4)};
+  ga.onclick=e=>{const el=e.target.closest('.fr');if(!el||over||el.classList.contains('ok'))return;const r=F[+el.dataset.i];
+   if(r[2]){el.classList.add('ok');el.querySelector('em').textContent='✓ '+r[3];found++;$('#sc').textContent='找到 '+found+' / 4';if(found===4)setTimeout(fin,900)}
+   else{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');T.add(3);$('#sc').textContent='這欄沒問題喔，扣 3 秒'}};
+  T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
+ },
+ match(b,end){
+  const R=['招募專員','薪酬福利專員','員工關係專員','HRBP 人資夥伴'];
+  const C=shuffle([['面談技巧與識人眼光',0],['經營人才社群與校園合作',0],['Excel 與薪資計算',1],['勞健保與勞基法規',1],['傾聽與溝通協調',2],['規劃員工活動與關懷',2],['理解業務單位的需求',3],['組織發展與人力規劃',3]]);
+  let i=0,ok=0,over=false,busy=false,T;const ga=$('#ga');
+  ga.innerHTML=`<p class="gq">這項技能，哪個職位最需要？</p><div class="card" id="cd"></div><div class="opts">${R.map((r,k)=>`<button type="button" class="btn" data-k="${k}">${r}</button>`).join('')}</div>`;
+  const show=()=>{const cd=$('#cd');cd.className='card';cd.innerHTML=`<small>技能卡 ${i+1} / ${C.length}</small>${C[i][0]}`};
+  const fin=()=>{if(over)return;over=true;T.stop();end(ok,C.length)};
+  ga.onclick=e=>{const el=e.target.closest('[data-k]');if(!el||over||busy)return;const cd=$('#cd'),k=+el.dataset.k,a=C[i][1];busy=true;
+   if(k===a){ok++;cd.classList.add('good');cd.innerHTML=`<small>答對了</small>${C[i][0]}`}else{cd.classList.add('bad');cd.innerHTML=`<small>比較需要</small>${R[a]}`}
+   $('#sc').textContent='答對 '+ok;setTimeout(()=>{busy=false;i++;if(i>=C.length)fin();else if(!over)show()},k===a?450:1000)};
+  show();T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
+ },
+ order(b,end){
+  const RD=[['設計一門新課程',['訪談單位需求','擬定課程大綱','製作教材','開班授課','課後成效評估']],['辦一場內部講座',['確認主題與講師','開放報名','準備場地設備','講座當天','回收問卷']]];
+  let r=0,step=0,ok=0,over=false,T;const ga=$('#ga');
+  const draw=()=>{const [t,s]=RD[r];const pool=shuffle(s.map((x,k)=>[x,k]));
+   ga.innerHTML=`<p class="gq">第 ${r+1} 回合：${t}</p><div class="slots">${s.map((x,k)=>`<div class="slot" id="s${k}"><i>${k+1}</i>？</div>`).join('')}</div><div class="pool">${pool.map(p=>`<button type="button" class="btn" data-k="${p[1]}">${p[0]}</button>`).join('')}</div>`};
+  const fin=()=>{if(over)return;over=true;T.stop();end(ok,10)};
+  ga.onclick=e=>{const el=e.target.closest('[data-k]');if(!el||over)return;const k=+el.dataset.k;
+   if(k===step){const sl=$('#s'+k);sl.classList.add('fill');sl.innerHTML=`<i>${k+1}</i>${el.textContent}`;el.remove();step++;ok++;$('#sc').textContent='排對 '+ok+' / 10';
+    if(step===5){r++;step=0;if(r>=RD.length)setTimeout(fin,500);else setTimeout(()=>{if(!over)draw()},500)}}
+   else{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');T.add(2)}};
+  draw();T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
+ },
+ catch(b,end){
+  const GD=['市場數據','年度目標','跨部門共識','客戶的聲音','法規更新','經營會議結論'],BD=['臨時改需求','資料缺漏','會議撞期','明天就要'];
+  const ga=$('#ga');ga.innerHTML=`<div class="arena" id="ar"><div class="bk" id="bk">企劃籃</div></div><div class="legend"><span>綠色 +1 好資源</span><span>紅色 −1 壓力點</span></div>`;
+  const ar=$('#ar'),bk=$('#bk');let items=[],score=0,over=false,raf,last=performance.now(),sp=0,bx=ar.clientWidth/2,T;
+  const mv=e=>{const rc=ar.getBoundingClientRect();bx=Math.max(48,Math.min(rc.width-48,e.clientX-rc.left))};
+  ar.onpointerdown=e=>{mv(e);ar.setPointerCapture&&ar.setPointerCapture(e.pointerId)};ar.onpointermove=mv;
+  const spawn=()=>{const g=Math.random()<.62,t=g?GD[Math.floor(Math.random()*GD.length)]:BD[Math.floor(Math.random()*BD.length)];const el=document.createElement('span');el.className='fall'+(g?'':' b');el.textContent=t;ar.appendChild(el);const w=el.offsetWidth,W=ar.clientWidth;items.push({el,g,w,x:w/2+Math.random()*Math.max(1,W-w),y:-30,v:95+Math.random()*70})};
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;sp-=dt;if(sp<=0){spawn();sp=.6+Math.random()*.4}
+   const H=ar.clientHeight;bk.style.transform=`translateX(${bx-48}px)`;
+   items.forEach(it=>{it.y+=it.v*dt;if(it.y+28>=H-42&&it.y<H-14&&Math.abs(it.x-bx)<it.w/2+44){it.done=1;it.el.remove();score=Math.max(0,score+(it.g?1:-1));bk.classList.add(it.g?'hit':'ouch');setTimeout(()=>bk.classList.remove('hit','ouch'),180);$('#sc').textContent='得分 '+score}
+    else if(it.y>H){it.done=1;it.el.remove()}else it.el.style.transform=`translate(${it.x-it.w/2}px,${it.y}px)`});
+   items=items.filter(it=>!it.done);if(!over)raf=requestAnimationFrame(step)};
+  const fin=()=>{if(over)return;over=true;cancelAnimationFrame(raf);T.stop();end(Math.min(score,12),12)};
+  raf=requestAnimationFrame(step);T=timer(b.sec,fin);stopGame=()=>{over=true;cancelAnimationFrame(raf);T.stop()};
+ }
+};
+function result(b,s,max){
+  const r=s/max,st=r>=.8?3:r>=.5?2:s>0?1:0;b._st=Math.max(b._st||0,st);
+  const msg=['沒關係，攤位夥伴會告訴你訣竅！','有點樣子了，去問問他們平常怎麼做。','很不錯！你可能有這個職系的天分。','太強了，攤位夥伴可能想挖角你。'][st];
+  const sp=S.stamps[b.id],p=PAL.find(x=>x.id===b.id);let up='';
+  if(sp){const before=tierOf(b.id);if(st>sp.stars){sp.stars=st;save()}const after=tierOf(b.id);
+    up=after>before?`<p>${p.name}升級成<b>${TN[after]}</b>了！</p>${pal(b.id,after).replace('<svg','<svg class="hero"')}`:`<p class="kicker">${p.name}目前是${TN[after]}${after<2?'，拿到 '+(after?3:2)+' 星可以升級':''}。</p>`}
+  else up=`<p class="kicker">蓋章後會收到小夥伴「${p.name}」，${st>=3?'這個分數能拿到金冠版！':st>=2?'這個分數能拿到閃亮版！':'2 星以上會是閃亮版。'}</p>`;
+  open(`<div class="res"><div class="kicker">${b.name}・${b.game}</div><div class="stars" aria-label="${st} 顆星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h3>${s} / ${max}</h3><p>${msg}</p>${up}</div>
+  <div class="row">${sp?`<button class="btn" type="button" data-act="close">回市集地圖</button>`:`<button class="btn" type="button" data-act="chat" data-id="${b.id}">去找攤位夥伴聊聊</button>`}<button class="btn alt" type="button" data-act="play" data-id="${b.id}">再玩一次</button></div>`,b.c);
+}
+function chat(b){
+  open(`<div class="kicker">攤位 ${b.no}</div><h3>和${b.name}聊聊</h3><span class="flag">以下為假設範例，待單位確認</span>
+  <h4>我們在做什麼</h4><p style="margin:0">${b.does}</p>
+  <h4>有哪些職位</h4><div class="chips">${b.roles.map(x=>`<span>${x}</span>`).join('')}</div>
+  <h4>需要的技能</h4><div class="chips">${b.skills.map(x=>`<span>${x}</span>`).join('')}</div>
+  <h4>工作上比較有壓力的時候</h4><div class="chips">${b.stress.map(x=>`<span>${x}</span>`).join('')}</div>
+  <h4>挑一題問問攤位夥伴</h4><ol class="ask">${b.ask.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <h4>聊完拿暗號蓋章</h4>${S.stamps[b.id]?`<p>這攤已經蓋過章囉。</p><div class="row"><button class="btn sm" type="button" data-act="play" data-id="${b.id}">重玩升級小夥伴</button><button class="btn alt sm" type="button" data-pal="${b.id}">看我的小夥伴</button></div>`:`<form class="code" id="cf"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="攤位暗號" placeholder="0000"><button class="btn" type="submit">蓋章</button></form><div class="msg" id="msg"></div><div class="kicker">試玩暗號：${b.code}（正式版由攤位夥伴口頭告知）</div>`}
+  ${b._st===undefined&&!S.stamps[b.id]?`<div class="row"><button class="btn alt sm" type="button" data-act="play" data-id="${b.id}">還沒玩？先玩 ${b.sec} 秒小遊戲</button></div>`:''}`,b.c);
+  const f=$('#cf');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#code').value.trim();
+   if(v===b.code){S.stamps[b.id]={at:Date.now(),stars:b._st||0};save();stamped(b)}else $('#msg').textContent='暗號不對喔，再問一次攤位夥伴。'};
+}
+function stamped(b){
+  const left=B.filter(x=>!S.stamps[x.id]);const k=n();
+  const tip=k>=4?'集滿 4 章！可以去兌換職系特調了。':k>=2&&!S.used.cake?'已經可以兌換大樹雞蛋糕囉。':'再集 '+(k<2?2-k:4-k)+' 章就能兌換點心。';
+  const p=PAL.find(x=>x.id===b.id),t=tierOf(b.id);
+  open(`<div class="res"><div class="mini">${stamp(b)}<div style="text-align:left"><div class="kicker">蓋章成功</div><b>${b.name} 集章完成</b></div></div>
+  <h3 style="margin-top:14px">你收到了${p.snack}夥伴「${p.name}」</h3><span class="tier t${t}">${TN[t]}</span>${pal(b.id,t).replace('<svg','<svg class="hero"')}<p>${p.line}</p><p class="kicker">${tip}${k>=4?' 榕樹精靈也出現在你的收集冊了！':''}</p></div>
+  <div class="row"><button class="btn" type="button" data-act="ar" data-id="${b.id}">AR 合照：拍攤位海報</button>${left.length?`<button class="btn alt" type="button" data-act="intro" data-id="${left[0].id}">下一攤：${left[0].name}</button>`:''}<button class="btn alt" type="button" data-act="close">回市集地圖</button></div>`,b.c);
+}
+function palView(id){
+  const p=PAL.find(x=>x.id===id),t=tierOf(id),b=byId(id);
+  open(`<div class="res"><div class="kicker">${b?b.name+'・':''}${p.snack}</div><h3>${p.name}</h3><span class="tier t${t}">${TN[t]}</span>${pal(id,t).replace('<svg','<svg class="hero"')}<p>${p.line}</p>
+  <div class="vers">${TN.map((v,i)=>`<div class="${i<=t?'':'no'}">${pal(id,i)}${v}</div>`).join('')}</div>
+  <p class="kicker">${id==='tree'?'4 攤總星數越高，榕榕越稀有。':t<2?'回攤位重玩，拿到更多星就能升級。':'已經是最稀有的版本！'}</p></div>
+  <div class="row"><button class="btn" type="button" data-act="ar" data-id="${id}">AR 合照</button><button class="btn alt" type="button" data-act="close">回市集地圖</button></div>`,b?b.c:'#4d7247');
+}
+function ar(id){
+  const p=PAL.find(x=>x.id===id),t=tierOf(id);
+  open(`<h3>和${p.name}合照</h3><p>對著攤位海報（或任何地方）拍一張照，${p.name}會跳進照片裡。點照片可以換${p.name}的位置。</p>
+  ${LIVE?'<a class="btn" href="ar.html" style="text-decoration:none;margin:0 10px 10px 0">開啟即時 AR 鏡頭</a>':''}<label class="btn filebtn"><input type="file" id="ph" accept="image/*" capture="environment">開相機拍照</label>
+  <div id="out"></div><p class="kicker">照片只在你的手機裡處理，不會上傳。完成後長按照片即可儲存。</p>
+  <div class="row"><button class="btn alt sm" type="button" data-act="close">回市集地圖</button></div>`,'#4d7247');
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pal(id,t));
+  let photo=null,pos={x:.72,y:.78};
+  const draw=()=>{if(!photo)return;if(!im.complete){im.onload=draw;return}const sc=Math.min(1,1280/Math.max(photo.width,photo.height)),W=Math.round(photo.width*sc),H=Math.round(photo.height*sc);
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(photo,0,0,W,H);
+    const sz=Math.min(W,H)*.48;x.drawImage(im,pos.x*W-sz/2,pos.y*H-sz/2,sz,sz);
+    x.fillStyle='rgba(251,244,228,.88)';x.fillRect(0,H-Math.max(28,H*.06),W,Math.max(28,H*.06));x.fillStyle='#3a291c';x.font=`700 ${Math.max(14,H*.032)}px "LXGW WenKai TC",sans-serif`;x.textBaseline='middle';x.fillText(`iCareer 職涯生活節・${p.name}（${TN[t]}）`,12,H-Math.max(28,H*.06)/2);
+    let src;try{src=cv.toDataURL('image/jpeg',.88)}catch(e){}
+    const o=$('#out');o.innerHTML='';if(src){const i=new Image();i.className='shot';i.alt=p.name+'合照';i.src=src;i.onclick=e=>{const r=i.getBoundingClientRect();pos={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};draw()};o.appendChild(i)}else{cv.className='shot';o.appendChild(cv)}};
+  $('#ph').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const ph=new Image();ph.onload=()=>{photo=ph;draw()};ph.onerror=()=>{$('#out').innerHTML='<p class="msg">這張照片打不開，換一張試試。</p>'};ph.src=u};
+}
+function coupon(k){
+  const r=RW.find(x=>x.k===k),bb=best(),u=S.used[k];
+  const nm=k==='drink'&&bb?bb.tea:r.name,ds=k==='drink'&&bb?bb.taste+'（依你在「'+bb.name+'」的表現調配，名稱為示意）':r.d;
+  open(`<div class="kicker">兌換券</div><h3>${r.name}</h3><div class="ticket"><div class="kicker">iCareer 職涯生活節</div><b>${nm}</b><p style="margin:6px 0 0">${ds}</p><p class="kicker" style="margin:6px 0 0">已集 ${n()} 章</p></div>
+  ${u?`<p style="text-align:center;font-size:20px;color:var(--red)">已於 ${hhmm(u)} 兌換完成</p>`:`<button class="btn hold" id="hold" type="button"><span>工作人員長按 1.5 秒核銷</span></button><p class="kicker">請把手機交給點心攤工作人員操作。</p>`}`,'#d79b2e');
+  const hb=$('#hold');if(!hb)return;let ht;const cancel=()=>{clearTimeout(ht);hb.classList.remove('on')};
+  hb.onpointerdown=()=>{hb.classList.add('on');ht=setTimeout(()=>{S.used[k]=Date.now();save();render();coupon(k)},1500)};
+  hb.onpointerup=cancel;hb.onpointerleave=cancel;hb.onpointercancel=cancel;hb.oncontextmenu=e=>e.preventDefault();
+}
+const byId=id=>B.find(b=>b.id===id);
+document.addEventListener('click',e=>{
+  const bt=e.target.closest('.booth[data-id]');if(bt){const b=byId(bt.dataset.id);S.stamps[b.id]?chat(b):intro(b);return}
+  const cp=e.target.closest('[data-cp]');if(cp){coupon(cp.dataset.cp);return}
+  const pl=e.target.closest('[data-pal]');if(pl){palView(pl.dataset.pal);return}
+  const a=e.target.closest('[data-act]');if(!a)return;const b=byId(a.dataset.id);
+  if(a.dataset.act==='close')close();else if(a.dataset.act==='ar')ar(a.dataset.id);else{if(stopGame){stopGame();stopGame=null}({play,chat,intro})[a.dataset.act](b)}
+});
+M.addEventListener('click',e=>{if(e.target===M)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
+const rs=$('#reset');let armed=false;
+rs.onclick=()=>{if(!armed){armed=true;rs.textContent='再按一次確認清除';setTimeout(()=>{armed=false;rs.textContent='清除試玩紀錄'},3000);return}S={stamps:{},used:{}};B.forEach(b=>delete b._st);save();armed=false;rs.textContent='已清除';render()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const start=d=>{if(d&&d.stamps)S=d;render()};
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

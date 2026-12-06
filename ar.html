@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iCareer AR 鏡頭</title>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"LXGW WenKai TC","PingFang TC","Noto Sans TC",sans-serif;color:#3a291c}
+.ui{position:fixed;left:0;right:0;z-index:20;padding:12px max(12px,env(safe-area-inset-left)) 12px max(12px,env(safe-area-inset-right))}
+.top{top:0;padding-top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(251,244,228,.94);border:2px solid #3a291c;border-radius:99px;padding:6px 14px;font-size:16px;text-decoration:none;color:#3a291c;min-height:44px;display:inline-flex;align-items:center}
+.bot{bottom:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.card{background:#fbf4e4;border:2px solid #3a291c;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.card b{font-size:20px;display:block;line-height:1.2}
+.card small{font-size:14px;color:#7a6450}
+.card div{flex:1;min-width:0}
+.shut{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid #3a291c;background:#b23a2a;color:#fff;font:inherit;font-size:15px;font-weight:700}
+.hint{text-align:center;color:#fff;text-shadow:0 1px 4px #000;font-size:17px;margin-bottom:10px}
+.frame{position:fixed;z-index:15;left:50%;top:50%;width:min(62vw,300px);aspect-ratio:600/840;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.75);border-radius:12px;pointer-events:none}
+.found .frame{display:none}
+#load,#err{position:fixed;inset:0;z-index:30;background:#f3e7cf;display:grid;place-content:center;text-align:center;padding:24px;font-size:18px}
+#err{display:none}
+#err a{color:#b23a2a}
+#shot{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+#shot img{max-width:100%;max-height:72vh;border:3px solid #fbf4e4;border-radius:8px}
+#shot p{color:#fff;margin:0}
+button.pill{font:inherit;cursor:pointer}
+</style>
+<script src="vendor/aframe-v1.5.0.min.js"></script>
+<script src="vendor/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+<div id="load"><div><b style="font-size:24px">正在打開 AR 鏡頭…</b><p>第一次會詢問相機權限，請按「允許」。<br>相機畫面只在手機裡運算，不會上傳。</p></div></div>
+<div id="err"><div><b style="font-size:22px">相機打不開</b><p id="emsg">可能是沒有允許相機，或公司手機的瀏覽器擋住了相機。</p><p><a href="./">回集章護照，改用「拍照合照」</a></p></div></div>
+<div class="frame"></div>
+<div class="ui top"><a class="pill" href="./">← 集章護照</a><span class="pill" id="cnt">對準攤位海報</span></div>
+<div class="ui bot"><div class="hint" id="hint">把整張攤位海報放進虛線框裡</div><div class="card" id="card" style="display:none"><div><b id="nm"></b><small id="st"></small></div><button class="shut" id="snap" type="button">拍照</button></div></div>
+<div id="shot"><img id="simg" alt="AR 合照"><p>長按照片即可儲存</p><button class="pill" id="sclose" type="button">繼續掃描</button></div>
+
+<a-scene id="sc" mindar-image="imageTargetSrc: targets.mind; maxTrack: 1; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001" color-space="sRGB" renderer="colorManagement: true; preserveDrawingBuffer: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+  <a-assets id="as"></a-assets>
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity id="targets"></a-entity>
+</a-scene>
+
+<script>
+{
+const P=[
+ {id:'rev',name:'章魚燒「審查小丸」',booth:'審查部'},
+ {id:'hr',name:'烤玉米「人資玉米仔」',booth:'人資部'},
+ {id:'edu',name:'糖葫蘆「學習串串」',booth:'教育訓練部'},
+ {id:'plan',name:'刈包「企劃包包」',booth:'綜合企劃部'},
+ {id:'tree',name:'榕樹精靈「榕榕」',booth:'點心兌換處'}
+];
+const TN=['一般版','閃亮版','金冠版'];
+let S={stamps:{}};
+try{const s=JSON.parse(localStorage.getItem('icareer-proto-v1'));if(s&&s.stamps)S=s}catch(e){}
+const n=Object.keys(S.stamps).length;
+const tier=id=>{if(id==='tree'){if(n<4)return 0;let t=0;for(const k in S.stamps)t+=S.stamps[k].stars||0;return Math.min(2,Math.floor(t/5))}const s=S.stamps[id];return s?(s.stars>=3?2:s.stars>=2?1:0):0};
+const got=id=>id==='tree'?n>=4:!!S.stamps[id];
+document.getElementById('cnt').textContent='已集 '+n+' 章';
+const as=document.getElementById('as'),tg=document.getElementById('targets');
+P.forEach((p,i)=>{
+  const im=document.createElement('img');im.id='c-'+p.id;im.src='img/'+p.id+'-'+tier(p.id)+'.png';im.crossOrigin='anonymous';as.appendChild(im);
+  const e=document.createElement('a-entity');e.setAttribute('mindar-image-target','targetIndex: '+i);
+  e.innerHTML=`<a-circle radius="0.32" position="0 -0.36 0.02" rotation="0 0 0" color="#3a291c" opacity="0.18" scale="1 0.25 1"></a-circle>
+  <a-image src="#c-${p.id}" width="0.9" height="0.9" position="0 0 0.18" animation="property: position; from: 0 -0.02 0.18; to: 0 0.1 0.22; dir: alternate; loop: true; dur: 900; easing: easeInOutSine" animation__pop="property: scale; from: 0.2 0.2 0.2; to: 1 1 1; dur: 500; easing: easeOutBack; startEvents: targetFound"></a-image>`;
+  e.addEventListener('targetFound',()=>{document.body.classList.add('found');document.getElementById('hint').style.display='none';
+    const c=document.getElementById('card');c.style.display='flex';document.getElementById('nm').textContent=p.name;
+    document.getElementById('st').textContent=got(p.id)?'已收進收集冊・'+TN[tier(p.id)]:(p.id==='tree'?'集滿 4 章就能把榕榕收進收集冊':'到'+p.booth+'玩遊戲、蓋章就能收進收集冊');
+    e.querySelector('a-image').emit('targetFound')});
+  e.addEventListener('targetLost',()=>{document.body.classList.remove('found');document.getElementById('hint').style.display='';document.getElementById('card').style.display='none'});
+  tg.appendChild(e);
+});
+const sc=document.getElementById('sc');
+const fail=m=>{document.getElementById('load').style.display='none';document.getElementById('err').style.display='grid';if(m)document.getElementById('emsg').textContent=m};
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)fail('這個瀏覽器不支援網頁相機。請用 Safari 或 Chrome 開啟，或回集章護照改用「拍照合照」。');
+sc.addEventListener('arReady',()=>{document.getElementById('load').style.display='none'});
+sc.addEventListener('arError',()=>fail());
+document.getElementById('snap').onclick=()=>{
+  const v=document.querySelector('video'),gl=sc.canvas;if(!v||!gl)return;
+  const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.scale(d,d);
+  x.drawImage(v,parseFloat(v.style.left)||0,parseFloat(v.style.top)||0,parseFloat(v.style.width)||W,parseFloat(v.style.height)||H);
+  sc.renderer.render(sc.object3D,sc.camera);x.drawImage(gl,0,0,W,H);
+  x.fillStyle='rgba(251,244,228,.9)';x.fillRect(0,H-40,W,40);x.fillStyle='#3a291c';x.font='700 17px "LXGW WenKai TC",sans-serif';x.textBaseline='middle';x.fillText('iCareer 職涯生活節・'+document.getElementById('nm').textContent,12,H-20);
+  try{document.getElementById('simg').src=cv.toDataURL('image/jpeg',.9);document.getElementById('shot').style.display='flex'}catch(e){}
+};
+document.getElementById('sclose').onclick=()=>{document.getElementById('shot').style.display='none'};
+}
+</script>
+</body>
+</html>
