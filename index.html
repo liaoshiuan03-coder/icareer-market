@@ -182,7 +182,7 @@ h2{font-size:24px;margin:0 0 2px}
   <h2>我的市集小夥伴</h2>
   <p class="sub">每攤蓋章會收到一位小吃夥伴，分數越高版本越稀有；集滿 4 位會遇見榕樹精靈。</p>
   <div class="pals" id="pals"></div>
-  <a class="btn alt sm" id="arlink" href="ar.html" hidden style="margin-top:12px;text-decoration:none">開啟 AR 鏡頭，掃攤位海報</a>
+  <a class="btn alt sm" id="arlink" href="ar.html?v=3" hidden style="margin-top:12px;text-decoration:none">開啟 AR 鏡頭，掃攤位海報</a>
 </section>
 <section class="band">
   <h2>兌換點心</h2>
@@ -397,7 +397,7 @@ function palView(id){
 function ar(id){
   const p=PAL.find(x=>x.id===id),t=tierOf(id);
   open(`<h3>和${p.name}合照</h3><p>對著攤位海報（或任何地方）拍一張照，${p.name}會跳進照片裡。點照片可以換${p.name}的位置。</p>
-  ${LIVE?'<a class="btn" href="ar.html" style="text-decoration:none;margin:0 10px 10px 0">開啟即時 AR 鏡頭</a>':''}<label class="btn filebtn"><input type="file" id="ph" accept="image/*" capture="environment">開相機拍照</label>
+  ${LIVE?'<a class="btn" href="ar.html?v=3" style="text-decoration:none;margin:0 10px 10px 0">開啟即時 AR 鏡頭</a>':''}<label class="btn filebtn"><input type="file" id="ph" accept="image/*" capture="environment">開相機拍照</label>
   <div id="out"></div><p class="kicker">照片只在你的手機裡處理，不會上傳。完成後長按照片即可儲存。</p>
   <div class="row"><button class="btn alt sm" type="button" data-act="close">回市集地圖</button></div>`,'#4d7247');
   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pal(id,t));

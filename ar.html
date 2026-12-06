@@ -26,6 +26,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-famil
 #shot img{max-width:100%;max-height:72vh;border:3px solid #fbf4e4;border-radius:8px}
 #shot p{color:#fff;margin:0}
 button.pill{font:inherit;cursor:pointer}
+video{z-index:0!important}
+.a-canvas{z-index:1!important;background:transparent!important}
 </style>
 <script src="vendor/aframe-v1.5.0.min.js"></script>
 <script src="vendor/mindar-image-aframe.prod.js"></script>
@@ -76,7 +78,7 @@ P.forEach((p,i)=>{
 const sc=document.getElementById('sc');
 const fail=m=>{document.getElementById('load').style.display='none';document.getElementById('err').style.display='grid';if(m)document.getElementById('emsg').textContent=m};
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)fail('這個瀏覽器不支援網頁相機。請用 Safari 或 Chrome 開啟，或回集章護照改用「拍照合照」。');
-sc.addEventListener('arReady',()=>{document.getElementById('load').style.display='none'});
+sc.addEventListener('arReady',()=>{document.getElementById('load').style.display='none';document.querySelectorAll('video').forEach(v=>{v.setAttribute('playsinline','');v.muted=true;v.style.zIndex='0';v.play&&v.play().catch(()=>{})})});
 sc.addEventListener('arError',()=>fail());
 document.getElementById('snap').onclick=()=>{
   const v=document.querySelector('video'),gl=sc.canvas;if(!v||!gl)return;
