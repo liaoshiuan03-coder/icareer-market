@@ -46,12 +46,25 @@ h1,h2,.q{text-wrap:balance}
 .more span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
 .can .track,.can .more{display:block}
+.lead{font-size:17px;color:var(--red);margin:0}
+      .route{list-style:none;padding:0;margin:4px 0 0;position:relative}
+      .route::before{content:"";position:absolute;left:11px;top:1.7em;bottom:1.7em;border-left:2px dashed var(--line)}
+      .route li{position:relative;padding:0 0 0 38px;min-height:3.4em;display:flex;flex-direction:column;justify-content:center;font-size:17px;font-weight:600;line-height:1.4}
+      .route li::before{content:"";position:absolute;left:3px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--leaf)}
+      .route li.on::before{background:var(--leaf)}
+      .route li small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
+      @media (max-height:720px){.lead{font-size:15px;line-height:1.75}.route li{font-size:15px;min-height:3.2em}.route li small{font-size:12px}}
+.q{font-size:26px;line-height:1.7;color:var(--leaf);font-weight:700;text-align:center;margin:0}
+.end h2{font-size:20px;text-align:center;line-height:1.6}
+      .btn{display:block;margin:4px auto 14px;max-width:240px;text-align:center;background:var(--leaf);color:#fbf4e6;text-decoration:none;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;line-height:1.4}
+      .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+      .sm{font-size:14px;line-height:1.75}
+      @media (max-height:720px){.end h2{font-size:18px}.btn{padding:9px 16px;font-size:15px}}
+.cont{color:var(--leaf)}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="book" id="book" aria-label="電子書，左右滑動翻頁">
-
+<div class="app"><div class="book" id="book" aria-label="電子書，左右滑動翻頁">
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p1.jpg" alt="大樹下的一本書與一間小店"></div>
   <div class="frame mid"><div class="scroll">
@@ -60,23 +73,12 @@ h1,h2,.q{text-wrap:balance}
     <p class="meta">作者｜我在國壽開間店</p>
     <div class="rule"></div>
     <p class="meta">閱讀時間 約 2 分鐘</p>
-    <p class="meta" style="margin-top:16px;color:var(--leaf)">← 左右滑動翻頁 →</p>
+    <p class="meta" style="margin-top:16px;color:var(--leaf)">← 滑動或點畫面兩側翻頁 →</p>
   </div></div>
 </div></section>
-
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p2.jpg" alt="一條通往遠方的小路與路標"></div>
   <div class="frame"><div class="scroll">
-    <style>
-      .lead{font-size:17px;color:var(--red);margin:0}
-      .route{list-style:none;padding:0;margin:4px 0 0;position:relative}
-      .route::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;border-left:2px dashed var(--line)}
-      .route li{position:relative;padding:4px 0 4px 38px;font-size:17px;font-weight:600;line-height:1.5}
-      .route li::before{content:"";position:absolute;left:3px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--leaf)}
-      .route li.on::before{background:var(--leaf)}
-      .route li small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
-      @media (max-height:720px){.lead{font-size:15px;line-height:1.75}.route li{font-size:15px;padding:2px 0 2px 38px}.route li small{font-size:12px}}
-    </style>
     <div class="hd"><p class="ch">職涯路線</p><h2>我走過的站</h2><div class="rule"></div></div>
     <ol class="route">
       <li class="on">理賠部<small>理賠企劃・規劃理賠系統</small></li>
@@ -85,8 +87,7 @@ h1,h2,.q{text-wrap:balance}
     </ol>
   </div></div>
 </div></section>
-
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p3.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p3.jpg" alt="樹下的木凳、行李箱與地圖"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">第一章</p><h2>換了位置，換了風景</h2><div class="rule"></div></div>
@@ -94,8 +95,7 @@ h1,h2,.q{text-wrap:balance}
     <p>當初會調職，是因為服務中心轉型，需要同仁前往日本生命保險參訪取經，了解日本服務中心的運作形式，回來帶動服務中心轉型。因此，我被徵召調任到當時的服務中心企劃科。</p>
   </div></div>
 </div></section>
-
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p4.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p4.jpg" alt="一杯茶、筆記本與櫻花花瓣"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">第二章</p><h2>意外派上用場的老本領</h2><div class="rule"></div></div>
@@ -103,19 +103,16 @@ h1,h2,.q{text-wrap:balance}
     <p>此外，在前一個部門累積的辦法流程與系統規劃經驗，也派上了用場。</p>
   </div></div>
 </div></section>
-
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p5.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p5.jpg" alt="小店模型旁長出一株新芽"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">第三章</p><h2>最難的關卡，最大的收穫</h2><div class="rule"></div></div>
     <p>參考日本生命的服務中心樣態，回台後在轉型規劃中，提出可以打造一間國泰人壽服務中心旗艦店。</p>
     <p>於是，從開店選址、服務流程、空間設計、與星巴克洽談異業合作的空間共融、官網建置、開店裝潢，到開店後的活動規劃，我在公司實現了從 0 開始打造一間店的神奇經驗。</p>
-    <p>一開始知道要開店時，還沒想到中間會經歷這麼多挑戰，包含開店過程的各種卡關與質疑的聲音。但我保持「關關難過關關過」的熱忱，正向面對挑戰，也尋求很多部門與各種資源的協助。</p>
-    <p>旗艦店開幕那天，真的覺得收穫滿滿。</p>
+    <p>一開始知道要開店時，還沒想到中間會經歷這麼多挑戰，包含開店過程的各種卡關與質疑的聲音。但我保持「關關難過關關過」的熱忱，正向面對挑戰，也尋求很多部門與各種資源的協助。旗艦店開幕那天，真的覺得收穫滿滿。</p>
   </div></div>
 </div></section>
-
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p8.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p8.jpg" alt="夕陽下半開的店門與小鳥"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">後記</p><h2>給下一位旅人</h2><div class="rule"></div></div>
@@ -123,27 +120,17 @@ h1,h2,.q{text-wrap:balance}
     <p>回想起來，很高興能經歷一段這麼有趣、回味無窮的開店時光。</p>
   </div></div>
 </div></section>
-
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p6.jpg" alt="樹蔭下的長椅與彩旗"></div>
   <div class="frame mid"><div class="scroll">
-    <style>.q{font-size:26px;line-height:1.7;color:var(--leaf);font-weight:700;text-align:center;margin:0}</style>
     <p class="q">「關關難過關關過，<br>正向面對挑戰。」</p>
     <div class="rule"></div>
     <p class="meta">—— 我在國壽開間店</p>
   </div></div>
 </div></section>
-
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p9.jpg" alt="樹下的小書架"></div>
   <div class="frame mid end"><div class="scroll">
-    <style>
-      .end h2{font-size:20px;text-align:center;line-height:1.6}
-      .btn{display:block;margin:4px auto 14px;max-width:240px;text-align:center;background:var(--leaf);color:#fbf4e6;text-decoration:none;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;line-height:1.4}
-      .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-      .sm{font-size:14px;line-height:1.75}
-      @media (max-height:720px){.end h2{font-size:18px}.btn{padding:9px 16px;font-size:15px}}
-    </style>
     <p class="tag">大樹下．職涯真人圖書館｜No.01</p>
     <div class="rule"></div>
     <h2><span class="ph">謝謝你讀完這本書！</span><br><span class="ph">現在換你寫下</span><span class="ph">你的職涯故事吧！</span></h2>
@@ -152,7 +139,6 @@ h1,h2,.q{text-wrap:balance}
     <p class="c sm" style="margin:0">更多故事，歡迎至內網 SharePoint 搜尋：<br><b style="color:var(--red)">大樹下．職涯真人圖書館</b></p>
   </div></div>
 </div></section>
-
 </div>
 <style>
 .bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
@@ -171,68 +157,132 @@ h1,h2,.q{text-wrap:balance}
 {
   const book = document.getElementById('book'), num = document.getElementById('num');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
-  const N = book.children.length;
   let cur = 0;
+  const N = () => book.children.length;
 
-  // 翻頁
-  const go = i => { i = Math.max(0, Math.min(N - 1, i)); book.scrollTo({ left: i * book.clientWidth, behavior: 'smooth' }); };
+  // ── 翻頁：滑動、下方箭頭、點畫面左右兩側 ──
+  const go = i => { i = Math.max(0, Math.min(N() - 1, i)); book.scrollTo({ left: i * book.clientWidth, behavior: 'smooth' }); };
   const update = () => {
     cur = Math.round(book.scrollLeft / book.clientWidth);
-    num.textContent = `${cur + 1} / ${N}`;
-    prev.disabled = cur === 0; next.disabled = cur === N - 1;
+    num.textContent = `${cur + 1} / ${N()}`;
+    prev.disabled = cur === 0; next.disabled = cur === N() - 1;
   };
   book.addEventListener('scroll', update, { passive: true });
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
+  book.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    if (getSelection && String(getSelection())) return;
+    e.clientX < innerWidth / 2 ? go(cur - 1) : go(cur + 1);
+  });
   addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
 
-  // 框內的拉桿與「往下滑」提示
-  const frames = [...document.querySelectorAll('.frame')].map(f => {
-    const s = f.querySelector('.scroll');
-    const track = document.createElement('div'); track.className = 'track';
-    const thumb = document.createElement('div'); thumb.className = 'thumb'; track.append(thumb);
-    const more = document.createElement('div'); more.className = 'more'; more.innerHTML = '<span>往下滑繼續閱讀 ↓</span>';
-    f.append(track, more);
-    const sync = () => {
-      const can = s.scrollHeight > s.clientHeight + 2;
-      f.classList.toggle('can', can);
-      if (!can) return;
-      const th = track.clientHeight, h = Math.max(24, th * s.clientHeight / s.scrollHeight);
-      thumb.style.height = h + 'px';
-      thumb.style.top = (th - h) * (s.scrollTop / (s.scrollHeight - s.clientHeight)) + 'px';
-      more.style.display = s.scrollTop + s.clientHeight >= s.scrollHeight - 6 ? 'none' : '';
-    };
-    s.addEventListener('scroll', sync, { passive: true });
-    return sync;
-  });
-
-  // 避免最後一行只剩一兩個字：不硬斷行，只微調整段字距，讓文字自然排完
-  const lastLine = el => {
+  // ── 量測工具 ──
+  const fits = s => s.scrollHeight <= s.clientHeight + 1;
+  const charTops = el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tops = [];
     while (w.nextNode()) { const t = w.currentNode;
       for (let i = 0; i < t.length; i++) { if (!t.data[i].trim()) continue;
         const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1);
         const b = r.getClientRects(); if (b.length) tops.push(Math.round(b[0].top)); } }
-    if (!tops.length) return { lines: 0, last: 0 };
-    const L = tops[tops.length - 1]; let n = 0; for (let i = tops.length - 1; i >= 0 && Math.abs(tops[i] - L) < 4; i--) n++;
-    const lines = new Set(tops.map(y => Math.round(y / 8))).size;
-    return { lines: tops[0] === L ? 1 : 2, last: n };
+    return tops;
   };
-  function fixOrphans() {
-    document.querySelectorAll('.scroll p:not(.meta):not(.tag):not(.q)').forEach(el => {
-      el.style.letterSpacing = '';
-      let m = lastLine(el); if (m.lines < 2 || m.last >= 3) return;
-      for (const ls of [-0.01, -0.02, 0.01, 0.02, -0.03, 0.03, -0.04, 0.04, 0.05, 0.06, 0.07, 0.08]) {
-        el.style.letterSpacing = ls + 'em'; m = lastLine(el);
-        if (m.lines < 2 || m.last >= 3) return;
+  const lastLineLen = el => { const t = charTops(el); if (!t.length) return 0;
+    const L = t[t.length - 1]; if (t[0] === L) return 99; let n = 0;
+    for (let i = t.length - 1; i >= 0 && Math.abs(t[i] - L) < 4; i--) n++; return n; };
+  // 最後一行只剩一兩個字時，微調整段字距（不硬斷行）
+  const fixOne = el => {
+    el.style.letterSpacing = '';
+    if (lastLineLen(el) >= 3) return;
+    for (const ls of [-0.01, -0.02, 0.01, 0.02, -0.03, 0.03, -0.04, 0.04, 0.05, 0.06, 0.07, 0.08]) {
+      el.style.letterSpacing = ls + 'em'; if (lastLineLen(el) >= 3) return; }
+    el.style.letterSpacing = '';
+  };
+
+  // ── 分頁：寫不完接到下一頁（同一張圖、同樣大小的框）──
+  const chapters = [...document.querySelectorAll('section.chap')].map(sec => ({
+    sec, paras: [...sec.querySelectorAll('.scroll > p')].map(p => p.textContent)
+  }));
+  const PUNCT = '，。、；：！？」）';
+  let extra = [];
+
+  function newPageAfter(src, after, k) {
+    const pg = src.cloneNode(true);
+    const imgs = JSON.parse(src.dataset.imgs || '[]');
+    if (imgs.length) pg.querySelector('.art img').src = imgs[k % imgs.length];
+    pg.classList.remove('chap'); pg.classList.add('chap-cont');
+    const sc = pg.querySelector('.scroll');
+    sc.querySelectorAll(':scope > p').forEach(p => p.remove());
+    const hd = sc.querySelector('.hd');
+    hd.innerHTML = `<p class="ch cont">${hd.querySelector('.ch').textContent}（續）</p><div class="rule"></div>`;
+    after.after(pg); extra.push(pg);
+    return pg;
+  }
+
+  function paginate() {
+    extra.forEach(p => p.remove()); extra = [];
+    for (const { sec, paras } of chapters) {
+      let page = sec, sc = sec.querySelector('.scroll'), k = 0;
+      sc.querySelectorAll(':scope > p').forEach(p => p.remove());
+      const queue = paras.slice();
+      while (queue.length) {
+        const text = queue.shift();
+        const p = document.createElement('p'); p.textContent = text; sc.append(p); fixOne(p);
+        if (fits(sc)) continue;
+        // 放不下：在標點後找一個斷點，讓這頁最後一行不少於 3 字、下一頁至少留 20 字
+        p.style.letterSpacing = '';
+        let placed = false;
+        const cuts = [];
+        for (let i = 20; i <= text.length - 20; i++) if (PUNCT.includes(text[i - 1])) cuts.push(i);
+        for (let k = cuts.length - 1; k >= 0; k--) {
+          p.textContent = text.slice(0, cuts[k]);
+          if (fits(sc) && lastLineLen(p) >= 3) { queue.unshift(text.slice(cuts[k])); placed = true; break; }
+        }
+        if (!placed) {
+          p.remove();
+          if (!sc.querySelector(':scope > p')) {          // 空白頁也放不下：直接放進去，交給框內捲動
+            const q = document.createElement('p'); q.textContent = text; sc.append(q); continue;
+          }
+          queue.unshift(text);
+        }
+        page = newPageAfter(sec, page, ++k); sc = page.querySelector('.scroll');
       }
-      el.style.letterSpacing = '';
+    }
+  }
+
+  // ── 框內捲動的備援（封面、金句等極小螢幕才會用到）──
+  const syncs = [];
+  function setupScroll() {
+    syncs.length = 0;
+    document.querySelectorAll('.frame').forEach(f => {
+      f.querySelectorAll('.track,.more').forEach(x => x.remove());
+      const s = f.querySelector('.scroll');
+      const track = document.createElement('div'); track.className = 'track';
+      const thumb = document.createElement('div'); thumb.className = 'thumb'; track.append(thumb);
+      const more = document.createElement('div'); more.className = 'more'; more.innerHTML = '<span>往下滑繼續閱讀 ↓</span>';
+      f.append(track, more);
+      const sync = () => {
+        const can = s.scrollHeight > s.clientHeight + 2; f.classList.toggle('can', can); if (!can) return;
+        const th = track.clientHeight, h = Math.max(24, th * s.clientHeight / s.scrollHeight);
+        thumb.style.height = h + 'px';
+        thumb.style.top = (th - h) * (s.scrollTop / (s.scrollHeight - s.clientHeight)) + 'px';
+        more.style.display = s.scrollTop + s.clientHeight >= s.scrollHeight - 6 ? 'none' : '';
+      };
+      s.onscroll = sync; syncs.push(sync);
     });
   }
 
-  const layout = () => { fixOrphans(); frames.forEach(f => f()); update(); };
-  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { layout(); book.scrollTo({ left: cur * book.clientWidth }); }, 150); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+  const layout = () => {
+    const page = cur;
+    paginate();
+    document.querySelectorAll('.scroll > p:not(.meta):not(.tag):not(.q)').forEach(p => { if (!p.closest('.chap,.chap-cont')) fixOne(p); });
+    setupScroll(); syncs.forEach(s => s());
+    book.scrollTo({ left: Math.min(page, N() - 1) * book.clientWidth });
+    update();
+  };
+  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(layout, 150); });
+  const imgs = [...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r));
+  Promise.all([document.fonts ? document.fonts.ready : 0, ...imgs]).then(layout);
   layout();
 }
 </script>

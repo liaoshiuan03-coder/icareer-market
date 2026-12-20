@@ -48,18 +48,19 @@ h1,h2,.q{text-wrap:balance}
 .can .track,.can .more{display:block}
 .lead{font-size:17px;color:var(--red);margin:0}
       .route{list-style:none;padding:0;margin:4px 0 0;position:relative}
-      .route::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;border-left:2px dashed var(--line)}
-      .route li{position:relative;padding:4px 0 4px 38px;font-size:17px;font-weight:600;line-height:1.5}
+      .route::before{content:"";position:absolute;left:11px;top:1.7em;bottom:1.7em;border-left:2px dashed var(--line)}
+      .route li{position:relative;padding:0 0 0 38px;min-height:3.4em;display:flex;flex-direction:column;justify-content:center;font-size:17px;font-weight:600;line-height:1.4}
       .route li::before{content:"";position:absolute;left:3px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--leaf)}
       .route li.on::before{background:var(--leaf)}
       .route li small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
-      @media (max-height:720px){.lead{font-size:15px;line-height:1.75}.route li{font-size:15px;padding:2px 0 2px 38px}.route li small{font-size:12px}}
+      @media (max-height:720px){.lead{font-size:15px;line-height:1.75}.route li{font-size:15px;min-height:3.2em}.route li small{font-size:12px}}
 .q{font-size:26px;line-height:1.7;color:var(--leaf);font-weight:700;text-align:center;margin:0}
 .end h2{font-size:20px;text-align:center;line-height:1.6}
       .btn{display:block;margin:4px auto 14px;max-width:240px;text-align:center;background:var(--leaf);color:#fbf4e6;text-decoration:none;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:600;line-height:1.4}
       .btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
       .sm{font-size:14px;line-height:1.75}
       @media (max-height:720px){.end h2{font-size:18px}.btn{padding:9px 16px;font-size:15px}}
+.cont{color:var(--leaf)}
 </style>
 </head>
 <body>
@@ -72,7 +73,7 @@ h1,h2,.q{text-wrap:balance}
     <p class="meta">作者｜逐光的旅人</p>
     <div class="rule"></div>
     <p class="meta">閱讀時間 約 4 分鐘</p>
-    <p class="meta" style="margin-top:16px;color:var(--leaf)">← 左右滑動翻頁 →</p>
+    <p class="meta" style="margin-top:16px;color:var(--leaf)">← 滑動或點畫面兩側翻頁 →</p>
   </div></div>
 </div></section>
 <section class="pg"><div class="sheet">
@@ -87,39 +88,27 @@ h1,h2,.q{text-wrap:balance}
     </ol>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p03.jpg&quot;, &quot;img/p04.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p03.jpg" alt="大樹旁的老房子與遠處工地圍籬"></div>
   <div class="frame"><div class="scroll">
-    <div class="hd"><p class="ch">序章・上</p><h2>故事的起點</h2><div class="rule"></div></div>
+    <div class="hd"><p class="ch">序章</p><h2>故事的起點</h2><div class="rule"></div></div>
     <p>我的職涯起點，來自一個問題：「阿嬤家怎麼不見了？」</p>
     <p>因為高雄捷運工程，阿嬤家的土地受到影響。當時的我不懂不動產，看著長輩們為此煩惱，心裡有種無力感：那是我熟悉的家，可是我什麼都不懂，也不知道能幫上什麼忙。</p>
     <p>帶著這份疑問，大學畢業後，我從財金領域跨考不動產研究所。剛開始，課堂內容對我來說十分陌生，我甚至曾經聽不懂課，回家哭著對爸媽說：「我想休學。」</p>
-  </div></div>
-</div></section>
-<section class="pg"><div class="sheet">
-  <div class="art"><img src="img/p04.jpg" alt="堆著課本與安全帽的書桌"></div>
-  <div class="frame"><div class="scroll">
-    <div class="hd"><p class="ch">序章・下</p><h2>故事的起點</h2><div class="rule"></div></div>
     <p>爸爸向經營營造廠的朋友提起我的狀況，朋友便說：「叫妳女兒來我們公司實習啊！有不懂的地方，也可以問問公司的哥哥姊姊。」就這樣，我開始一邊實習、一邊學習，在一次次嘗試中，找到了感興趣的方向：我想學估價！</p>
     <p>為了學習估價，我曾北上工作；後來因為家人的牽掛回到高雄，也曾暫時離開估價領域，直到等到南部估價師事務所的機會，才又回到喜歡的工作。累積實務經驗後，我看到國泰人壽開出鑑價職缺，便決定給自己一個機會，勇敢投出履歷，最後加入放款部鑑價二科。</p>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p05.jpg&quot;, &quot;img/p06.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p05.jpg" alt="有行道樹與捷運站的街道"></div>
   <div class="frame"><div class="scroll">
-    <div class="hd"><p class="ch">第一章・上</p><h2>換了位置，換了風景</h2><div class="rule"></div></div>
+    <div class="hd"><p class="ch">第一章</p><h2>換了位置，換了風景</h2><div class="rule"></div></div>
     <p>雖然轉換前後的工作都與不動產估價有關，同樣包括蒐集資料、調查不動產現況、分析市場行情及製作估價報告，但進入國泰後，我多了「研究與簡報分享」的機會。</p>
     <p>長官鼓勵我們從日常工作中尋找有興趣的主題，進一步了解一個地區的發展歷史、現況及未來展望，再透過簡報與同仁分享。</p>
-  </div></div>
-</div></section>
-<section class="pg"><div class="sheet">
-  <div class="art"><img src="img/p06.jpg" alt="手繪街區地圖的筆記本與放大鏡"></div>
-  <div class="frame"><div class="scroll">
-    <div class="hd"><p class="ch">第一章・下</p><h2>換了位置，換了風景</h2><div class="rule"></div></div>
     <p>在這樣的過程中，我開始更留意生活周遭的變化：一條新開闢的道路、一座捷運站的興建，或是一家商場的進駐，都可能慢慢改變一個地方的生活樣貌。走在熟悉的街道上，我會試著多看一點、多想一點；而這些日常觀察，又能帶回工作中靈活運用。鑑價因此不只是一份工作，也成為我認識這座城市的另一種方式。</p>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p07.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p07.jpg" alt="捲尺、相機與房屋照片"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">第二章</p><h2>意外派上用場的老本領</h2><div class="rule"></div></div>
@@ -127,7 +116,7 @@ h1,h2,.q{text-wrap:balance}
     <p>也讓我發現，以前累積的經驗，不一定會在當下看見成果，卻可能在下一段旅程中，成為自己的底氣。</p>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p08.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p08.jpg" alt="地圖上繞了一圈的路徑與指南針"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">第三章</p><h2>最難的關卡，最大的收穫</h2><div class="rule"></div></div>
@@ -136,7 +125,7 @@ h1,h2,.q{text-wrap:balance}
     <p>曾經覺得自己好像繞了一段路，後來才發現，那些嘗試、挫折和累積，都幫助我更了解自己想要什麼，也讓我在機會出現時，有勇氣踏出下一步。</p>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p09.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p09.jpg" alt="安靜的會議室與一杯茶"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">NG 片段</p><h2>初來乍到的糗事</h2><div class="rule"></div></div>
@@ -145,7 +134,7 @@ h1,h2,.q{text-wrap:balance}
     <p>後來，我開始在會議前多做準備，遇到不熟悉的地方，也主動向同事請教，面對提問時漸漸能從容應對。不知道並不可怕，願意承認不足、繼續學習，才能讓自己一次比一次更有信心。</p>
   </div></div>
 </div></section>
-<section class="pg"><div class="sheet">
+<section class="pg chap" data-imgs="[&quot;img/p10.jpg&quot;]"><div class="sheet">
   <div class="art"><img src="img/p10.jpg" alt="朝著陽光生長的小樹苗"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">後記</p><h2>給下一位旅人</h2><div class="rule"></div></div>
@@ -191,68 +180,132 @@ h1,h2,.q{text-wrap:balance}
 {
   const book = document.getElementById('book'), num = document.getElementById('num');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
-  const N = book.children.length;
   let cur = 0;
+  const N = () => book.children.length;
 
-  // 翻頁
-  const go = i => { i = Math.max(0, Math.min(N - 1, i)); book.scrollTo({ left: i * book.clientWidth, behavior: 'smooth' }); };
+  // ── 翻頁：滑動、下方箭頭、點畫面左右兩側 ──
+  const go = i => { i = Math.max(0, Math.min(N() - 1, i)); book.scrollTo({ left: i * book.clientWidth, behavior: 'smooth' }); };
   const update = () => {
     cur = Math.round(book.scrollLeft / book.clientWidth);
-    num.textContent = `${cur + 1} / ${N}`;
-    prev.disabled = cur === 0; next.disabled = cur === N - 1;
+    num.textContent = `${cur + 1} / ${N()}`;
+    prev.disabled = cur === 0; next.disabled = cur === N() - 1;
   };
   book.addEventListener('scroll', update, { passive: true });
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
+  book.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    if (getSelection && String(getSelection())) return;
+    e.clientX < innerWidth / 2 ? go(cur - 1) : go(cur + 1);
+  });
   addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
 
-  // 框內的拉桿與「往下滑」提示
-  const frames = [...document.querySelectorAll('.frame')].map(f => {
-    const s = f.querySelector('.scroll');
-    const track = document.createElement('div'); track.className = 'track';
-    const thumb = document.createElement('div'); thumb.className = 'thumb'; track.append(thumb);
-    const more = document.createElement('div'); more.className = 'more'; more.innerHTML = '<span>往下滑繼續閱讀 ↓</span>';
-    f.append(track, more);
-    const sync = () => {
-      const can = s.scrollHeight > s.clientHeight + 2;
-      f.classList.toggle('can', can);
-      if (!can) return;
-      const th = track.clientHeight, h = Math.max(24, th * s.clientHeight / s.scrollHeight);
-      thumb.style.height = h + 'px';
-      thumb.style.top = (th - h) * (s.scrollTop / (s.scrollHeight - s.clientHeight)) + 'px';
-      more.style.display = s.scrollTop + s.clientHeight >= s.scrollHeight - 6 ? 'none' : '';
-    };
-    s.addEventListener('scroll', sync, { passive: true });
-    return sync;
-  });
-
-  // 避免最後一行只剩一兩個字：不硬斷行，只微調整段字距，讓文字自然排完
-  const lastLine = el => {
+  // ── 量測工具 ──
+  const fits = s => s.scrollHeight <= s.clientHeight + 1;
+  const charTops = el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tops = [];
     while (w.nextNode()) { const t = w.currentNode;
       for (let i = 0; i < t.length; i++) { if (!t.data[i].trim()) continue;
         const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1);
         const b = r.getClientRects(); if (b.length) tops.push(Math.round(b[0].top)); } }
-    if (!tops.length) return { lines: 0, last: 0 };
-    const L = tops[tops.length - 1]; let n = 0; for (let i = tops.length - 1; i >= 0 && Math.abs(tops[i] - L) < 4; i--) n++;
-    const lines = new Set(tops.map(y => Math.round(y / 8))).size;
-    return { lines: tops[0] === L ? 1 : 2, last: n };
+    return tops;
   };
-  function fixOrphans() {
-    document.querySelectorAll('.scroll p:not(.meta):not(.tag):not(.q)').forEach(el => {
-      el.style.letterSpacing = '';
-      let m = lastLine(el); if (m.lines < 2 || m.last >= 3) return;
-      for (const ls of [-0.01, -0.02, 0.01, 0.02, -0.03, 0.03, -0.04, 0.04, 0.05, 0.06, 0.07, 0.08]) {
-        el.style.letterSpacing = ls + 'em'; m = lastLine(el);
-        if (m.lines < 2 || m.last >= 3) return;
+  const lastLineLen = el => { const t = charTops(el); if (!t.length) return 0;
+    const L = t[t.length - 1]; if (t[0] === L) return 99; let n = 0;
+    for (let i = t.length - 1; i >= 0 && Math.abs(t[i] - L) < 4; i--) n++; return n; };
+  // 最後一行只剩一兩個字時，微調整段字距（不硬斷行）
+  const fixOne = el => {
+    el.style.letterSpacing = '';
+    if (lastLineLen(el) >= 3) return;
+    for (const ls of [-0.01, -0.02, 0.01, 0.02, -0.03, 0.03, -0.04, 0.04, 0.05, 0.06, 0.07, 0.08]) {
+      el.style.letterSpacing = ls + 'em'; if (lastLineLen(el) >= 3) return; }
+    el.style.letterSpacing = '';
+  };
+
+  // ── 分頁：寫不完接到下一頁（同一張圖、同樣大小的框）──
+  const chapters = [...document.querySelectorAll('section.chap')].map(sec => ({
+    sec, paras: [...sec.querySelectorAll('.scroll > p')].map(p => p.textContent)
+  }));
+  const PUNCT = '，。、；：！？」）';
+  let extra = [];
+
+  function newPageAfter(src, after, k) {
+    const pg = src.cloneNode(true);
+    const imgs = JSON.parse(src.dataset.imgs || '[]');
+    if (imgs.length) pg.querySelector('.art img').src = imgs[k % imgs.length];
+    pg.classList.remove('chap'); pg.classList.add('chap-cont');
+    const sc = pg.querySelector('.scroll');
+    sc.querySelectorAll(':scope > p').forEach(p => p.remove());
+    const hd = sc.querySelector('.hd');
+    hd.innerHTML = `<p class="ch cont">${hd.querySelector('.ch').textContent}（續）</p><div class="rule"></div>`;
+    after.after(pg); extra.push(pg);
+    return pg;
+  }
+
+  function paginate() {
+    extra.forEach(p => p.remove()); extra = [];
+    for (const { sec, paras } of chapters) {
+      let page = sec, sc = sec.querySelector('.scroll'), k = 0;
+      sc.querySelectorAll(':scope > p').forEach(p => p.remove());
+      const queue = paras.slice();
+      while (queue.length) {
+        const text = queue.shift();
+        const p = document.createElement('p'); p.textContent = text; sc.append(p); fixOne(p);
+        if (fits(sc)) continue;
+        // 放不下：在標點後找一個斷點，讓這頁最後一行不少於 3 字、下一頁至少留 20 字
+        p.style.letterSpacing = '';
+        let placed = false;
+        const cuts = [];
+        for (let i = 20; i <= text.length - 20; i++) if (PUNCT.includes(text[i - 1])) cuts.push(i);
+        for (let k = cuts.length - 1; k >= 0; k--) {
+          p.textContent = text.slice(0, cuts[k]);
+          if (fits(sc) && lastLineLen(p) >= 3) { queue.unshift(text.slice(cuts[k])); placed = true; break; }
+        }
+        if (!placed) {
+          p.remove();
+          if (!sc.querySelector(':scope > p')) {          // 空白頁也放不下：直接放進去，交給框內捲動
+            const q = document.createElement('p'); q.textContent = text; sc.append(q); continue;
+          }
+          queue.unshift(text);
+        }
+        page = newPageAfter(sec, page, ++k); sc = page.querySelector('.scroll');
       }
-      el.style.letterSpacing = '';
+    }
+  }
+
+  // ── 框內捲動的備援（封面、金句等極小螢幕才會用到）──
+  const syncs = [];
+  function setupScroll() {
+    syncs.length = 0;
+    document.querySelectorAll('.frame').forEach(f => {
+      f.querySelectorAll('.track,.more').forEach(x => x.remove());
+      const s = f.querySelector('.scroll');
+      const track = document.createElement('div'); track.className = 'track';
+      const thumb = document.createElement('div'); thumb.className = 'thumb'; track.append(thumb);
+      const more = document.createElement('div'); more.className = 'more'; more.innerHTML = '<span>往下滑繼續閱讀 ↓</span>';
+      f.append(track, more);
+      const sync = () => {
+        const can = s.scrollHeight > s.clientHeight + 2; f.classList.toggle('can', can); if (!can) return;
+        const th = track.clientHeight, h = Math.max(24, th * s.clientHeight / s.scrollHeight);
+        thumb.style.height = h + 'px';
+        thumb.style.top = (th - h) * (s.scrollTop / (s.scrollHeight - s.clientHeight)) + 'px';
+        more.style.display = s.scrollTop + s.clientHeight >= s.scrollHeight - 6 ? 'none' : '';
+      };
+      s.onscroll = sync; syncs.push(sync);
     });
   }
 
-  const layout = () => { fixOrphans(); frames.forEach(f => f()); update(); };
-  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { layout(); book.scrollTo({ left: cur * book.clientWidth }); }, 150); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+  const layout = () => {
+    const page = cur;
+    paginate();
+    document.querySelectorAll('.scroll > p:not(.meta):not(.tag):not(.q)').forEach(p => { if (!p.closest('.chap,.chap-cont')) fixOne(p); });
+    setupScroll(); syncs.forEach(s => s());
+    book.scrollTo({ left: Math.min(page, N() - 1) * book.clientWidth });
+    update();
+  };
+  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(layout, 150); });
+  const imgs = [...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r));
+  Promise.all([document.fonts ? document.fonts.ready : 0, ...imgs]).then(layout);
   layout();
 }
 </script>
