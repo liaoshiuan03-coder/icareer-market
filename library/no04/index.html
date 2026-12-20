@@ -61,6 +61,14 @@ h1,h2,.q{text-wrap:balance}
       .sm{font-size:14px;line-height:1.75}
       @media (max-height:720px){.end h2{font-size:18px}.btn{padding:9px 16px;font-size:15px}}
 .cont{color:var(--leaf)}
+.route.dense{columns:2;column-gap:10px;counter-reset:st}
+.route.dense::before{display:none}
+.route.dense li{break-inside:avoid;min-height:2.6em;font-size:15px;padding-left:30px;counter-increment:st}
+.route.dense li::before{content:counter(st);width:22px;height:22px;margin-top:-11px;left:0;border:0;color:#fbf4e6;font:600 12px/22px "Noto Serif TC",serif;text-align:center;background:var(--leaf)}
+.route.dense li:not(.on)::before{background:var(--paper);color:var(--leaf);border:2px solid var(--leaf);line-height:18px}
+.route.dense li small{font-size:11px}
+.route.dense li{white-space:nowrap}
+@media (max-width:370px){.route.dense li{font-size:13.5px;padding-left:27px}}
 </style>
 </head>
 <body>
@@ -69,7 +77,7 @@ h1,h2,.q{text-wrap:balance}
   <div class="art"><img src="img/p01.jpg" alt="大榕樹下望向光束的旅人"></div>
   <div class="frame mid"><div class="scroll">
     <p class="tag">大樹下．職涯真人圖書館｜No.04</p>
-    <h1>逐光的旅人</h1>
+    <h1><span class="ph">逐光的旅人</span></h1>
     <p class="meta">作者｜逐光的旅人</p>
     <div class="rule"></div>
     <p class="meta">閱讀時間 約 4 分鐘</p>
@@ -158,7 +166,7 @@ h1,h2,.q{text-wrap:balance}
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p11.jpg" alt="掛在樹枝上的溫暖提燈"></div>
   <div class="frame mid"><div class="scroll">
-    <p class="q">「以前累積的經驗，<br>可能在下一段旅程中，<br>成為自己的底氣。」</p>
+    <p class="q" style="font-size:26px"><span class="ph">「以前累積的經驗，</span><br><span class="ph">可能在下一段旅程中，</span><br><span class="ph">成為自己的底氣。」</span></p>
     <div class="rule"></div>
     <p class="meta">—— 逐光的旅人</p>
   </div></div>
