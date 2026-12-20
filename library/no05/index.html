@@ -51,7 +51,11 @@ h1,h2,.q{text-wrap:balance}
       .route::before{content:"";position:absolute;left:11px;top:1.7em;bottom:1.7em;border-left:2px dashed var(--line)}
       .route li{position:relative;padding:0 0 0 38px;min-height:3.4em;display:flex;flex-direction:column;justify-content:center;font-size:17px;font-weight:600;line-height:1.4}
       .route li::before{content:"";position:absolute;left:3px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:3px solid var(--leaf)}
-      .route li.on::before{background:var(--leaf)}
+      .route li.hl{color:var(--leaf)}
+      .route li.hl::before{background:var(--leaf)}
+      .route li small{font-weight:400}
+      .legend{font-size:12px;color:var(--mute);margin:-4px 0 6px;display:flex;align-items:center;gap:6px}
+      .legend i{width:10px;height:10px;border-radius:50%;background:var(--leaf);display:inline-block}
       .route li small{display:block;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
       @media (max-height:720px){.lead{font-size:15px;line-height:1.75}.route li{font-size:15px;min-height:3.2em}.route li small{font-size:12px}}
 .q{font-size:26px;line-height:1.7;color:var(--leaf);font-weight:700;text-align:center;margin:0}
@@ -61,14 +65,6 @@ h1,h2,.q{text-wrap:balance}
       .sm{font-size:14px;line-height:1.75}
       @media (max-height:720px){.end h2{font-size:18px}.btn{padding:9px 16px;font-size:15px}}
 .cont{color:var(--leaf)}
-.route.dense{columns:2;column-gap:10px;counter-reset:st}
-.route.dense::before{display:none}
-.route.dense li{break-inside:avoid;min-height:2.6em;font-size:15px;padding-left:30px;counter-increment:st}
-.route.dense li::before{content:counter(st);width:22px;height:22px;margin-top:-11px;left:0;border:0;color:#fbf4e6;font:600 12px/22px "Noto Serif TC",serif;text-align:center;background:var(--leaf)}
-.route.dense li:not(.on)::before{background:var(--paper);color:var(--leaf);border:2px solid var(--leaf);line-height:18px}
-.route.dense li small{font-size:11px}
-.route.dense li{white-space:nowrap}
-@media (max-width:370px){.route.dense li{font-size:13.5px;padding-left:27px}}
 </style>
 </head>
 <body>
@@ -88,17 +84,18 @@ h1,h2,.q{text-wrap:balance}
   <div class="art"><img src="img/p02.jpg" alt="有許多踏腳石的長路"></div>
   <div class="frame"><div class="scroll">
     <div class="hd"><p class="ch">職涯路線</p><h2>我走過的站</h2><div class="rule"></div></div>
-    <ol class="route dense">
-      <li class="on">放款審查科</li>
-      <li class="on">放款業務推展科<small>本書的主線</small></li>
-      <li class="on">資產管理科</li>
-      <li class="on">法人金融科</li>
-      <li class="on">資產管理科</li>
-      <li class="on">放款業務推展科</li>
-      <li class="on">資產管理科</li>
-      <li class="on">放款企畫科</li>
-      <li class="on">放款業務推展科</li>
-      <li>資產管理科<small>現職</small></li>
+    <p class="legend"><i></i>本書分享的職涯轉換</p>
+    <ol class="route">
+      <li class="hl">放款審查科</li>
+      <li class="hl">放款業務推展科</li>
+      <li>資產管理科</li>
+      <li>法人金融科</li>
+      <li>資產管理科</li>
+      <li>放款業務推展科</li>
+      <li>資產管理科</li>
+      <li>放款企畫科</li>
+      <li>放款業務推展科</li>
+      <li>放款部<small>放款資產管理科</small></li>
     </ol>
   </div></div>
 </div></section>
@@ -160,9 +157,9 @@ h1,h2,.q{text-wrap:balance}
 <section class="pg"><div class="sheet">
   <div class="art"><img src="img/p10.jpg" alt="朝著太陽的向日葵"></div>
   <div class="frame mid"><div class="scroll">
-    <p class="q" style="font-size:20px"><span class="ph">「從 I 人變成半 E 人，</span><br><span class="ph">面對會議雖然仍會不安，</span><br><span class="ph">但已經能正常發揮。」</span></p>
-    <div class="rule"></div>
-    <p class="meta">—— 放款螺絲釘</p>
+    <p class="q" style="font-size:24px"><span class="ph">「先盤點自身業務與能力，</span><br><span class="ph">再轉換成對方的語言，</span><br><span class="ph">縮短雙方磨合的時間。」</span></p>
+        <div class="rule"></div>
+        <p class="meta">—— 放款螺絲釘</p>
   </div></div>
 </div></section>
 <section class="pg"><div class="sheet">
