@@ -59,9 +59,9 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .btitle small{color:var(--mute);font-size:14px}
 .btitle h1{font-size:30px}
 .steps{display:flex;gap:6px;margin:12px 0 2px}
-.steps span{flex:1;text-align:center;font-size:14px;padding:6px 2px;border-radius:99px;background:rgba(251,246,236,.75);color:var(--mute)}
-.steps span.on{background:var(--orange);color:#fff;font-weight:700}
-.steps span.done{background:var(--leaf);color:#fff}
+.steps button{border:0;min-height:40px;cursor:pointer;flex:1;text-align:center;font-size:14px;padding:6px 2px;border-radius:99px;background:rgba(251,246,236,.75);color:var(--mute)}
+.steps button.on{background:var(--orange);color:#fff;font-weight:700}
+.steps button.done{background:var(--leaf);color:#fff}
 .panel{padding:16px;margin-top:12px}
 .panel h2{font-size:23px}
 .intro{font-size:17px;margin:8px 0 0}
@@ -126,6 +126,18 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .ovin{max-width:440px;width:100%;padding:16px;max-height:92vh;overflow:auto}
 .ovin img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 @media print{body{background:#fff}body::before,.hero,.back,.noprint,.foot,.row,.toast{display:none!important}.nb{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+.btitle .back,.title .back{position:static;margin-bottom:8px;box-shadow:0 2px 0 var(--edge)}
+.hero::after{height:12%!important}
+@media(min-width:900px){
+ .app.home{max-width:1120px}.app.page{max-width:760px}
+ .app.home .hero img{border-radius:0 0 24px 24px}
+ .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 24px;align-items:start;padding:0 12px}
+ .colL{position:sticky;top:12px}
+ .list{grid-template-columns:1fr 1fr}
+ .opts{grid-template-columns:1fr}
+ .title h1{font-size:46px}.btitle h1{font-size:36px}
+ .foot{max-width:1120px}
+}
 .qi{display:grid;gap:6px}
 textarea.qa{min-height:90px;margin:0 0 4px;box-shadow:inset 0 0 0 2px var(--yellow)}
 .qs{display:grid;gap:8px;margin-top:10px}
@@ -287,25 +299,25 @@ const boothScene=b=>`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(b.n
 
 function home(){
   const L=D.filter(b=>b.day===day),nc=noteCount(),cnt=d=>D.filter(b=>b.day===d).reduce((n,b)=>n+(b.units||1),0);
-  A.innerHTML=`<div class="hero"><img src="kv.jpg" alt="2027 iCareer 職涯生活節：大樹下，讓故事相遇，讓可能發生。1/14（四）、1/15（五）13:30–16:30，國泰人壽仁愛大樓一樓大廳"></div>
+  A.className="app home";A.innerHTML=`<div class="hero"><img src="kv.jpg" alt="2027 iCareer 職涯生活節：大樹下，讓故事相遇，讓可能發生。1/14（四）、1/15（五）13:30–16:30，國泰人壽仁愛大樓一樓大廳"></div>
   <h1 class="sr">2027 iCareer 職涯生活節</h1>
-  <div class="date"><span>1/14（四）・1/15（五）13:30–16:30</span><span>仁愛大樓一樓大廳</span></div>
+  <div class="cols"><div class="colL"><div class="date"><span>1/14（四）・1/15（五）13:30–16:30</span><span>仁愛大樓一樓大廳</span></div>
   <div class="band"><div class="rules paper"><h2>怎麼<em>玩</em>？</h2>
    <ol><li><b>玩一玩</b>掃攤位 QR code，玩 1 分鐘小遊戲</li>
-   <li><b>小任務</b>從 6 個基本問題中，至少挑 1 題問攤位夥伴，把聽到的回答記成筆記</li>
+   <li><b>聊一聊</b>從 6 個基本問題中，至少挑 1 題問攤位夥伴，把聽到的回答記成筆記</li>
    <li><b>蓋個章</b>把筆記給攤位夥伴看，就能在探索護照蓋章</li></ol>
    <div class="adv"><b>想更進一步？</b><p>對某個職位有興趣，可以到 iCareer 設定目標職位，看看自己還缺哪些能力、哪些最需要優先準備。操作方式請參考探索護照裡的 iCareer 操作說明。</p><a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a></div></div>
-  <button type="button" class="notebtn paper" data-notes><span><b>匯出我的筆記</b><small>${nc?`已記下 ${nc} 個單位，可以存成筆記卡留念`:'逛完攤位，把筆記存成一張筆記卡'}</small></span><span class="go">打開 →</span></button></div>
-  <div class="band"><span class="tag">今天的攤位</span>
+  <button type="button" class="notebtn paper" data-notes><span><b>匯出我的筆記</b><small>${nc?`已記下 ${nc} 個單位，可以存成筆記卡留念`:'逛完攤位，把筆記存成一張筆記卡'}</small></span><span class="go">打開 →</span></button></div></div>
+  <div class="colR"><div class="band"><span class="tag">今天的攤位</span>
   <div class="tabs" role="group" aria-label="選擇日期">${['1/14','1/15'].map(d=>`<button type="button" data-day="${d}" aria-pressed="${d===day}">${d}（${d==='1/14'?'四':'五'}）・${cnt(d)} 個單位</button>`).join('')}</div>
-  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b>${b.note?`<small>${esc(b.note)}</small>`:''}</span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div>`;
+  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b>${b.note?`<small>${esc(b.note)}</small>`:''}</span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div></div></div>`;
   window.scrollTo(0,0);
 }
 
 function shell(b,step,inner){
-  A.innerHTML=`<div class="hero bh"><a class="back" href="#">← 全部攤位</a><img src="booth.jpg" alt=""></div>
-  <div class="btitle"><small>攤位 ${b.no}・${b.day}</small><h1>${esc(b.name)}</h1></div>
-  <div class="band" style="padding-top:4px"><div class="steps">${['玩一玩','聊一聊','蓋個章'].map((s,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i+1} ${s}</span>`).join('')}</div>${inner}</div>`;
+  A.className="app page";A.innerHTML=`<div class="hero"><img src="kv.jpg" alt=""></div>
+  <div class="btitle"><a class="back" href="#">← 全部攤位</a><br><small>攤位 ${b.no}・${b.day}</small><h1>${esc(b.name)}</h1></div>
+  <div class="band" style="padding-top:4px"><div class="steps" role="tablist">${['玩一玩','聊一聊','蓋個章'].map((s,i)=>`<button type="button" role="tab" aria-selected="${i===step}" data-step="${i}" class="${i===step?'on':i<step?'done':''}">${i+1} ${s}</button>`).join('')}</div>${inner}</div>`;
   window.scrollTo(0,0);
 }
 function booth(b){play(b)}
@@ -369,13 +381,13 @@ function catchGame(b,g,host){
 }
 function chat(b){
   const n=S.notes[b.id]||{};n.q=n.q||[];n.a=n.a||{};if(n.o==null)n.o=n.t||'';delete n.t;S.notes[b.id]=n;
-  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><div class="tip"><b>小任務</b>至少挑 1 題問攤位夥伴，點一下題目就能把回答記下來。等一下把筆記給攤位夥伴看，就能蓋章。</div><p class="note">筆記會存在你的手機裡，逛完可以存成一張筆記卡，留作紀念。</p>
+  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><div class="tip">至少挑 1 題來問，點題目就能記下回答。<br>清單外的問題，寫在下方「自由提問」。<br>寫完給攤位夥伴看筆記，就能蓋章。</div><p class="note">筆記存在你的手機裡，逛完可以匯出成筆記卡留念。</p>
   <div class="qs" id="qs"></div>
-  <label class="lb" for="ot">其他筆記</label>
-  <textarea id="ot" placeholder="其他想記下來的，例如：想多了解的職位、可以再約聊的人……">${esc(n.o)}</textarea>
+  <label class="lb" for="ot">自由提問／其他筆記</label>
+  <textarea id="ot" placeholder="例如：我問了「部門有輪調機會嗎？」，他們說……">${esc(n.o)}</textarea>
   <div class="saved" id="sv" aria-live="polite"></div>
-  <div class="more"><b>想多認識這個單位的職位？</b><p class="note">到 iCareer 看最新的職位說明，也可以設定你的目標職位。</p>${ICAREER?`<a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a>`:''}</div>
-  <div class="row"><button class="btn" type="button" data-stamp>寫好了，去蓋章</button></div><p class="fb w" id="need" aria-live="polite"></p></div>`);
+  <div class="more"><b>想多認識這個單位的職位？看看自己還差什麼？</b><p class="note">歡迎在 iCareer 把這個單位的職位設為目標職位，再和單位窗口聊聊可以怎麼補強能力吧！</p>${ICAREER?`<a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a>`:''}</div>
+  <div class="row"><button class="btn" type="button" data-stamp>寫好了，去蓋章</button><button class="btn alt" type="button" data-step="0">← 回上一步：玩一玩</button></div><p class="fb w" id="need" aria-live="polite"></p></div>`);
   const keep=()=>{n.at=Date.now();save();$('#sv').textContent='已存到「我的職涯筆記」'};
   const draw=()=>{$('#qs').innerHTML=Q.map((q,i)=>{const on=n.q.includes(i);return `<div class="qi"><button type="button" class="q" aria-pressed="${on}" data-q="${i}"><b>Q${i+1}</b><span>${q}</span></button>${on?`<textarea class="qa" data-a="${i}" aria-label="Q${i+1} 我問到的" placeholder="攤位夥伴怎麼說？">${esc(n.a[i]||'')}</textarea>`:''}</div>`}).join('')};
   draw();
@@ -387,7 +399,7 @@ function chat(b){
 }
 function confirmLike(q){if(q.dataset.sure)return true;q.dataset.sure=1;const s=q.querySelector('span');const old=s.textContent;s.textContent='已經有筆記了，再點一次會刪掉這題的筆記';setTimeout(()=>{if(q.isConnected){s.textContent=old;delete q.dataset.sure}},2500);return false}
 const answered=id=>{const n=S.notes[id];return !!(n&&(n.q||[]).some(i=>qText(n,i)))};
-function noteHTML(n){const o=(n.o||n.t||'').trim();return (n.q||[]).filter(i=>qText(n,i)).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i))}</p>`).join('')+(o?`<p class="qq">其他筆記</p><p>${esc(o)}</p>`:'')}
+function noteHTML(n){const o=(n.o||n.t||'').trim();return (n.q||[]).filter(i=>qText(n,i)).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i))}</p>`).join('')+(o?`<p class="qq">自由提問／其他筆記</p><p>${esc(o)}</p>`:'')}
 function stamp(b){
   const next=D.filter(x=>x.day===b.day&&x.id!==b.id&&!S.played[x.id]&&!hasNote(x.id))[0];
   shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>給攤位夥伴<em>看筆記</em></h2><p class="note">把這頁給攤位夥伴看，就能在探索護照蓋章。</p></div></div>
@@ -398,31 +410,31 @@ function noteText(){
   const L=D.filter(b=>hasNote(b.id));
   return ['iCareer 職涯生活節｜我的職涯筆記',''].concat(L.flatMap(b=>{const n=S.notes[b.id];const r=['【'+b.name+'】'];
     (n.q||[]).forEach(i=>{r.push('Q：'+Q[i]);const t=qText(n,i);r.push('A：'+(t||'（沒有寫）'))});
-    const o=(n.o||n.t||'').trim();if(o)r.push('其他筆記：'+o);r.push('');return r})).join('\n');
+    const o=(n.o||n.t||'').trim();if(o)r.push('自由提問／其他筆記：'+o);r.push('');return r})).join('\n');
 }
 function notes(){
   const L=D.filter(b=>hasNote(b.id));
-  A.innerHTML=`<div class="hero bh"><a class="back" href="#">← 全部攤位</a><img src="booth.jpg" alt=""></div>
-  <div class="title"><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位「聊一聊」時點問題寫下重點，就會出現在這裡。'}</p></div>
-  <div class="band">${L.map(b=>{const n=S.notes[b.id],o=(n.o||n.t||'').trim();return `<div class="nb paper"><h3>${esc(b.name)}</h3>${(n.q||[]).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i)||'（還沒寫）')}</p>`).join('')}${o?`<p class="qq">其他筆記</p><p>${esc(o)}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
-  ${L.length?`<div class="row noprint"><button class="btn" type="button" data-img>存成筆記卡圖片</button><button class="btn alt" type="button" data-pdf>存成 PDF</button><a class="btn alt" id="mail" href="#" data-mail>寄到我的信箱</a><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
+  A.className="app page";A.innerHTML=`<div class="hero"><img src="kv.jpg" alt=""></div>
+  <div class="title"><a class="back" href="#">← 全部攤位</a><br><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位「聊一聊」時點問題寫下重點，就會出現在這裡。'}</p></div>
+  <div class="band">${L.map(b=>{const n=S.notes[b.id],o=(n.o||n.t||'').trim();return `<div class="nb paper"><h3>${esc(b.name)}</h3>${(n.q||[]).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i)||'（還沒寫）')}</p>`).join('')}${o?`<p class="qq">自由提問／其他筆記</p><p>${esc(o)}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
+  ${L.length?`<div class="row noprint"><button class="btn" type="button" data-img>存成筆記卡圖片</button><a class="btn alt" id="mail" href="#" data-mail>寄到我的信箱</a><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
   window.scrollTo(0,0);
 }
 
 function wrap(c,t,w){const out=[];for(const para of String(t).split('\n')){let line='';for(const ch of para){if(c.measureText(line+ch).width>w&&line){out.push(line);line=ch}else line+=ch}out.push(line)}return out}
 async function makeCard(){
   const L=D.filter(b=>hasNote(b.id));const W=1080,P=72,IW=W-P*2-64;
-  const img=new Image();img.src='booth.jpg';await img.decode().catch(()=>{});try{await document.fonts.ready}catch(e){}
+  const img=new Image();img.src='kv.jpg';await img.decode().catch(()=>{});try{await document.fonts.ready}catch(e){}
   const c=document.createElement('canvas').getContext('2d');const F=(s,w)=>`${w||400} ${s}px Huninn, "Noto Sans TC", sans-serif`;
-  const blocks=L.map(b=>{const n=S.notes[b.id],rows=[];(n.q||[]).filter(i=>qText(n,i)).forEach(i=>{rows.push(['q','Q'+(i+1)+' '+Q[i]]);rows.push(['a',qText(n,i)])});const o=(n.o||n.t||'').trim();if(o){rows.push(['q','其他筆記']);rows.push(['a',o])}return {b,rows}});
+  const blocks=L.map(b=>{const n=S.notes[b.id],rows=[];(n.q||[]).filter(i=>qText(n,i)).forEach(i=>{rows.push(['q','Q'+(i+1)+' '+Q[i]]);rows.push(['a',qText(n,i)])});const o=(n.o||n.t||'').trim();if(o){rows.push(['q','自由提問／其他筆記']);rows.push(['a',o])}return {b,rows}});
   const lines=bl=>{let h=80;bl.rows.forEach(([k,t])=>{c.font=F(k==='q'?30:34);h+=wrap(c,t,IW).length*(k==='q'?44:52)+(k==='a'?18:4)});return h+24};
-  const top=W*272/903+150;let H=top+P;blocks.forEach(bl=>H+=lines(bl)+28);H+=120;
+  const top=W*508/903+150;let H=top+P;blocks.forEach(bl=>H+=lines(bl)+28);H+=120;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle='#F3E9D2';x.fillRect(0,0,W,H);
-  if(img.naturalWidth)x.drawImage(img,0,0,W,W*272/903);
-  const g=x.createLinearGradient(0,W*272/903-160,0,W*272/903);g.addColorStop(0,'rgba(243,233,210,0)');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,W*272/903-160,W,160);
-  x.fillStyle='#2F6B45';x.font=F(40);x.fillText('2027 iCareer 職涯生活節',P,W*272/903+20);
-  x.font=F(76);x.fillStyle='#2F6B45';x.fillText('我的',P,W*272/903+108);const w1=x.measureText('我的').width;x.fillStyle='#E0663A';x.fillText('職涯',P+w1,W*272/903+108);const w2=x.measureText('職涯').width;x.fillStyle='#2F6B45';x.fillText('筆記',P+w1+w2,W*272/903+108);
+  if(img.naturalWidth)x.drawImage(img,0,0,W,W*508/903);
+  const g=x.createLinearGradient(0,W*508/903-160,0,W*508/903);g.addColorStop(0,'rgba(243,233,210,0)');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,W*508/903-160,W,160);
+  x.fillStyle='#2F6B45';x.font=F(40);x.fillText('2027 iCareer 職涯生活節',P,W*508/903+20);
+  x.font=F(76);x.fillStyle='#2F6B45';x.fillText('我的',P,W*508/903+108);const w1=x.measureText('我的').width;x.fillStyle='#E0663A';x.fillText('職涯',P+w1,W*508/903+108);const w2=x.measureText('職涯').width;x.fillStyle='#2F6B45';x.fillText('筆記',P+w1+w2,W*508/903+108);
   let y=top+P-20;
   blocks.forEach(bl=>{const h=lines(bl);x.fillStyle='rgba(110,85,50,.18)';rr(x,P,y+6,W-P*2,h,28);x.fill();x.fillStyle='#FBF6EC';rr(x,P,y,W-P*2,h,28);x.fill();
     x.fillStyle='#2F6B45';x.font=F(44);x.fillText(bl.b.name,P+32,y+62);let yy=y+80;
@@ -452,11 +464,11 @@ A.addEventListener('click',e=>{
   if(t.closest('[data-mail]')){e.preventDefault();const u='mailto:?subject='+encodeURIComponent('iCareer 職涯生活節｜我的職涯筆記')+'&body='+encodeURIComponent(noteText());const w=window.open(u,'_self');if(!w)location.href=u;$('#ts').textContent='會打開手機的郵件 App，收件人填你自己的信箱就能寄出。沒跳出來的話，請改用下載或複製。';return}
   if(t.closest('[data-dl]')){const u=URL.createObjectURL(new Blob(['\ufeff'+noteText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='iCareer職涯筆記.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
   if(t.closest('[data-img]')){makeCard();return}
-  if(t.closest('[data-pdf]')){$('#ts').textContent='在列印畫面選「儲存為 PDF」就可以存下來。';setTimeout(()=>window.print(),300);return}
   if(t.closest('[data-close]')){$('#ov')?.remove();return}
   if(t.closest('[data-copy]')){const ts=$('#ts');if(navigator.clipboard)navigator.clipboard.writeText(noteText()).then(()=>{ts.textContent='已複製，可以貼到記事本或 LINE Keep'},()=>{ts.textContent='無法自動複製，請改用下載或寄信'});else ts.textContent='無法自動複製，請改用下載或寄信';return}
   const b=D.find(x=>x.id===location.hash.slice(1));if(!b)return;
   if(t.closest('[data-chat]'))chat(b);
+  else if(t.closest('[data-step]')){const k=+t.closest('[data-step]').dataset.step;if(k===0)play(b);else if(k===1)chat(b);else if(answered(b.id))stamp(b);else{chat(b);$('#need').textContent='至少寫下 1 題的回答，才能請攤位夥伴蓋章喔！'}}
   else if(t.closest('[data-stamp]'))answered(b.id)?stamp(b):($('#need').textContent='至少寫下 1 題的回答，才能請攤位夥伴蓋章喔！');
   else if(t.closest('[data-replay]'))play(b);
 });
