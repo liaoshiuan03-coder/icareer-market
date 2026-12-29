@@ -103,11 +103,13 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .basket{position:absolute;bottom:10px;width:56px;text-align:center;font-size:42px;line-height:1}
 .fall{position:absolute;left:0;top:0;font-size:30px;line-height:1;will-change:transform}
 .cover{position:absolute;inset:0;display:grid;place-content:center;background:rgba(251,246,236,.75);z-index:3}
+.qi{display:grid;gap:6px}
+textarea.qa{min-height:90px;margin:0 0 4px;box-shadow:inset 0 0 0 2px var(--yellow)}
 .qs{display:grid;gap:8px;margin-top:10px}
 .q{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:0;background:#fff;border-radius:12px;padding:12px;min-height:52px;line-height:1.45;box-shadow:0 2px 0 var(--edge)}
 .q b{flex:none;font-family:Huninn,sans-serif;font-weight:400;color:var(--orange)}
 .q[aria-pressed=true]{background:#FFF0C8;box-shadow:inset 0 0 0 2px var(--yellow)}
-label.lb{display:block;margin-top:16px;font-family:Huninn,sans-serif;font-size:19px;color:var(--green)}
+label.lb{display:block;margin-top:18px;font-family:Huninn,sans-serif;font-size:19px;color:var(--green)}
 textarea{display:block;width:100%;min-height:130px;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #E3D6BC;font-size:16px;line-height:1.6;resize:vertical}
 .saved{font-size:13px;color:var(--leaf);min-height:1.4em;margin-top:4px}
 details{margin-top:12px}
@@ -209,7 +211,8 @@ const $=q=>document.querySelector(q);
 const A=$('#app');
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let day=(()=>{const d=new Date();return d.getMonth()===0&&d.getDate()===15?'1/15':'1/14'})();
-const hasNote=id=>{const n=S.notes[id];return !!(n&&((n.t&&n.t.trim())||(n.q&&n.q.length)))};
+const hasNote=id=>{const n=S.notes[id];return !!(n&&((n.t&&n.t.trim())||(n.o&&n.o.trim())||(n.q&&n.q.length)))};
+const qText=(n,i)=>((n.a&&n.a[i])||'').trim();
 const noteCount=()=>D.filter(b=>hasNote(b.id)).length;
 const ICON={
  who:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#D6E6F2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3F6FA8" stroke-width="3"/><path d="M21 21l6 6" stroke="#3F6FA8" stroke-width="3.5" stroke-linecap="round"/></svg>',
@@ -337,18 +340,24 @@ function catchGame(b,g,host){
   $('#go').onclick=()=>{$('#cv').remove();W=fd.clientWidth;H=fd.clientHeight;run=true;t0=last=performance.now();requestAnimationFrame(step)};
 }
 function chat(b){
-  const n=S.notes[b.id]||{q:[],t:''};
-  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><p class="note">挑 1–2 題，照著問攤位夥伴。</p>
-  <div class="qs">${Q.map((q,i)=>`<button type="button" class="q" aria-pressed="${(n.q||[]).includes(i)}" data-q="${i}"><b>Q${i+1}</b><span>${q}</span></button>`).join('')}</div>
-  <label class="lb" for="nt">我問到的</label>
-  <textarea id="nt" placeholder="把聽到的重點記下來，例如：新人前半年最常卡在……">${esc(n.t||'')}</textarea>
+  const n=S.notes[b.id]||{};n.q=n.q||[];n.a=n.a||{};if(n.o==null)n.o=n.t||'';delete n.t;S.notes[b.id]=n;
+  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><p class="note">點一題問攤位夥伴，下面會出現留言框，記下你聽到的。</p>
+  <div class="qs" id="qs"></div>
+  <label class="lb" for="ot">其他筆記</label>
+  <textarea id="ot" placeholder="其他想記下來的，例如：想多了解的職位、可以再約聊的人……">${esc(n.o)}</textarea>
   <div class="saved" id="sv" aria-live="polite"></div>
   <div class="more"><b>想多認識這個單位的職位？</b><p class="note">到 iCareer 看最新的職位說明，也可以設定你的目標職位。</p>${ICAREER?`<a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a>`:''}</div>
   <div class="row"><button class="btn" type="button" data-stamp>聊完了，去蓋章</button></div></div>`);
-  const keep=()=>{const sel=[...A.querySelectorAll('.q[aria-pressed=true]')].map(q=>+q.dataset.q);S.notes[b.id]={q:sel,t:$('#nt').value,at:Date.now()};save();$('#sv').textContent='已存到「我的職涯筆記」'};
-  A.querySelectorAll('.q').forEach(q=>q.onclick=()=>{const on=q.getAttribute('aria-pressed')==='true';if(!on&&A.querySelectorAll('.q[aria-pressed=true]').length>=2)return;q.setAttribute('aria-pressed',String(!on));keep()});
-  $('#nt').addEventListener('input',keep);
+  const keep=()=>{n.at=Date.now();save();$('#sv').textContent='已存到「我的職涯筆記」'};
+  const draw=()=>{$('#qs').innerHTML=Q.map((q,i)=>{const on=n.q.includes(i);return `<div class="qi"><button type="button" class="q" aria-pressed="${on}" data-q="${i}"><b>Q${i+1}</b><span>${q}</span></button>${on?`<textarea class="qa" data-a="${i}" aria-label="Q${i+1} 我問到的" placeholder="攤位夥伴怎麼說？">${esc(n.a[i]||'')}</textarea>`:''}</div>`}).join('')};
+  draw();
+  $('#qs').addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const i=+q.dataset.q,on=n.q.includes(i);
+    if(on){if((n.a[i]||'').trim()&&!confirmLike(q))return;n.q=n.q.filter(x=>x!==i);delete n.a[i]}else{n.q.push(i);n.q.sort()}
+    draw();keep();if(!on){const t=A.querySelector(`.qa[data-a="${i}"]`);t&&t.focus()}});
+  $('#qs').addEventListener('input',e=>{const t=e.target.closest('.qa');if(!t)return;n.a[t.dataset.a]=t.value;keep()});
+  $('#ot').addEventListener('input',e=>{n.o=e.target.value;keep()});
 }
+function confirmLike(q){if(q.dataset.sure)return true;q.dataset.sure=1;const s=q.querySelector('span');const old=s.textContent;s.textContent='已經有筆記了，再點一次會刪掉這題的筆記';setTimeout(()=>{if(q.isConnected){s.textContent=old;delete q.dataset.sure}},2500);return false}
 function stamp(b){
   const next=D.filter(x=>x.day===b.day&&x.id!==b.id&&!S.played[x.id]&&!hasNote(x.id))[0];
   shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>帶著<em>探索護照</em>蓋章</h2><p class="note">把護照交給攤位夥伴，說說你剛剛聊到什麼，就能蓋章。</p></div></div>
@@ -357,14 +366,14 @@ function stamp(b){
 function noteText(){
   const L=D.filter(b=>hasNote(b.id));
   return ['iCareer 職涯生活節｜我的職涯筆記',''].concat(L.flatMap(b=>{const n=S.notes[b.id];const r=['【'+b.name+'】'];
-    if(n.q&&n.q.length)r.push('我問了：'+n.q.map(i=>'Q'+(i+1)+' '+Q[i]).join('／'));
-    if(n.t&&n.t.trim())r.push(n.t.trim());r.push('');return r})).join('\n');
+    (n.q||[]).forEach(i=>{r.push('Q：'+Q[i]);const t=qText(n,i);r.push('A：'+(t||'（沒有寫）'))});
+    const o=(n.o||n.t||'').trim();if(o)r.push('其他筆記：'+o);r.push('');return r})).join('\n');
 }
 function notes(){
   const L=D.filter(b=>hasNote(b.id));
   A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${homeScene}</div>
-  <div class="title"><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位聊完後，在「我問到的」寫下重點，就會出現在這裡。'}</p></div>
-  <div class="band">${L.map(b=>{const n=S.notes[b.id];return `<div class="nb paper"><h3>${esc(b.name)}</h3>${n.q&&n.q.length?`<p class="qq">${n.q.map(i=>'Q'+(i+1)+' '+esc(Q[i])).join('<br>')}</p>`:''}${n.t&&n.t.trim()?`<p>${esc(n.t.trim())}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
+  <div class="title"><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位「聊一聊」時點問題寫下重點，就會出現在這裡。'}</p></div>
+  <div class="band">${L.map(b=>{const n=S.notes[b.id],o=(n.o||n.t||'').trim();return `<div class="nb paper"><h3>${esc(b.name)}</h3>${(n.q||[]).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i)||'（還沒寫）')}</p>`).join('')}${o?`<p class="qq">其他筆記</p><p>${esc(o)}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
   ${L.length?`<div class="row"><a class="btn" id="mail" href="#" data-mail>寄到我的信箱</a><button class="btn alt" type="button" data-dl>下載成文字檔</button><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
   window.scrollTo(0,0);
 }
