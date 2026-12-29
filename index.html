@@ -103,6 +103,29 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .basket{position:absolute;bottom:10px;width:56px;text-align:center;font-size:42px;line-height:1}
 .fall{position:absolute;left:0;top:0;font-size:30px;line-height:1;will-change:transform}
 .cover{position:absolute;inset:0;display:grid;place-content:center;background:rgba(251,246,236,.75);z-index:3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{position:relative}
+.hero img{display:block;width:100%;height:auto}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(232,215,176,0),var(--sand));pointer-events:none}
+.hero.bh::after{height:35%}
+.date{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 16px 0;font-weight:700;color:var(--green);font-size:15px}
+.rules{padding:16px}
+.rules h2{font-size:24px}
+.rules ol{list-style:none;padding:0;margin:10px 0 0;counter-reset:r;display:grid;gap:10px}
+.rules li{counter-increment:r;position:relative;padding-left:44px;line-height:1.5;color:var(--ink)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-content:center;font-family:Huninn,sans-serif}
+.rules li b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:18px;color:var(--green)}
+.adv{margin-top:14px;padding:14px;border-radius:12px;background:#EEF4E6}
+.adv b{font-family:Huninn,sans-serif;font-weight:400;font-size:18px;color:var(--green)}
+.adv p{margin:4px 0 10px;font-size:15px;color:var(--mute)}
+.tip{margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF1C9;line-height:1.5}
+.tip b{display:inline-block;margin-right:8px;padding:0 10px;border-radius:99px;background:var(--orange);color:#fff;font-size:14px}
+.nb.mine{background:#fff;border-radius:12px;margin-top:14px;box-shadow:inset 0 0 0 2px var(--yellow)}
+.foot{max-width:560px;margin:0 auto;padding:4px 20px 28px;font-size:13px;line-height:1.6;color:var(--mute);text-align:center}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(40,35,25,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.ovin{max-width:440px;width:100%;padding:16px;max-height:92vh;overflow:auto}
+.ovin img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media print{body{background:#fff}body::before,.hero,.back,.noprint,.foot,.row,.toast{display:none!important}.nb{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
 .qi{display:grid;gap:6px}
 textarea.qa{min-height:90px;margin:0 0 4px;box-shadow:inset 0 0 0 2px var(--yellow)}
 .qs{display:grid;gap:8px;margin-top:10px}
@@ -133,9 +156,10 @@ summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display
 </head>
 <body>
 <div class="app" id="app"></div>
+<p class="foot">🔒 你寫的筆記只存在這支手機的瀏覽器裡，不會上傳到雲端或任何後台，可以放心填寫。<br>換手機、使用無痕模式或清除瀏覽紀錄，筆記就會消失，逛完記得匯出喔。</p>
 <script>
 {
-const D=[{"id":"rev","no":"01","day":"1/14","name":"審查部","intro":"把關新契約的核保與保單作業，制定核保政策，讓契約品質更好、服務更有效率。","note":"","say":"這份體檢報告，麻煩再補一下喔！","tool":"體檢報告和核保手冊"},{"id":"war","no":"02","day":"1/14","name":"戰情室","intro":"結合數據、數位與科技，追蹤並推動公司數位轉型策略的執行。","note":"","say":"這個指標，上週又往前推進了！","tool":"數位轉型儀表板"},{"id":"loan","no":"03","day":"1/14","name":"放款部","intro":"推展房貸、消金與企金放款，在風險與收益之間做好徵審和貸後管理。","note":"","say":"這間房子估多少？還款來源穩不穩？","tool":"房貸試算表"},{"id":"re","no":"04","day":"1/14","name":"不動產部門","intro":"擔保品鑑價、不動產投資，以及公司大樓的租賃、管理與修繕。","note":"放款鑑價部、不動產投資部、不動產管理部共同擺攤（2 攤位）","say":"這棟大樓的屋頂該修了。","tool":"捲尺和建物謄本"},{"id":"dai","no":"05","day":"1/14","name":"數據暨人工智慧發展部","intro":"用資料科學和 AI 解決商業問題，也建立公司的 AI 與資料治理制度。","note":"","say":"模型又跑完一輪，準確率再拉高一點！","tool":"寫 Python 的筆電"},{"id":"cs","no":"06","day":"1/14","name":"智能客服中心","intro":"透過電話客服和智能助理即時解決保戶需求，讓服務更方便、更聰明。","note":"","say":"您好，很高興為您服務！","tool":"耳麥"},{"id":"ovs","no":"07","day":"1/14","name":"海外事業部","intro":"擬定海外事業發展策略，協助海外保險與投資事業的經營管理。","note":"","say":"越南那邊的會議改到下午三點。","tool":"世界時鐘"},{"id":"law","no":"08","day":"1/14","name":"法務室","intro":"審閱合約與法律文件、處理訴訟與債權追償，替公司降低法律風險。","note":"","say":"這個條款，我們再看一次。","tool":"六法全書"},{"id":"hr","no":"09","day":"1/14","name":"人力資源部","intro":"從選才、任用、培育關懷到績效獎酬，規劃公司的人才制度。","note":"","say":"我們在找的，是什麼樣的人？","tool":"履歷和面談表"},{"id":"prem","no":"10","day":"1/15","name":"保費部","intro":"訂定保費目標、開發與維護繳費管道，推動電子化的保費服務。","note":"","say":"這期保費，手機掃一下就能繳！","tool":"繳費 QR code"},{"id":"sales","no":"11","day":"1/15","name":"業務部","intro":"規劃業務員通路的策略、制度與獎勵活動，協助業務目標達成。","note":"","say":"這季的業務競賽獎勵出爐囉！","tool":"競賽獎盃"},{"id":"risk","no":"12","day":"1/15","name":"風險管理二部","intro":"建立公司整體與作業風險的管理機制，控管投資、保險和清償等風險。","note":"","say":"最壞的情況，會是什麼？","tool":"壓力測試報告"},{"id":"digi","no":"13","day":"1/15","name":"數位發展部","intro":"經營數位通路與新業務平台，開發創新的數位行銷和保險服務。","note":"","say":"這個畫面，使用者會不會卡住？","tool":"App 原型稿"},{"id":"fin","no":"14","day":"1/15","name":"財務部","intro":"管理公司資金收付與調度，確保有價證券交割和資金安全。","note":"","say":"今天的資金都調度到位了嗎？","tool":"資金調度表"},{"id":"site","no":"15","day":"1/15","name":"據點服務發展部","intro":"規劃全台服務中心的服務流程與據點發展，在第一線服務保戶。","note":"","say":"歡迎光臨，今天想辦什麼呢？","tool":"服務中心的叫號機"},{"id":"inv","no":"16","day":"1/15","name":"投資管理部","intro":"責任投資小組：建立並精進責任投資機制，兼顧投資績效與永續。","note":"責任投資小組","say":"這家公司的碳排，有沒有揭露？","tool":"永續報告書"},{"id":"plan","no":"17","day":"1/15","name":"綜合企劃部","intro":"規劃公司短中長期的經營方向與策略，推動重大專案和通路經營計畫。","note":"","say":"三年後，我們想變成什麼樣子？","tool":"經營計畫書"},{"id":"isd","no":"18","day":"1/15","name":"資訊策略發展部","intro":"規劃公司的資訊化策略與系統架構，統籌系統開發專案的品質與時程。","note":"","say":"這個系統的上線時程，會不會撞期？","tool":"系統架構圖"}];
+const D=[{"id":"rev","no":"01","day":"1/14","name":"審查部","intro":"把關新契約的核保與保單作業，制定核保政策，讓契約品質更好、服務更有效率。","note":"","say":"這份體檢報告，麻煩再補一下喔！","tool":"體檢報告和核保手冊","units":1},{"id":"war","no":"02","day":"1/14","name":"戰情室","intro":"結合數據、數位與科技，追蹤並推動公司數位轉型策略的執行。","note":"","say":"這個指標，上週又往前推進了！","tool":"數位轉型儀表板","units":1},{"id":"loan","no":"03","day":"1/14","name":"放款部","intro":"推展房貸、消金與企金放款，在風險與收益之間做好徵審和貸後管理。","note":"","say":"這間房子估多少？還款來源穩不穩？","tool":"房貸試算表","units":1},{"id":"re","no":"04","day":"1/14","name":"不動產部門","intro":"擔保品鑑價、不動產投資，以及公司大樓的租賃、管理與修繕。","note":"放款鑑價部、不動產投資部、不動產管理部共同擺攤（2 攤位）","say":"這棟大樓的屋頂該修了。","tool":"捲尺和建物謄本","units":3},{"id":"dai","no":"05","day":"1/14","name":"數據暨人工智慧發展部","intro":"用資料科學和 AI 解決商業問題，也建立公司的 AI 與資料治理制度。","note":"","say":"模型又跑完一輪，準確率再拉高一點！","tool":"寫 Python 的筆電","units":1},{"id":"cs","no":"06","day":"1/14","name":"智能客服中心","intro":"透過電話客服和智能助理即時解決保戶需求，讓服務更方便、更聰明。","note":"","say":"您好，很高興為您服務！","tool":"耳麥","units":1},{"id":"ovs","no":"07","day":"1/14","name":"海外事業部","intro":"擬定海外事業發展策略，協助海外保險與投資事業的經營管理。","note":"","say":"越南那邊的會議改到下午三點。","tool":"世界時鐘","units":1},{"id":"law","no":"08","day":"1/14","name":"法務室","intro":"審閱合約與法律文件、處理訴訟與債權追償，替公司降低法律風險。","note":"","say":"這個條款，我們再看一次。","tool":"六法全書","units":1},{"id":"hr","no":"09","day":"1/14","name":"人力資源部","intro":"從選才、任用、培育關懷到績效獎酬，規劃公司的人才制度。","note":"","say":"我們在找的，是什麼樣的人？","tool":"履歷和面談表","units":1},{"id":"prem","no":"10","day":"1/15","name":"保費部","intro":"訂定保費目標、開發與維護繳費管道，推動電子化的保費服務。","note":"","say":"這期保費，手機掃一下就能繳！","tool":"繳費 QR code","units":1},{"id":"sales","no":"11","day":"1/15","name":"業務部","intro":"規劃業務員通路的策略、制度與獎勵活動，協助業務目標達成。","note":"","say":"這季的業務競賽獎勵出爐囉！","tool":"競賽獎盃","units":1},{"id":"risk","no":"12","day":"1/15","name":"風險管理二部","intro":"建立公司整體與作業風險的管理機制，控管投資、保險和清償等風險。","note":"","say":"最壞的情況，會是什麼？","tool":"壓力測試報告","units":1},{"id":"digi","no":"13","day":"1/15","name":"數位發展部","intro":"經營數位通路與新業務平台，開發創新的數位行銷和保險服務。","note":"","say":"這個畫面，使用者會不會卡住？","tool":"App 原型稿","units":1},{"id":"fin","no":"14","day":"1/15","name":"財務部","intro":"管理公司資金收付與調度，確保有價證券交割和資金安全。","note":"","say":"今天的資金都調度到位了嗎？","tool":"資金調度表","units":1},{"id":"site","no":"15","day":"1/15","name":"據點服務發展部","intro":"規劃全台服務中心的服務流程與據點發展，在第一線服務保戶。","note":"","say":"歡迎光臨，今天想辦什麼呢？","tool":"服務中心的叫號機","units":1},{"id":"inv","no":"16","day":"1/15","name":"投資管理部","intro":"責任投資小組：建立並精進責任投資機制，兼顧投資績效與永續。","note":"責任投資小組","say":"這家公司的碳排，有沒有揭露？","tool":"永續報告書","units":1},{"id":"plan","no":"17","day":"1/15","name":"綜合企劃部","intro":"規劃公司短中長期的經營方向與策略，推動重大專案和通路經營計畫。","note":"","say":"三年後，我們想變成什麼樣子？","tool":"經營計畫書","units":1},{"id":"isd","no":"18","day":"1/15","name":"資訊策略發展部","intro":"規劃公司的資訊化策略與系統架構，統籌系統開發專案的品質與時程。","note":"","say":"這個系統的上線時程，會不會撞期？","tool":"系統架構圖","units":1}];
 const Q=['你們主要負責哪些業務？','一天、一季、一年的工作日常？','工作中最有趣、有成就感的事？','工作最大的挑戰？新人常見的挫折？','加入你們必備的能力或經驗？','哪些特質、能力或經驗會加分？'];
 const G={
 rev:{type:'judge',title:'審保單快手',how:'看看這份要保書，可以直接通過，還是要請客戶補件？',L:['通過','照會補件'],cards:[
@@ -262,20 +286,24 @@ const boothScene=b=>`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(b.n
 </g></svg>`;
 
 function home(){
-  const L=D.filter(b=>b.day===day),nc=noteCount();
-  A.innerHTML=`<div class="scene">${homeScene}</div>
-  <div class="title"><span class="tag">2027 iCareer</span><h1>職涯<em>生活</em>節</h1><p>大樹下，讓故事相遇，讓可能發生</p>
-  <div class="date"><span>1/14（四）・1/15（五）</span><span>13:30–16:30</span><span>仁愛大樓一樓大廳</span></div></div>
-  <div class="band"><div class="how paper"><div><b>玩一玩</b>小遊戲認識單位</div><div><b>聊一聊</b>挑 1–2 題問</div><div><b>蓋個章</b>蓋在探索護照</div></div>
-  <button type="button" class="notebtn paper" data-notes><span><b>我的職涯筆記</b><small>${nc?`已記下 ${nc} 個單位`:'每一攤問到的，都會收在這裡'}</small></span><span class="go">打開 →</span></button></div>
+  const L=D.filter(b=>b.day===day),nc=noteCount(),cnt=d=>D.filter(b=>b.day===d).reduce((n,b)=>n+(b.units||1),0);
+  A.innerHTML=`<div class="hero"><img src="kv.jpg" alt="2027 iCareer 職涯生活節：大樹下，讓故事相遇，讓可能發生。1/14（四）、1/15（五）13:30–16:30，國泰人壽仁愛大樓一樓大廳"></div>
+  <h1 class="sr">2027 iCareer 職涯生活節</h1>
+  <div class="date"><span>1/14（四）・1/15（五）13:30–16:30</span><span>仁愛大樓一樓大廳</span></div>
+  <div class="band"><div class="rules paper"><h2>怎麼<em>玩</em>？</h2>
+   <ol><li><b>玩一玩</b>掃攤位 QR code，玩 1 分鐘小遊戲</li>
+   <li><b>小任務</b>從 6 個基本問題中，至少挑 1 題問攤位夥伴，把聽到的回答記成筆記</li>
+   <li><b>蓋個章</b>把筆記給攤位夥伴看，就能在探索護照蓋章</li></ol>
+   <div class="adv"><b>想更進一步？</b><p>對某個職位有興趣，可以到 iCareer 設定目標職位，看看自己還缺哪些能力、哪些最需要優先準備。操作方式請參考探索護照裡的 iCareer 操作說明。</p><a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a></div></div>
+  <button type="button" class="notebtn paper" data-notes><span><b>匯出我的筆記</b><small>${nc?`已記下 ${nc} 個單位，可以存成筆記卡留念`:'逛完攤位，把筆記存成一張筆記卡'}</small></span><span class="go">打開 →</span></button></div>
   <div class="band"><span class="tag">今天的攤位</span>
-  <div class="tabs" role="group" aria-label="選擇日期">${['1/14','1/15'].map(d=>`<button type="button" data-day="${d}" aria-pressed="${d===day}">${d}（${d==='1/14'?'四':'五'}）・${D.filter(b=>b.day===d).length} 個單位</button>`).join('')}</div>
-  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b><small>${esc(b.note||b.intro)}</small></span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div>`;
+  <div class="tabs" role="group" aria-label="選擇日期">${['1/14','1/15'].map(d=>`<button type="button" data-day="${d}" aria-pressed="${d===day}">${d}（${d==='1/14'?'四':'五'}）・${cnt(d)} 個單位</button>`).join('')}</div>
+  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b>${b.note?`<small>${esc(b.note)}</small>`:''}</span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div>`;
   window.scrollTo(0,0);
 }
 
 function shell(b,step,inner){
-  A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${boothScene(b)}</div>
+  A.innerHTML=`<div class="hero bh"><a class="back" href="#">← 全部攤位</a><img src="booth.jpg" alt=""></div>
   <div class="btitle"><small>攤位 ${b.no}・${b.day}</small><h1>${esc(b.name)}</h1></div>
   <div class="band" style="padding-top:4px"><div class="steps">${['玩一玩','聊一聊','蓋個章'].map((s,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i+1} ${s}</span>`).join('')}</div>${inner}</div>`;
   window.scrollTo(0,0);
@@ -341,13 +369,13 @@ function catchGame(b,g,host){
 }
 function chat(b){
   const n=S.notes[b.id]||{};n.q=n.q||[];n.a=n.a||{};if(n.o==null)n.o=n.t||'';delete n.t;S.notes[b.id]=n;
-  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><p class="note">點一題問攤位夥伴，下面會出現留言框，記下你聽到的。</p>
+  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><div class="tip"><b>小任務</b>至少挑 1 題問攤位夥伴，點一下題目就能把回答記下來。等一下把筆記給攤位夥伴看，就能蓋章。</div><p class="note">筆記會存在你的手機裡，逛完可以存成一張筆記卡，留作紀念。</p>
   <div class="qs" id="qs"></div>
   <label class="lb" for="ot">其他筆記</label>
   <textarea id="ot" placeholder="其他想記下來的，例如：想多了解的職位、可以再約聊的人……">${esc(n.o)}</textarea>
   <div class="saved" id="sv" aria-live="polite"></div>
   <div class="more"><b>想多認識這個單位的職位？</b><p class="note">到 iCareer 看最新的職位說明，也可以設定你的目標職位。</p>${ICAREER?`<a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a>`:''}</div>
-  <div class="row"><button class="btn" type="button" data-stamp>聊完了，去蓋章</button></div></div>`);
+  <div class="row"><button class="btn" type="button" data-stamp>寫好了，去蓋章</button></div><p class="fb w" id="need" aria-live="polite"></p></div>`);
   const keep=()=>{n.at=Date.now();save();$('#sv').textContent='已存到「我的職涯筆記」'};
   const draw=()=>{$('#qs').innerHTML=Q.map((q,i)=>{const on=n.q.includes(i);return `<div class="qi"><button type="button" class="q" aria-pressed="${on}" data-q="${i}"><b>Q${i+1}</b><span>${q}</span></button>${on?`<textarea class="qa" data-a="${i}" aria-label="Q${i+1} 我問到的" placeholder="攤位夥伴怎麼說？">${esc(n.a[i]||'')}</textarea>`:''}</div>`}).join('')};
   draw();
@@ -358,10 +386,13 @@ function chat(b){
   $('#ot').addEventListener('input',e=>{n.o=e.target.value;keep()});
 }
 function confirmLike(q){if(q.dataset.sure)return true;q.dataset.sure=1;const s=q.querySelector('span');const old=s.textContent;s.textContent='已經有筆記了，再點一次會刪掉這題的筆記';setTimeout(()=>{if(q.isConnected){s.textContent=old;delete q.dataset.sure}},2500);return false}
+const answered=id=>{const n=S.notes[id];return !!(n&&(n.q||[]).some(i=>qText(n,i)))};
+function noteHTML(n){const o=(n.o||n.t||'').trim();return (n.q||[]).filter(i=>qText(n,i)).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i))}</p>`).join('')+(o?`<p class="qq">其他筆記</p><p>${esc(o)}</p>`:'')}
 function stamp(b){
   const next=D.filter(x=>x.day===b.day&&x.id!==b.id&&!S.played[x.id]&&!hasNote(x.id))[0];
-  shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>帶著<em>探索護照</em>蓋章</h2><p class="note">把護照交給攤位夥伴，說說你剛剛聊到什麼，就能蓋章。</p></div></div>
-  <div class="row">${next?`<button class="btn" type="button" data-go="${next.id}">下一攤：${esc(next.name)}</button>`:''}<button class="btn alt" type="button" data-notes>看我的職涯筆記</button><a class="btn alt" href="#">回全部攤位</a></div></div>`);
+  shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>給攤位夥伴<em>看筆記</em></h2><p class="note">把這頁給攤位夥伴看，就能在探索護照蓋章。</p></div></div>
+  <div class="nb mine">${noteHTML(S.notes[b.id])}</div>
+  <div class="row"><button class="btn alt" type="button" data-chat>← 回上一步改筆記</button>${next?`<button class="btn" type="button" data-go="${next.id}">蓋好了，下一攤：${esc(next.name)}</button>`:''}<button class="btn alt" type="button" data-notes>匯出我的筆記</button><a class="btn alt" href="#">回全部攤位</a></div></div>`);
 }
 function noteText(){
   const L=D.filter(b=>hasNote(b.id));
@@ -371,12 +402,41 @@ function noteText(){
 }
 function notes(){
   const L=D.filter(b=>hasNote(b.id));
-  A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${homeScene}</div>
+  A.innerHTML=`<div class="hero bh"><a class="back" href="#">← 全部攤位</a><img src="booth.jpg" alt=""></div>
   <div class="title"><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位「聊一聊」時點問題寫下重點，就會出現在這裡。'}</p></div>
   <div class="band">${L.map(b=>{const n=S.notes[b.id],o=(n.o||n.t||'').trim();return `<div class="nb paper"><h3>${esc(b.name)}</h3>${(n.q||[]).map(i=>`<p class="qq">Q${i+1} ${esc(Q[i])}</p><p>${esc(qText(n,i)||'（還沒寫）')}</p>`).join('')}${o?`<p class="qq">其他筆記</p><p>${esc(o)}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
-  ${L.length?`<div class="row"><a class="btn" id="mail" href="#" data-mail>寄到我的信箱</a><button class="btn alt" type="button" data-dl>下載成文字檔</button><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
+  ${L.length?`<div class="row noprint"><button class="btn" type="button" data-img>存成筆記卡圖片</button><button class="btn alt" type="button" data-pdf>存成 PDF</button><a class="btn alt" id="mail" href="#" data-mail>寄到我的信箱</a><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
   window.scrollTo(0,0);
 }
+
+function wrap(c,t,w){const out=[];for(const para of String(t).split('\n')){let line='';for(const ch of para){if(c.measureText(line+ch).width>w&&line){out.push(line);line=ch}else line+=ch}out.push(line)}return out}
+async function makeCard(){
+  const L=D.filter(b=>hasNote(b.id));const W=1080,P=72,IW=W-P*2-64;
+  const img=new Image();img.src='booth.jpg';await img.decode().catch(()=>{});try{await document.fonts.ready}catch(e){}
+  const c=document.createElement('canvas').getContext('2d');const F=(s,w)=>`${w||400} ${s}px Huninn, "Noto Sans TC", sans-serif`;
+  const blocks=L.map(b=>{const n=S.notes[b.id],rows=[];(n.q||[]).filter(i=>qText(n,i)).forEach(i=>{rows.push(['q','Q'+(i+1)+' '+Q[i]]);rows.push(['a',qText(n,i)])});const o=(n.o||n.t||'').trim();if(o){rows.push(['q','其他筆記']);rows.push(['a',o])}return {b,rows}});
+  const lines=bl=>{let h=80;bl.rows.forEach(([k,t])=>{c.font=F(k==='q'?30:34);h+=wrap(c,t,IW).length*(k==='q'?44:52)+(k==='a'?18:4)});return h+24};
+  const top=W*272/903+150;let H=top+P;blocks.forEach(bl=>H+=lines(bl)+28);H+=120;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#F3E9D2';x.fillRect(0,0,W,H);
+  if(img.naturalWidth)x.drawImage(img,0,0,W,W*272/903);
+  const g=x.createLinearGradient(0,W*272/903-160,0,W*272/903);g.addColorStop(0,'rgba(243,233,210,0)');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,W*272/903-160,W,160);
+  x.fillStyle='#2F6B45';x.font=F(40);x.fillText('2027 iCareer 職涯生活節',P,W*272/903+20);
+  x.font=F(76);x.fillStyle='#2F6B45';x.fillText('我的',P,W*272/903+108);const w1=x.measureText('我的').width;x.fillStyle='#E0663A';x.fillText('職涯',P+w1,W*272/903+108);const w2=x.measureText('職涯').width;x.fillStyle='#2F6B45';x.fillText('筆記',P+w1+w2,W*272/903+108);
+  let y=top+P-20;
+  blocks.forEach(bl=>{const h=lines(bl);x.fillStyle='rgba(110,85,50,.18)';rr(x,P,y+6,W-P*2,h,28);x.fill();x.fillStyle='#FBF6EC';rr(x,P,y,W-P*2,h,28);x.fill();
+    x.fillStyle='#2F6B45';x.font=F(44);x.fillText(bl.b.name,P+32,y+62);let yy=y+80;
+    bl.rows.forEach(([k,t])=>{x.font=F(k==='q'?30:34);x.fillStyle=k==='q'?'#E0663A':'#33322C';const ls=wrap(x,t,IW);ls.forEach(l=>{yy+=k==='q'?44:52;x.fillText(l,P+32,yy-10)});yy+=k==='a'?18:4});
+    y+=h+28});
+  x.fillStyle='#6E6A5E';x.font=F(28);x.fillText('大樹下，讓故事相遇，讓可能發生',P,H-56);
+  cv.toBlob(bl=>{const u=URL.createObjectURL(bl);const ov=document.createElement('div');ov.id='ov';ov.className='ov';
+    ov.innerHTML=`<div class="ovin paper"><p class="note" style="margin:0 0 10px">手機可以長按圖片「加入照片」或「下載圖片」。</p><img src="${u}" alt="我的職涯筆記卡"><div class="row"><button class="btn" type="button" id="sv2">儲存圖片</button><button class="btn alt" type="button" data-close>關閉</button></div></div>`;
+    A.appendChild(ov);
+    $('#sv2').onclick=async()=>{const f=new File([bl],'iCareer職涯筆記.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'我的職涯筆記'});return}catch(e){if(e.name==='AbortError')return}}
+      const a=document.createElement('a');a.href=u;a.download='iCareer職涯筆記.png';document.body.appendChild(a);a.click();a.remove()}},'image/png');
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function route(){
   const id=location.hash.slice(1);
   if(id==='notes')return notes();
@@ -391,10 +451,13 @@ A.addEventListener('click',e=>{
   const ed=t.closest('[data-edit]');if(ed){location.hash=ed.dataset.edit;setTimeout(()=>{const b=D.find(x=>x.id===ed.dataset.edit);chat(b)},60);return}
   if(t.closest('[data-mail]')){e.preventDefault();const u='mailto:?subject='+encodeURIComponent('iCareer 職涯生活節｜我的職涯筆記')+'&body='+encodeURIComponent(noteText());const w=window.open(u,'_self');if(!w)location.href=u;$('#ts').textContent='會打開手機的郵件 App，收件人填你自己的信箱就能寄出。沒跳出來的話，請改用下載或複製。';return}
   if(t.closest('[data-dl]')){const u=URL.createObjectURL(new Blob(['\ufeff'+noteText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='iCareer職涯筆記.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+  if(t.closest('[data-img]')){makeCard();return}
+  if(t.closest('[data-pdf]')){$('#ts').textContent='在列印畫面選「儲存為 PDF」就可以存下來。';setTimeout(()=>window.print(),300);return}
+  if(t.closest('[data-close]')){$('#ov')?.remove();return}
   if(t.closest('[data-copy]')){const ts=$('#ts');if(navigator.clipboard)navigator.clipboard.writeText(noteText()).then(()=>{ts.textContent='已複製，可以貼到記事本或 LINE Keep'},()=>{ts.textContent='無法自動複製，請改用下載或寄信'});else ts.textContent='無法自動複製，請改用下載或寄信';return}
   const b=D.find(x=>x.id===location.hash.slice(1));if(!b)return;
   if(t.closest('[data-chat]'))chat(b);
-  else if(t.closest('[data-stamp]'))stamp(b);
+  else if(t.closest('[data-stamp]'))answered(b.id)?stamp(b):($('#need').textContent='至少寫下 1 題的回答，才能請攤位夥伴蓋章喔！');
   else if(t.closest('[data-replay]'))play(b);
 });
 window.addEventListener('hashchange',route);
