@@ -35,7 +35,7 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .title p{margin:6px 0 0;color:var(--mute)}
 .date{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-weight:700;color:var(--green)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.how div{padding:12px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
+.how div{padding:14px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
 .how div+div{border-left:2px dashed #E3D6BC}
 .how b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:21px;color:var(--green)}
 .how div:nth-child(2) b{color:var(--orange)}
@@ -115,7 +115,7 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .rules li{counter-increment:r;position:relative;padding-left:44px;line-height:1.5;color:var(--ink)}
 .rules li::before{content:counter(r);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-content:center;font-family:Huninn,sans-serif}
 .rules li b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:18px;color:var(--green)}
-.adv{margin-top:14px;padding:14px;border-radius:12px;background:#EEF4E6}
+.adv{margin-top:12px;padding:16px;border-radius:14px;background:#EEF4E6}
 .adv b{font-family:Huninn,sans-serif;font-weight:400;font-size:18px;color:var(--green)}
 .adv p{margin:4px 0 10px;font-size:15px;color:var(--mute)}
 .tip{margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF1C9;line-height:1.5}
@@ -128,15 +128,7 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 @media print{body{background:#fff}body::before,.hero,.back,.noprint,.foot,.row,.toast{display:none!important}.nb{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
 .btitle .back,.title .back{position:static;margin-bottom:8px;box-shadow:0 2px 0 var(--edge)}
 .hero::after{height:12%!important}
-@media(min-width:900px){
- .app.home{max-width:1120px}.app.page{max-width:760px}
- .app.home .hero img{border-radius:0 0 24px 24px}
- .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 24px;align-items:start;padding:0 12px}
- .colL{position:sticky;top:12px}
- .list{grid-template-columns:1fr 1fr}
- .opts{grid-template-columns:1fr}
- .title h1{font-size:46px}.btitle h1{font-size:36px}
- .foot{max-width:1120px}
+@media(min-width:900px){.app.home,.app.page{max-width:720px}.foot{max-width:720px}}
 }
 .qi{display:grid;gap:6px}
 textarea.qa{min-height:90px;margin:0 0 4px;box-shadow:inset 0 0 0 2px var(--yellow)}
@@ -302,15 +294,12 @@ function home(){
   A.className="app home";A.innerHTML=`<div class="hero"><img src="kv.jpg" alt="2027 iCareer 職涯生活節：大樹下，讓故事相遇，讓可能發生。1/14（四）、1/15（五）13:30–16:30，國泰人壽仁愛大樓一樓大廳"></div>
   <h1 class="sr">2027 iCareer 職涯生活節</h1>
   <div class="cols"><div class="colL"><div class="date"><span>1/14（四）・1/15（五）13:30–16:30</span><span>仁愛大樓一樓大廳</span></div>
-  <div class="band"><div class="rules paper"><h2>怎麼<em>玩</em>？</h2>
-   <ol><li><b>玩一玩</b>掃攤位 QR code，玩 1 分鐘小遊戲</li>
-   <li><b>聊一聊</b>從 6 個基本問題中，至少挑 1 題問攤位夥伴，把聽到的回答記成筆記</li>
-   <li><b>蓋個章</b>把筆記給攤位夥伴看，就能在探索護照蓋章</li></ol>
-   <div class="adv"><b>想更進一步？</b><p>對某個職位有興趣，可以到 iCareer 設定目標職位，看看自己還缺哪些能力、哪些最需要優先準備。操作方式請參考探索護照裡的 iCareer 操作說明。</p><a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a></div></div>
+  <div class="band"><div class="how paper"><div><b>玩一玩</b>小遊戲<br>認識單位</div><div><b>聊一聊</b>挑個好奇的問題<br>寫下筆記！</div><div><b>蓋個章</b>給夥伴看筆記<br>蓋在探索護照</div></div>
+  <div class="adv paper"><b>想多認識單位的職位？看看自己還差什麼？</b><p>歡迎在 iCareer 把這個單位的職位設為目標職位，再和單位窗口聊聊可以怎麼補強能力吧！</p><a class="btn alt" href="${ICAREER}" target="_blank" rel="noopener">打開 iCareer</a></div>
   <button type="button" class="notebtn paper" data-notes><span><b>匯出我的筆記</b><small>${nc?`已記下 ${nc} 個單位，可以存成筆記卡留念`:'逛完攤位，把筆記存成一張筆記卡'}</small></span><span class="go">打開 →</span></button></div></div>
   <div class="colR"><div class="band"><span class="tag">今天的攤位</span>
   <div class="tabs" role="group" aria-label="選擇日期">${['1/14','1/15'].map(d=>`<button type="button" data-day="${d}" aria-pressed="${d===day}">${d}（${d==='1/14'?'四':'五'}）・${cnt(d)} 個單位</button>`).join('')}</div>
-  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b>${b.note?`<small>${esc(b.note)}</small>`:''}</span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div></div></div>`;
+  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b><small>${esc(b.note||b.intro)}</small></span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div></div></div>`;
   window.scrollTo(0,0);
 }
 
