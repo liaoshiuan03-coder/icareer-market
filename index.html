@@ -428,13 +428,13 @@ async function makeCard(){
   const c=document.createElement('canvas').getContext('2d');const F=(s,w)=>`${w||400} ${s}px Huninn, "Noto Sans TC", sans-serif`;
   const blocks=L.map(b=>{const n=S.notes[b.id],rows=[];(n.q||[]).filter(i=>qText(n,i)).forEach(i=>{rows.push(['q','Q'+(i+1)+' '+Q[i]]);rows.push(['a',qText(n,i)])});const o=(n.o||n.t||'').trim();if(o){rows.push(['q','自由提問／其他筆記']);rows.push(['a',o])}return {b,rows}});
   const lines=bl=>{let h=80;bl.rows.forEach(([k,t])=>{c.font=F(k==='q'?30:34);h+=wrap(c,t,IW).length*(k==='q'?44:52)+(k==='a'?18:4)});return h+24};
-  const top=W*508/903+150;let H=top+P;blocks.forEach(bl=>H+=lines(bl)+28);H+=120;
+  const top=W*505/896+150;let H=top+P;blocks.forEach(bl=>H+=lines(bl)+28);H+=120;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle='#F3E9D2';x.fillRect(0,0,W,H);
-  if(img.naturalWidth)x.drawImage(img,0,0,W,W*508/903);
-  const g=x.createLinearGradient(0,W*508/903-160,0,W*508/903);g.addColorStop(0,'rgba(243,233,210,0)');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,W*508/903-160,W,160);
-  x.fillStyle='#2F6B45';x.font=F(40);x.fillText('2027 iCareer 職涯生活節',P,W*508/903+20);
-  x.font=F(76);x.fillStyle='#2F6B45';x.fillText('我的',P,W*508/903+108);const w1=x.measureText('我的').width;x.fillStyle='#E0663A';x.fillText('職涯',P+w1,W*508/903+108);const w2=x.measureText('職涯').width;x.fillStyle='#2F6B45';x.fillText('筆記',P+w1+w2,W*508/903+108);
+  if(img.naturalWidth)x.drawImage(img,0,0,W,W*505/896);
+  const g=x.createLinearGradient(0,W*505/896-160,0,W*505/896);g.addColorStop(0,'rgba(243,233,210,0)');g.addColorStop(1,'#F3E9D2');x.fillStyle=g;x.fillRect(0,W*505/896-160,W,160);
+  x.fillStyle='#2F6B45';x.font=F(40);x.fillText('2027 iCareer 職涯生活節',P,W*505/896+20);
+  x.font=F(76);x.fillStyle='#2F6B45';x.fillText('我的',P,W*505/896+108);const w1=x.measureText('我的').width;x.fillStyle='#E0663A';x.fillText('職涯',P+w1,W*505/896+108);const w2=x.measureText('職涯').width;x.fillStyle='#2F6B45';x.fillText('筆記',P+w1+w2,W*505/896+108);
   let y=top+P-20;
   blocks.forEach(bl=>{const h=lines(bl);x.fillStyle='rgba(110,85,50,.18)';rr(x,P,y+6,W-P*2,h,28);x.fill();x.fillStyle='#FBF6EC';rr(x,P,y,W-P*2,h,28);x.fill();
     x.fillStyle='#2F6B45';x.font=F(44);x.fillText(bl.b.name,P+32,y+62);let yy=y+80;
