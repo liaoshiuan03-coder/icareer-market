@@ -381,7 +381,7 @@ function catchGame(b,g,host){
 }
 function chat(b){
   const n=S.notes[b.id]||{};n.q=n.q||[];n.a=n.a||{};if(n.o==null)n.o=n.t||'';delete n.t;S.notes[b.id]=n;
-  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><div class="tip">至少挑 1 題來問，點題目就能記下回答。<br>清單外的問題，寫在下方「自由提問」。<br>寫完給攤位夥伴看筆記，就能蓋章。</div><p class="note">筆記存在你的手機裡，逛完可以匯出成筆記卡留念。</p>
+  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><div class="tip">挑一題問問看，點題目就能記下來喔！<br>其他想問的，可以寫在「自由提問」。<br>寫好給攤位夥伴看，就能蓋章囉～</div><p class="note">筆記存在你的手機裡，逛完可以匯出成筆記卡留念。</p>
   <div class="qs" id="qs"></div>
   <label class="lb" for="ot">自由提問／其他筆記</label>
   <textarea id="ot" placeholder="例如：我問了「部門有輪調機會嗎？」，他們說……">${esc(n.o)}</textarea>
@@ -404,7 +404,7 @@ function stamp(b){
   const next=D.filter(x=>x.day===b.day&&x.id!==b.id&&!S.played[x.id]&&!hasNote(x.id))[0];
   shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>給攤位夥伴<em>看筆記</em></h2><p class="note">把這頁給攤位夥伴看，就能在探索護照蓋章。</p></div></div>
   <div class="nb mine">${noteHTML(S.notes[b.id])}</div>
-  <div class="row"><button class="btn alt" type="button" data-chat>← 回上一步改筆記</button>${next?`<button class="btn" type="button" data-go="${next.id}">蓋好了，下一攤：${esc(next.name)}</button>`:''}<button class="btn alt" type="button" data-notes>匯出我的筆記</button><a class="btn alt" href="#">回全部攤位</a></div></div>`);
+  <div class="row"><button class="btn alt" type="button" data-chat>← 回上一步改筆記</button>${next?`<button class="btn" type="button" data-go="${next.id}">蓋好了，下一攤：${esc(next.name)}</button>`:''}<a class="btn alt" href="#">回全部攤位</a></div></div>`);
 }
 function noteText(){
   const L=D.filter(b=>hasNote(b.id));
