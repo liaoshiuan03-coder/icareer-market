@@ -86,6 +86,23 @@ h1 em,h2 em{font-style:normal;color:var(--orange)}
 .fb.r{color:var(--leaf)}.fb.w{color:var(--orange)}
 .res{text-align:center}
 .res .big{font-family:Huninn,sans-serif;font-size:58px;color:var(--orange);line-height:1;margin-top:10px}
+.case{font-size:18px;line-height:1.55;background:#fff;border-radius:12px;padding:16px;margin:4px 0 12px;box-shadow:inset 0 0 0 1.5px #EADFC8;font-weight:500}
+.case small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{min-height:64px;border:0;border-radius:14px;font-size:18px;font-weight:700;color:#fff;background:var(--leaf);box-shadow:0 3px 0 #356C3E}
+.pick.p1{background:var(--orange);box-shadow:0 3px 0 #B4492A}
+.pick.r{outline:3px solid var(--yellow);outline-offset:2px}.pick.dim{opacity:.35}
+.slots{list-style:none;counter-reset:s;padding:0;margin:4px 0 12px;display:grid;gap:6px}
+.slots li{counter-increment:s;min-height:40px;border:2px dashed #DCCFB2;border-radius:10px;padding:7px 12px 7px 40px;position:relative;color:var(--ink)}
+.slots li::before{content:counter(s);position:absolute;left:12px;top:7px;font-family:Huninn,sans-serif;color:var(--orange)}
+.slots li.on{border-style:solid;border-color:var(--leaf);background:#EAF4E4}
+.opt.gone{display:none}
+.field{position:relative;height:340px;margin-top:10px;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(#DDEFF6,#F3EBD6);box-shadow:inset 0 0 0 2px #E3D6BC;user-select:none}
+.field.hit{box-shadow:inset 0 0 0 3px var(--leaf)}.field.oops{box-shadow:inset 0 0 0 3px var(--orange)}
+.hud{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-weight:700;color:var(--green);z-index:2}
+.basket{position:absolute;bottom:10px;width:56px;text-align:center;font-size:42px;line-height:1}
+.fall{position:absolute;left:0;top:0;font-size:30px;line-height:1;will-change:transform}
+.cover{position:absolute;inset:0;display:grid;place-content:center;background:rgba(251,246,236,.75);z-index:3}
 .qs{display:grid;gap:8px;margin-top:10px}
 .q{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:0;background:#fff;border-radius:12px;padding:12px;min-height:52px;line-height:1.45;box-shadow:0 2px 0 var(--edge)}
 .q b{flex:none;font-family:Huninn,sans-serif;font-weight:400;color:var(--orange)}
@@ -118,6 +135,71 @@ summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display
 {
 const D=[{"id":"rev","no":"01","day":"1/14","name":"審查部","intro":"把關新契約的核保與保單作業，制定核保政策，讓契約品質更好、服務更有效率。","note":"","say":"這份體檢報告，麻煩再補一下喔！","tool":"體檢報告和核保手冊"},{"id":"war","no":"02","day":"1/14","name":"戰情室","intro":"結合數據、數位與科技，追蹤並推動公司數位轉型策略的執行。","note":"","say":"這個指標，上週又往前推進了！","tool":"數位轉型儀表板"},{"id":"loan","no":"03","day":"1/14","name":"放款部","intro":"推展房貸、消金與企金放款，在風險與收益之間做好徵審和貸後管理。","note":"","say":"這間房子估多少？還款來源穩不穩？","tool":"房貸試算表"},{"id":"re","no":"04","day":"1/14","name":"不動產部門","intro":"擔保品鑑價、不動產投資，以及公司大樓的租賃、管理與修繕。","note":"放款鑑價部、不動產投資部、不動產管理部共同擺攤（2 攤位）","say":"這棟大樓的屋頂該修了。","tool":"捲尺和建物謄本"},{"id":"dai","no":"05","day":"1/14","name":"數據暨人工智慧發展部","intro":"用資料科學和 AI 解決商業問題，也建立公司的 AI 與資料治理制度。","note":"","say":"模型又跑完一輪，準確率再拉高一點！","tool":"寫 Python 的筆電"},{"id":"cs","no":"06","day":"1/14","name":"智能客服中心","intro":"透過電話客服和智能助理即時解決保戶需求，讓服務更方便、更聰明。","note":"","say":"您好，很高興為您服務！","tool":"耳麥"},{"id":"ovs","no":"07","day":"1/14","name":"海外事業部","intro":"擬定海外事業發展策略，協助海外保險與投資事業的經營管理。","note":"","say":"越南那邊的會議改到下午三點。","tool":"世界時鐘"},{"id":"law","no":"08","day":"1/14","name":"法務室","intro":"審閱合約與法律文件、處理訴訟與債權追償，替公司降低法律風險。","note":"","say":"這個條款，我們再看一次。","tool":"六法全書"},{"id":"hr","no":"09","day":"1/14","name":"人力資源部","intro":"從選才、任用、培育關懷到績效獎酬，規劃公司的人才制度。","note":"","say":"我們在找的，是什麼樣的人？","tool":"履歷和面談表"},{"id":"prem","no":"10","day":"1/15","name":"保費部","intro":"訂定保費目標、開發與維護繳費管道，推動電子化的保費服務。","note":"","say":"這期保費，手機掃一下就能繳！","tool":"繳費 QR code"},{"id":"sales","no":"11","day":"1/15","name":"業務部","intro":"規劃業務員通路的策略、制度與獎勵活動，協助業務目標達成。","note":"","say":"這季的業務競賽獎勵出爐囉！","tool":"競賽獎盃"},{"id":"risk","no":"12","day":"1/15","name":"風險管理二部","intro":"建立公司整體與作業風險的管理機制，控管投資、保險和清償等風險。","note":"","say":"最壞的情況，會是什麼？","tool":"壓力測試報告"},{"id":"digi","no":"13","day":"1/15","name":"數位發展部","intro":"經營數位通路與新業務平台，開發創新的數位行銷和保險服務。","note":"","say":"這個畫面，使用者會不會卡住？","tool":"App 原型稿"},{"id":"fin","no":"14","day":"1/15","name":"財務部","intro":"管理公司資金收付與調度，確保有價證券交割和資金安全。","note":"","say":"今天的資金都調度到位了嗎？","tool":"資金調度表"},{"id":"site","no":"15","day":"1/15","name":"據點服務發展部","intro":"規劃全台服務中心的服務流程與據點發展，在第一線服務保戶。","note":"","say":"歡迎光臨，今天想辦什麼呢？","tool":"服務中心的叫號機"},{"id":"inv","no":"16","day":"1/15","name":"投資管理部","intro":"責任投資小組：建立並精進責任投資機制，兼顧投資績效與永續。","note":"責任投資小組","say":"這家公司的碳排，有沒有揭露？","tool":"永續報告書"},{"id":"plan","no":"17","day":"1/15","name":"綜合企劃部","intro":"規劃公司短中長期的經營方向與策略，推動重大專案和通路經營計畫。","note":"","say":"三年後，我們想變成什麼樣子？","tool":"經營計畫書"},{"id":"isd","no":"18","day":"1/15","name":"資訊策略發展部","intro":"規劃公司的資訊化策略與系統架構，統籌系統開發專案的品質與時程。","note":"","say":"這個系統的上線時程，會不會撞期？","tool":"系統架構圖"}];
 const Q=['你們主要負責哪些業務？','一天、一季、一年的工作日常？','工作中最有趣、有成就感的事？','工作最大的挑戰？新人常見的挫折？','加入你們必備的能力或經驗？','哪些特質、能力或經驗會加分？'];
+const G={
+rev:{type:'judge',title:'審保單快手',how:'看看這份要保書，可以直接通過，還是要請客戶補件？',L:['通過','照會補件'],cards:[
+ ['資料齊全，體檢報告都正常',0,'沒問題，可以送出承保！'],
+ ['要保人簽名欄是空白的',1,'少了簽名，契約不能成立，要請客戶補簽。'],
+ ['健康告知勾了「有」，卻沒寫是什麼狀況',1,'要先問清楚病況，才能評估風險。'],
+ ['受益人只寫「老婆」，沒有姓名',1,'受益人要寫清楚姓名，理賠時才不會有爭議。'],
+ ['身分證影本清楚，簽名前後一致',0,'文件清楚又一致，審起來最輕鬆。']]},
+loan:{type:'judge',title:'核貸小判官',how:'看完案件，你會核貸還是婉拒？',L:['核貸','婉拒'],cards:[
+ ['工作穩定十年，每月房貸只佔收入兩成',0,'還款能力穩，放心核貸！'],
+ ['房子估價 800 萬，卻想借 1,500 萬',1,'借款遠超過擔保品價值，風險太高。'],
+ ['資料齊全，也有擔保品，信用紀錄良好',0,'條件漂亮，核貸。'],
+ ['三張信用卡都在繳最低應繳',1,'負債壓力大，要先評估還款來源。'],
+ ['公司營收連三年成長，想借錢蓋新廠房',0,'有成長、有用途，可以進一步核貸。']]},
+dai:{type:'judge',title:'資料整理大師',how:'這筆資料可以直接拿來訓練 AI 模型，還是要先清理？',L:['可以用','先清理'],cards:[
+ ['一半欄位都是空白',1,'缺值太多，模型會學歪，先補值或刪除。'],
+ ['已經去識別化的統計資料',0,'保護隱私又能分析，可以用！'],
+ ['同一筆紀錄重複出現 3 次',1,'重複資料會讓模型偏誤，先去重。'],
+ ['年齡欄出現「250 歲」',1,'明顯是錯誤值，要先處理。'],
+ ['格式一致、標註清楚的歷史資料',0,'乾淨的資料，模型最愛。']]},
+law:{type:'judge',title:'合約抓漏',how:'這個合約條款 OK，還是要修改？',L:['OK','要修改'],cards:[
+ ['違約金 1 億元，但合約金額只有 10 萬',1,'違約金過高，可能被法院酌減，要調整。'],
+ ['雙方都已簽章，日期清楚',0,'形式完整，OK！'],
+ ['契約期間寫「直到天荒地老」',1,'期間要明確，不然很難主張權利。'],
+ ['付款條件：驗收合格後 30 天內付款',0,'清楚明確，OK。'],
+ ['「其他事項另行口頭約定」',1,'口頭約定容易有爭議，重要事項要寫進合約。']]},
+risk:{type:'judge',title:'風險偵測器',how:'這件事要列入風險追蹤，還是暫時不用擔心？',L:['不用擔心','要追蹤'],cards:[
+ ['一大筆投資都集中在同一家公司',1,'雞蛋都放同一個籃子，要列管集中度。'],
+ ['系統每天自動備份，也演練過還原',0,'有備份又有演練，做得好！'],
+ ['同一個人負責下單，也負責對帳',1,'沒有分工牽制，容易出錯或舞弊。'],
+ ['市場利率突然大幅波動',1,'利率變動會影響資產與負債，要追蹤。'],
+ ['流程有 SOP，也有人覆核',0,'控管到位，可以放心。']]},
+inv:{type:'judge',title:'永續加分題',how:'從責任投資的角度看，這家公司是加分還是扣分？',L:['加分','扣分'],cards:[
+ ['每年公開碳排放數據和減碳目標',0,'資訊透明，是永續的好表現！'],
+ ['工廠偷偷排放廢水被罰',1,'環境違規，是責任投資很在意的風險。'],
+ ['董事會有獨立董事，也有女性成員',0,'公司治理多元，加分。'],
+ ['員工職災頻傳卻不改善',1,'忽視員工安全，扣分。'],
+ ['投入綠電，工廠裝了太陽能板',0,'能源轉型，加分！']]},
+cs:{type:'catch',title:'接住保戶的問題',how:'左右移動籃子，接住保戶的問題 💬📞✉️，避開 🐞 系統當機！',good:['💬','📞','✉️'],bad:['🐞']},
+prem:{type:'catch',title:'保費接接樂',how:'左右移動籃子，接住準時繳的保費 💰📱💳，避開 ❌ 扣款失敗！',good:['💰','📱','💳'],bad:['❌']},
+fin:{type:'catch',title:'資金調度接接樂',how:'左右移動籃子，接住入帳的資金 💵🪙🏦，避開 🧾 錯帳單！',good:['💵','🪙','🏦'],bad:['🧾']},
+war:{type:'catch',title:'轉型指標接接樂',how:'左右移動籃子，接住往上的指標 📈📊🚀，避開 📉 下滑警訊！',good:['📈','📊','🚀'],bad:['📉']},
+digi:{type:'order',title:'App 上線大作戰',how:'照順序點，把新功能從想法變成上線！',steps:['聽使用者需求','畫畫面原型','開發功能','測試找 bug','上線、收集回饋']},
+plan:{type:'order',title:'年度計畫排排看',how:'照順序點，排出一份年度經營計畫！',steps:['觀察市場和趨勢','訂出年度目標','分配人力和預算','推動重點專案','檢討成果再調整']},
+isd:{type:'order',title:'系統誕生記',how:'照順序點，完成一個系統開發專案！',steps:['確認需求','規劃系統架構','寫程式','測試','正式上線']},
+re:{type:'scene',title:'大樓管家的一天',scenes:[
+ ['租客打電話來：「辦公室天花板在滴水！」你會先？',['馬上派人到現場看','請他先拿水桶接著','明天再說'],0,'先到現場確認漏水點，才知道要找誰來修。'],
+ ['銀行送來一間房子要鑑價，你最先看？',['屋主的星座','附近成交行情和屋況','房子漂不漂亮'],1,'行情、屋況、地段，是鑑價的三大重點。'],
+ ['有塊地很便宜，要不要買來投資？',['便宜就買','先看法規、地段和未來發展','問問算命師'],1,'便宜不一定划算，要先評估能不能蓋、未來會不會增值。']]},
+ovs:{type:'scene',title:'海外出差任務',scenes:[
+ ['台北早上 9 點，要約越南同事開會，你會？',['先查時差再約','直接打過去','傳訊息說「有空回電」'],0,'越南比台灣慢 1 小時，那邊才 8 點。'],
+ ['海外子公司的報告用了不同會計準則，你會？',['直接加總','先換算成同一套標準','退回不看'],1,'標準一致，數字才能比較。'],
+ ['第一次去當地拜訪，你最想先了解？',['當地的保險法規和市場','哪裡好吃','購物中心在哪'],0,'了解法規和市場，才能規劃發展策略（好吃的也可以順便）。']]},
+hr:{type:'scene',title:'人資的一天',scenes:[
+ ['新人報到第一天，你最先幫他準備？',['一疊厚厚的規章','電腦帳號、座位和一位帶他的學長姐','一張考卷'],1,'先讓新人安心，才能開始學。'],
+ ['主管說：「我要找一個很厲害的人。」你會先問？',['要多厲害？','這個職位要做什麼、需要哪些能力','什麼星座？'],1,'先釐清職位需求，才找得到對的人。'],
+ ['同仁說想轉換跑道，你會建議？',['先上 iCareer 看看有興趣的職位','直接離職','什麼都別做'],0,'先了解職位需要什麼能力，再規劃學習。']]},
+sales:{type:'scene',title:'業務競賽企劃',scenes:[
+ ['要辦一場業務競賽，你最先想的是？',['獎品要多大','這次想推動什麼目標','海報顏色'],1,'先有目標，競賽才會有方向。'],
+ ['業務夥伴反映新制度太複雜，你會？',['聽聽他們卡在哪，再調整說明','叫他們多看幾次','直接取消'],0,'制度要讓第一線看得懂、用得上。'],
+ ['競賽結束了，你會？',['看成效、收回饋，作為下次參考','把資料丟掉','馬上辦下一場'],0,'檢討才能讓下一次更好。']]},
+site:{type:'scene',title:'服務中心的一天',scenes:[
+ ['一早服務中心大排長龍，你會？',['先幫大家分流，簡單的件快速處理','慢慢來','請大家明天再來'],0,'分流可以讓等待時間大幅縮短。'],
+ ['阿嬤不會用手機 App 繳費，你會？',['一步一步陪她操作','叫她回家問孫子','跟她說不行'],0,'第一線服務，耐心最重要。'],
+ ['同一個問題一直有人來問，你會？',['回報並一起改善流程或說明','每次都重講一遍就好','貼張紙寫「不要問」'],0,'把重複的問題變成流程改善，大家都輕鬆。']]}
+};
 const KEY='icareer-2027';
 const ICAREER='https://w3.cathay-icareer.com.tw/positionexploration';
 let S={played:{},notes:{}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.played)S=Object.assign(S,s)}catch(e){}
@@ -189,39 +271,70 @@ function home(){
   window.scrollTo(0,0);
 }
 
-function cards(b){
-  const O=sh(D.filter(x=>x.id!==b.id)).slice(0,2);
-  return [
-   {i:'who',k:'猜猜看',t:b.name+'在做什麼？',o:sh([b.intro,...O.map(x=>x.intro)]),a:b.intro},
-   {i:'hard',k:'口頭禪大考驗',t:'哪一句最像'+b.name+'夥伴的口頭禪？',o:sh([b.say,...sh(D.filter(x=>x.id!==b.id)).slice(0,2).map(x=>x.say)]),a:b.say},
-   {i:'skill',k:'辦公桌上有什麼？',t:'在'+b.name+'的辦公桌上，最可能看到哪一樣？',o:sh([b.tool,...sh(D.filter(x=>x.id!==b.id)).slice(0,2).map(x=>x.tool)]),a:b.tool}];
-}
-
 function shell(b,step,inner){
   A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${boothScene(b)}</div>
   <div class="btitle"><small>攤位 ${b.no}・${b.day}</small><h1>${esc(b.name)}</h1></div>
   <div class="band" style="padding-top:4px"><div class="steps">${['玩一玩','聊一聊','蓋個章'].map((s,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i+1} ${s}</span>`).join('')}</div>${inner}</div>`;
   window.scrollTo(0,0);
 }
-function booth(b){play(b,cards(b))}
-function play(b,C){
-  let i=0,ok=0;const marks=C.map(()=>'');
-  shell(b,0,`<div class="panel paper"><div class="dots" id="dots"></div><div id="g"></div></div><div class="row"><button class="btn alt" type="button" data-chat>先跳過，直接聊一聊</button></div>`);
-  const g=$('#g');
-  const dots=()=>{$('#dots').innerHTML=C.map((_,k)=>`<i class="${marks[k]||(k===i?'c':'')}"></i>`).join('')};
-  const show=()=>{dots();const c=C[i];g.dataset.done='';g.innerHTML=`<div class="kind">${ICON[c.i]}<span>第 ${i+1} / ${C.length} 題・${c.k}</span></div><div class="clue">${esc(c.t)}</div><div class="opts">${c.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`};
-  g.onclick=e=>{
-    if(e.target.closest('[data-next]')){i++;if(i>=C.length){S.played[b.id]=1;save();result(b,ok,C.length)}else show();return}
-    const el=e.target.closest('.opt');if(!el||g.dataset.done)return;g.dataset.done='1';
-    const c=C[i],right=c.o[+el.dataset.k]===c.a;if(right)ok++;marks[i]=right?'r':'w';
-    g.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.o[+x.dataset.k]===c.a)x.classList.add('r');else if(x===el)x.classList.add('w')});
-    const fb=$('#fb');fb.className='fb '+(right?'r':'w');fb.textContent=right?'答對了！':(c.a.length>14?'差一點！綠色的才是正確答案。':'差一點！正確答案是：'+c.a);
-    $('#nx').innerHTML=`<button class="btn" type="button" data-next>${i+1<C.length?'下一題':'看結果'}</button>`;dots()};
+function booth(b){play(b)}
+function play(b){
+  const g=G[b.id];S.played[b.id]=S.played[b.id]||0;
+  shell(b,0,`<div class="panel paper"><span class="tag o">${{judge:'判斷快手',catch:'接接樂',order:'排順序',scene:'情境挑戰'}[g.type]}</span><h2 style="margin-top:8px">${esc(g.title)}</h2><div id="g"></div></div><div class="row"><button class="btn alt" type="button" data-chat>先跳過，直接聊一聊</button></div>`);
+  ({judge,catch:catchGame,order,scene})[g.type](b,g,$('#g'));
+}
+function done(b,host,big,msg){S.played[b.id]=1;save();
+  host.innerHTML=`<div class="res"><div class="big">${big}</div><p>${msg}</p><div class="row"><button class="btn" type="button" data-chat>下一步：聊一聊</button><button class="btn alt" type="button" data-replay>再玩一次</button></div></div>`}
+function judge(b,g,host){
+  const C=sh(g.cards);let i=0,ok=0;
+  const show=()=>{const c=C[i];host.innerHTML=`<p class="note">${esc(g.how)}</p><div class="dots">${C.map((_,k)=>`<i class="${k<i?'r':k===i?'c':''}"></i>`).join('')}</div>
+   <div class="case"><small>第 ${i+1} / ${C.length} 件</small>${esc(c[0])}</div>
+   <div class="two">${g.L.map((l,k)=>`<button type="button" class="pick p${k}" data-k="${k}">${esc(l)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`;
+   host.querySelectorAll('.pick').forEach(p=>p.onclick=()=>{if(host.dataset.lock)return;host.dataset.lock=1;const right=+p.dataset.k===c[1];if(right)ok++;
+    host.querySelectorAll('.pick').forEach(x=>{x.disabled=true;if(+x.dataset.k===c[1])x.classList.add('r');else x.classList.add('dim')});
+    const fb=$('#fb');fb.className='fb '+(right?'r':'w');fb.textContent=(right?'答對了！':'差一點！')+c[2];
+    $('#nx').innerHTML=`<button class="btn" type="button" id="nb">${i+1<C.length?'下一件':'看結果'}</button>`;
+    $('#nb').onclick=()=>{host.dataset.lock='';i++;i<C.length?show():done(b,host,`${ok} / ${C.length}`,ok===C.length?'全對！你很有這攤的天分。':'答案背後的眉角，問問攤位夥伴吧！')}})};
   show();
 }
-function result(b,ok,n){
-  const m=ok===n?'全對！你可能比你想的更懂這個單位。':ok>=n/2?'不錯喔，剩下的直接問攤位夥伴吧。':'沒關係，答案就在攤位夥伴身上。';
-  shell(b,0,`<div class="panel paper res"><span class="tag o">攤位猜猜樂</span><div class="big">${ok} / ${n}</div><p>${m}</p><div class="row"><button class="btn" type="button" data-chat>下一步：聊一聊</button><button class="btn alt" type="button" data-replay>再玩一次</button></div></div>`);
+function scene(b,g,host){
+  const C=g.scenes;let i=0,ok=0;
+  const show=()=>{const c=C[i];host.innerHTML=`<div class="dots">${C.map((_,k)=>`<i class="${k<i?'r':k===i?'c':''}"></i>`).join('')}</div>
+   <div class="case"><small>情境 ${i+1} / ${C.length}</small>${esc(c[0])}</div><div class="opts">${c[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`;
+   host.querySelectorAll('.opt').forEach(p=>p.onclick=()=>{if(host.dataset.lock)return;host.dataset.lock=1;const right=+p.dataset.k===c[2];if(right)ok++;
+    host.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===c[2])x.classList.add('r');else if(x===p)x.classList.add('w')});
+    const fb=$('#fb');fb.className='fb '+(right?'r':'w');fb.textContent=(right?'好選擇！':'換個做法看看：')+c[3];
+    $('#nx').innerHTML=`<button class="btn" type="button" id="nb">${i+1<C.length?'下一個情境':'看結果'}</button>`;
+    $('#nb').onclick=()=>{host.dataset.lock='';i++;i<C.length?show():done(b,host,`${ok} / ${C.length}`,'真實工作會遇到什麼狀況？去問問攤位夥伴！')}})};
+  show();
+}
+function order(b,g,host){
+  let next=0,miss=0;const sl=sh(g.steps.map((s,k)=>[s,k]));
+  host.innerHTML=`<p class="note">${esc(g.how)}</p><ol class="slots">${g.steps.map(()=>'<li></li>').join('')}</ol><div class="opts">${sl.map(([s,k])=>`<button type="button" class="opt" data-k="${k}">${esc(s)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p>`;
+  const slots=host.querySelectorAll('.slots li');
+  host.querySelectorAll('.opt').forEach(p=>p.onclick=()=>{const k=+p.dataset.k,fb=$('#fb');
+    if(k===next){slots[next].textContent=g.steps[k];slots[next].className='on';p.disabled=true;p.classList.add('gone');next++;fb.className='fb r';fb.textContent='對！';
+      if(next===g.steps.length){const m=miss===0?'一次就排對，太強了！':`點錯 ${miss} 次，已經很棒了。`;setTimeout(()=>done(b,host,'完成！',m+'實際上每一步要花多久？問問攤位夥伴吧！'),0)}}
+    else{miss++;p.classList.add('w');fb.className='fb w';fb.textContent='還不是這一步喔，再想想。';setTimeout(()=>p.classList.remove('w'),600)}});
+}
+function catchGame(b,g,host){
+  host.innerHTML=`<p class="note">${esc(g.how)}</p><div class="field" id="fd"><div class="hud"><span id="sc">0 分</span><span id="tm">20 秒</span></div><div class="basket" id="bk">🧺</div><div class="cover" id="cv"><button class="btn" type="button" id="go" style="width:auto">開始！</button></div></div><p class="note" style="text-align:center">手指在框內左右滑動，或用鍵盤 ← →</p>`;
+  const fd=$('#fd'),bk=$('#bk');let W=fd.clientWidth,H=fd.clientHeight,x=W/2,score=0,items=[],run=false,t0=0,last=0,spawn=0;
+  const place=()=>{bk.style.left=(x-28)+'px'};place();
+  const mv=e=>{const r=fd.getBoundingClientRect();x=Math.max(28,Math.min(W-28,e.clientX-r.left));place()};
+  fd.addEventListener('pointermove',mv);fd.addEventListener('pointerdown',mv);
+  const key=e=>{if(!run)return;if(e.key==='ArrowLeft'){x=Math.max(28,x-40);place()}if(e.key==='ArrowRight'){x=Math.min(W-28,x+40);place()}};
+  document.addEventListener('keydown',key);
+  const step=ts=>{if(!run)return;if(!document.body.contains(fd)){run=false;return}
+    const dt=Math.min(.05,(ts-last)/1000);last=ts;const left=20-(ts-t0)/1000;
+    $('#tm').textContent=Math.max(0,Math.ceil(left))+' 秒';
+    if(left<=0){run=false;document.removeEventListener('keydown',key);items.forEach(it=>it.el.remove());done(b,host,score+' 分',score>=12?'接得超穩，很有這攤的架勢！':'不錯喔！真實工作每天要接多少？問問攤位夥伴。');return}
+    spawn-=dt;if(spawn<=0){spawn=.55+Math.random()*.35;const bad=Math.random()<.25,el=document.createElement('span');el.className='fall';el.textContent=bad?g.bad[0]:g.good[Math.floor(Math.random()*g.good.length)];fd.appendChild(el);items.push({el,bad,x:20+Math.random()*(W-40),y:-30,v:130+Math.random()*90+(20-left)*4})}
+    items=items.filter(it=>{it.y+=it.v*dt;it.el.style.transform=`translate(${it.x-16}px,${it.y}px)`;
+      if(it.y>H-62&&it.y<H-20&&Math.abs(it.x-x)<38){score=Math.max(0,score+(it.bad?-2:1));$('#sc').textContent=score+' 分';fd.classList.toggle('hit',!it.bad);fd.classList.toggle('oops',it.bad);it.el.remove();return false}
+      if(it.y>H){it.el.remove();return false}return true});
+    requestAnimationFrame(step)};
+  $('#go').onclick=()=>{$('#cv').remove();W=fd.clientWidth;H=fd.clientHeight;run=true;t0=last=performance.now();requestAnimationFrame(step)};
 }
 function chat(b){
   const n=S.notes[b.id]||{q:[],t:''};
@@ -273,7 +386,7 @@ A.addEventListener('click',e=>{
   const b=D.find(x=>x.id===location.hash.slice(1));if(!b)return;
   if(t.closest('[data-chat]'))chat(b);
   else if(t.closest('[data-stamp]'))stamp(b);
-  else if(t.closest('[data-replay]'))play(b,cards(b));
+  else if(t.closest('[data-replay]'))play(b);
 });
 window.addEventListener('hashchange',route);
 route();
