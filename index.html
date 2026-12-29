@@ -2,439 +2,297 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="live-ar" content="1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iCareer 集章護照</title>
+<title>iCareer 職涯生活節</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a warm, nostalgic temple-square fair, hand-made and friendly
-   IDEA a paper stamp passport from a market under the old banyan tree
-   PICTURE watercolour banyan, temple roof, lantern strings and two stalls
-   COLOUR paper ground, brown ink, temple red, banyan green, lantern gold, indigo
-   TYPE LXGW WenKai TC (hand-written kai) for everything
-   LAYOUT one phone column: title, scene, booth grid, rewards; sheets slide up for games */
-:root{color-scheme:light;--bg:#f3e7cf;--paper:#fbf4e4;--ink:#3a291c;--mute:#7a6450;--red:#b23a2a;--green:#4d7247;--gold:#d79b2e;--blue:#3d6a8a;--line:#3a291c}
+/* VOICE friendly paper-cut storybook, the world of the iCareer story video
+   IDEA cut-paper pieces laid on a paper desk: scenes, cards and buttons are all paper
+   PICTURE a cut-paper banyan square on the home page; a cut-paper "來聊聊" stall on each booth page
+   COLOUR sky #BFE0EE to mint, hills #A8C18F, sand #E8D7B0, paper #FBF6EC, green #2F6B45, orange #E0663A, yellow #F2B836
+   TYPE Huninn (rounded titles, like the video) + Noto Sans TC
+   LAYOUT one phone column; nothing moves on its own */
+:root{color-scheme:light;--paper:#FBF6EC;--ink:#33322C;--mute:#6E6A5E;--green:#2F6B45;--leaf:#4F9A5B;--orange:#E0663A;--yellow:#F2B836;--blue:#3F6FA8;--sand:#E8D7B0;--edge:rgba(110,85,50,.22)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg) radial-gradient(circle at 20% 10%,#f8eed9 0,transparent 40%) fixed;color:var(--ink);font:17px/1.6 "LXGW WenKai TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-.app{max-width:560px;margin:0 auto;padding-bottom:40px}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 10px}
-h1{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:0;letter-spacing:-.01em}
-.top p{margin:4px 0 0;color:var(--mute)}
-.cnt{flex:none;text-align:center;border:2px solid var(--red);color:var(--red);border-radius:50%;width:74px;height:74px;display:grid;place-content:center;transform:rotate(-8deg);line-height:1}
-.cnt b{font-size:30px}.cnt span{font-size:13px}
-.scene{position:relative;aspect-ratio:400/220;max-height:46vh;width:100%;overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.band{padding:18px 16px 4px}
-h2{font-size:24px;margin:0 0 2px}
-.sub{margin:0 0 12px;color:var(--mute);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.booth{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:14px 6px 16px 8px/8px 16px 6px 14px;padding:24px 8px 10px;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.booth::before,.sh-aw{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--c,#b9a68c) 0 14px,#f7ecd6 14px 28px)}
-.booth b{font-size:18px;line-height:1.2}
-.booth small{font-size:13px;color:var(--mute)}
-.no{position:absolute;top:16px;left:8px;font-size:13px;color:var(--mute)}
-.booth.off{border-style:dashed;opacity:.62;--c:#cdbb9f}
-.booth .stamp{position:absolute;right:-6px;bottom:-6px;width:58px;color:var(--red);opacity:.88;transform:rotate(var(--r))}
-.booth:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cp{position:relative;border:2px dashed var(--line);background:var(--paper);border-radius:10px;padding:14px 12px;text-align:left;min-height:120px}
-.cp b{display:block;font-size:20px;line-height:1.2}
-.cp small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-.cp .tag{display:inline-block;margin-top:10px;font-size:14px;padding:2px 10px;border-radius:99px;background:#e6d6b8}
-.cp.ready{border-style:solid;border-color:var(--red)}
-.cp.ready .tag{background:var(--red);color:#fff}
-.cp.used{opacity:.6}
-.note{font-size:15px;color:var(--mute)}
-.note summary{cursor:pointer;color:var(--ink);font-size:17px;min-height:44px;display:flex;align-items:center}
-.note li{margin:4px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px 4px 12px 4px;border:2px solid var(--line);background:var(--red);color:#fff;font-size:18px;font-weight:700}
-.btn.alt{background:var(--paper);color:var(--ink);font-weight:400}
-.btn.sm{min-height:44px;font-size:15px;padding:6px 14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.modal{position:fixed;inset:0;background:rgba(58,41,28,.45);display:flex;justify-content:center;align-items:flex-end;z-index:9}
-.modal[hidden]{display:none}
-.sheet{position:relative;width:100%;max-width:560px;max-height:94%;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:34px 18px 28px;animation:up .28s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.sh-aw{height:18px;border-radius:18px 18px 0 0}
-.x{position:absolute;top:22px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px}
-.sheet h3{font-size:28px;line-height:1.1;margin:6px 0 6px}
-.sheet h4{font-size:18px;margin:18px 0 6px}
-.kicker{color:var(--mute);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1.5px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px;background:#fff8ea}
-.ask{counter-reset:a;list-style:none;padding:0;margin:0}
-.ask li{counter-increment:a;position:relative;padding:8px 10px 8px 40px;margin:6px 0;background:#f4e6c9;border-radius:8px}
-.ask li::before{content:counter(a);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;display:grid;place-content:center}
-.flag{display:inline-block;font-size:13px;background:#efe0bf;border-radius:6px;padding:1px 8px;color:var(--mute)}
-.code{display:flex;gap:10px;align-items:center;margin-top:8px}
-.code input{width:9em;font:inherit;font-size:24px;letter-spacing:.3em;text-align:center;padding:6px;border:2px solid var(--line);border-radius:10px;background:#fff}
-.msg{min-height:1.6em;color:var(--red);font-size:15px;margin-top:6px}
-.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.tb{flex:1;height:14px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
-.tb i{display:block;height:100%;width:100%;background:var(--c)}
-.gh span{white-space:nowrap;font-size:15px}
-.gq{margin:0 0 10px;font-size:16px}
-.form{display:grid;gap:6px;border:2px solid var(--line);border-radius:6px;padding:8px;background:#fff}
-.fr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 8px;text-align:left;border:0;border-bottom:1px dashed #cdb998;background:none;padding:8px 4px;min-height:44px}
-.fr span{color:var(--mute);font-size:15px}
-.fr em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--red)}
-.fr em:empty{display:none}
-.fr.ok{background:#fbe3dc;outline:2px solid var(--red);border-radius:6px}
-.fr.no{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.card{margin:6px auto 14px;max-width:300px;min-height:110px;display:grid;place-content:center;text-align:center;font-size:24px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px;transform:rotate(-1.5deg)}
-.card small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
-.card.good{background:#e3eedc}.card.bad{background:#fbe3dc}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opts .btn{background:#fff8ea;color:var(--ink);font-weight:400;font-size:17px}
-.slots{display:grid;gap:6px;margin-bottom:12px}
-.slot{display:flex;gap:10px;align-items:center;min-height:42px;border:2px dashed #c3ad8a;border-radius:8px;padding:4px 10px;color:var(--mute)}
-.slot.fill{border-style:solid;border-color:var(--c);color:var(--ink);background:#fff}
-.slot i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-content:center;font-size:14px;flex:none}
-.pool{display:flex;flex-wrap:wrap;gap:8px}
-.pool .btn{background:#fff;color:var(--ink);font-weight:400;font-size:16px}
-.pool .btn.no{animation:sh .35s;background:#fbe3dc}
-.arena{position:relative;height:330px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(#f6ecd6,#eadbbb);touch-action:none;user-select:none}
-.fall{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);background:#e3eedc}
-.fall.b{background:#fbe3dc}
-.bk{position:absolute;bottom:8px;left:0;width:96px;height:34px;border:2px solid var(--line);border-top:0;border-radius:0 0 30px 30px;background:var(--c);color:#fff;font-size:13px;display:grid;place-content:center}
-.bk.hit{filter:brightness(1.25)}.bk.ouch{background:#8a2a1e}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px;color:var(--mute)}
+html{background:var(--sand)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;background:var(--sand) linear-gradient(180deg,#BFE0EE 0,#E6EFD9 360px,#DCE6C6 560px,var(--sand) 760px) no-repeat}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.4;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400;line-height:1.2;margin:0;color:var(--green)}
+h1 em,h2 em{font-style:normal;color:var(--orange)}
+.app{position:relative;max-width:560px;margin:0 auto;padding-bottom:40px}
+.scene{position:relative;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.band{padding:16px 16px 4px}
+.paper{background:var(--paper);border-radius:14px 16px 13px 17px;box-shadow:0 3px 0 var(--edge),0 10px 18px rgba(80,65,35,.07)}
+.title{padding:2px 16px 0}
+.tag{display:inline-block;font-family:Huninn,sans-serif;color:#fff;background:var(--green);border-radius:99px;padding:2px 14px;font-size:15px}
+.tag.o{background:var(--orange)}
+.title h1{font-size:40px;margin-top:6px}
+.title p{margin:6px 0 0;color:var(--mute)}
+.date{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-weight:700;color:var(--green)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.how div{padding:12px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
+.how div+div{border-left:2px dashed #E3D6BC}
+.how b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:21px;color:var(--green)}
+.how div:nth-child(2) b{color:var(--orange)}
+.notebtn{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;padding:14px 16px;margin-top:12px;background:#FFF1C9}
+.notebtn b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:19px;color:var(--green)}
+.notebtn small{color:var(--mute);font-size:14px}
+.notebtn .go{margin-left:auto;flex:none;font-family:Huninn,sans-serif;color:var(--orange);font-size:16px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin:12px 0 10px}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:var(--paper);color:var(--green);font-weight:700;box-shadow:0 3px 0 var(--edge)}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:0 3px 0 #1F4A30}
+.list{display:grid;gap:10px}
+.bt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:0;padding:12px 14px;min-height:66px}
+.ic{flex:none;width:44px;height:44px;border-radius:12px 10px 13px 9px;display:grid;place-content:center;font-family:Huninn,sans-serif;font-size:17px;color:var(--green);background:#D5E8D2}
+.bt:nth-child(3n+2) .ic{background:#FBE4C2;color:#9A5A1E}
+.bt:nth-child(3n) .ic{background:#D6E6F2;color:var(--blue)}
+.bt b{display:block;font-size:17px;line-height:1.3}
+.bt small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.bt .ok{flex:none;margin-left:auto;font-size:13px;color:var(--leaf);font-weight:700;white-space:nowrap}
+.back{position:absolute;z-index:2;top:12px;left:12px;min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px;background:var(--paper);text-decoration:none;color:var(--ink);font-size:15px;box-shadow:0 2px 0 var(--edge)}
+.btitle{padding:12px 16px 0}
+.btitle small{color:var(--mute);font-size:14px}
+.btitle h1{font-size:30px}
+.steps{display:flex;gap:6px;margin:12px 0 2px}
+.steps span{flex:1;text-align:center;font-size:14px;padding:6px 2px;border-radius:99px;background:rgba(251,246,236,.75);color:var(--mute)}
+.steps span.on{background:var(--orange);color:#fff;font-weight:700}
+.steps span.done{background:var(--leaf);color:#fff}
+.panel{padding:16px;margin-top:12px}
+.panel h2{font-size:23px}
+.intro{font-size:17px;margin:8px 0 0}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border-radius:14px 12px 15px 11px;border:0;background:var(--orange);color:#fff;font-size:17px;font-weight:700;width:100%;box-shadow:0 3px 0 #B4492A;text-decoration:none}
+.btn.alt{background:var(--paper);color:var(--green);box-shadow:inset 0 0 0 2px var(--leaf),0 3px 0 var(--edge)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,.bt:focus-visible,.opt:focus-visible,.q:focus-visible,.tabs button:focus-visible,.back:focus-visible,.notebtn:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:grid;gap:10px;margin-top:14px}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{flex:1;height:8px;border-radius:99px;background:#E7DDC6}
+.dots i.r{background:var(--leaf)}.dots i.w{background:var(--orange)}.dots i.c{background:#B9AE95}
+.kind{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--green)}
+.kind svg{flex:none;width:36px;height:36px}
+.clue{font-size:17px;line-height:1.6;background:#fff;border-radius:12px;padding:14px;margin:10px 0 12px;box-shadow:inset 0 0 0 1.5px #EADFC8}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:0;background:#fff;font-size:16px;line-height:1.35;box-shadow:0 2px 0 var(--edge);color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.r{background:#DCEFD6;box-shadow:inset 0 0 0 2px var(--leaf)}
+.opt.w{background:#FADCCF;box-shadow:inset 0 0 0 2px var(--orange)}
+.fb{margin:12px 0 0;font-weight:700;min-height:1.6em}
+.fb.r{color:var(--leaf)}.fb.w{color:var(--orange)}
 .res{text-align:center}
-.stars{font-size:44px;color:var(--gold);letter-spacing:.1em}
-.big{display:block;width:180px;margin:10px auto;color:var(--red);transform:rotate(-10deg);animation:pr .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pr{from{transform:scale(2.2) rotate(0);opacity:0}}
-.ticket{border:2px solid var(--line);border-radius:12px;background:#fff8ea;padding:18px;text-align:center;position:relative}
-.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
-.ticket::before{left:-13px}.ticket::after{right:-13px}
-.ticket b{font-size:30px;line-height:1.15;display:block}
-.hold{position:relative;overflow:hidden;width:100%;margin-top:16px}
-.hold::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);transition:width 0s}
-.hold.on::after{width:100%;transition:width 1.5s linear}
-.hold span{position:relative}
-.pals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.pal{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 2px 4px;text-align:center;font-size:13px;line-height:1.25;min-height:44px}
-.pal svg{display:block;width:100%;aspect-ratio:1}
-.pal.lock svg{filter:brightness(0);opacity:.14}
-.pal.lock{border-style:dashed;cursor:default}
-.hero{display:block;width:min(240px,70%);margin:0 auto;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
-.tier{display:inline-block;font-size:14px;padding:1px 10px;border-radius:99px;background:#efe0bf}
-.tier.t1{background:#fbe8b8}.tier.t2{background:var(--gold);color:#fff}
-.vers{display:flex;justify-content:center;gap:10px;margin-top:8px}
-.vers div{width:70px;text-align:center;font-size:13px;color:var(--mute)}
-.vers svg{width:100%}
-.vers .no svg{filter:grayscale(1);opacity:.35}
-.mini{display:flex;align-items:center;gap:12px;justify-content:center}
-.mini .stamp{width:64px;color:var(--red);transform:rotate(-10deg)}
-.shot{display:block;width:100%;border:2px solid var(--line);border-radius:10px;margin-top:12px;touch-action:manipulation}
-.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
-@media(prefers-reduced-motion:reduce){.sheet,.big,.fr.no,.pool .btn.no,.hero{animation:none}}
-@media(max-width:380px){.grid{gap:8px}.booth b{font-size:16px}}
+.res .big{font-family:Huninn,sans-serif;font-size:58px;color:var(--orange);line-height:1;margin-top:10px}
+.qs{display:grid;gap:8px;margin-top:10px}
+.q{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:0;background:#fff;border-radius:12px;padding:12px;min-height:52px;line-height:1.45;box-shadow:0 2px 0 var(--edge)}
+.q b{flex:none;font-family:Huninn,sans-serif;font-weight:400;color:var(--orange)}
+.q[aria-pressed=true]{background:#FFF0C8;box-shadow:inset 0 0 0 2px var(--yellow)}
+label.lb{display:block;margin-top:16px;font-family:Huninn,sans-serif;font-size:19px;color:var(--green)}
+textarea{display:block;width:100%;min-height:130px;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #E3D6BC;font-size:16px;line-height:1.6;resize:vertical}
+.saved{font-size:13px;color:var(--leaf);min-height:1.4em;margin-top:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.pos{border-top:1px dashed #DCCFB2;padding:10px 0}
+.pos b{font-size:16px}
+.pos p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:99px;background:#D6E6F2;color:var(--blue)}
+.chips.p span{background:#FBE4C2;color:#9A5A1E}
+.sub{font-size:14px;color:var(--mute);margin:12px 0 0}
+.stamp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.seal{width:92px;height:92px;border-radius:50%;border:4px dashed var(--orange);color:var(--orange);display:grid;place-content:center;text-align:center;font-family:Huninn,sans-serif;font-size:14px;line-height:1.25;transform:rotate(-10deg);background:#fff}
+.nb{padding:14px 16px;margin-top:10px}
+.nb h3{font-size:19px}
+.nb .qq{font-size:14px;color:var(--orange);margin:4px 0 0}
+.nb p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{min-height:1.5em;text-align:center;color:var(--leaf);font-weight:700;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top">
-  <div><h1>iCareer 職涯生活節</h1><p>榕樹下職人市集・集章護照</p></div>
-  <div class="cnt" aria-label="已集章數"><b id="cnt">0</b><span>/ 4 章</span></div>
-</header>
-
-<div class="scene" aria-hidden="true">
-<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
-<defs>
-  <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf96"/><stop offset="1" stop-color="#f5e6c8"/></linearGradient>
-  <radialGradient id="lf" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#8fae6c"/><stop offset="1" stop-color="#3e6440"/></radialGradient>
-  <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#8a6342"/><stop offset="1" stop-color="#5e4129"/></linearGradient>
-  <pattern id="st" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="#c0402c"/><rect x="7" width="7" height="10" fill="#f6e7c8"/></pattern>
-  <pattern id="st2" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="#3d6a8a"/><rect x="7" width="7" height="10" fill="#f6e7c8"/></pattern>
-  <g id="lan"><line x1="0" y1="-5" x2="0" y2="0" stroke="#5a3b26"/><ellipse cx="0" cy="7" rx="5.5" ry="7" fill="#c8432e"/><ellipse cx="-1.6" cy="5" rx="1.6" ry="3.5" fill="#e6735a"/><rect x="-3" y="-1" width="6" height="2" fill="#e2b04a"/><rect x="-3" y="13" width="6" height="2" fill="#e2b04a"/></g>
-</defs>
-<rect width="400" height="220" fill="url(#sky)"/>
-<g filter="url(#wc)">
-  <g opacity=".55"><rect x="248" y="112" width="120" height="70" fill="#d8a487"/><path d="M226 116 Q262 108 308 98 Q352 108 388 116 Q396 104 402 96 L400 112 Q372 122 308 118 Q246 122 214 112 L210 98 Q216 106 226 116Z" fill="#b8604a"/><rect x="292" y="132" width="32" height="50" fill="#9a4a36"/></g>
-  <g opacity=".5"><rect x="0" y="128" width="70" height="60" fill="#d7b28c"/><path d="M-6 130 L76 130 L66 118 L4 118Z" fill="#a86a4c"/></g>
-  <path d="M0 192 Q200 180 400 194 L400 220 L0 220Z" fill="#d6b484"/>
-  <path d="M150 206 Q164 158 176 128 Q170 108 158 98 L184 102 Q195 116 200 124 Q210 106 226 96 L240 102 Q222 120 218 142 Q220 182 238 206Z" fill="url(#tr)"/>
-  <g stroke="#6b4a30" stroke-width="1.3" opacity=".75" fill="none"><path d="M128 84 Q130 120 126 150"/><path d="M140 88 Q143 120 140 140"/><path d="M262 86 Q260 118 264 146"/><path d="M274 80 Q276 110 272 128"/><path d="M250 90 Q248 112 252 124"/></g>
-  <g fill="url(#lf)"><circle cx="200" cy="44" r="52"/><circle cx="140" cy="62" r="40"/><circle cx="262" cy="60" r="42"/><circle cx="105" cy="78" r="28"/><circle cx="298" cy="80" r="28"/><circle cx="172" cy="84" r="30"/><circle cx="232" cy="86" r="30"/><circle cx="200" cy="8" r="40"/></g>
-  <g fill="#a9c47f" opacity=".5"><circle cx="180" cy="24" r="16"/><circle cx="128" cy="52" r="12"/><circle cx="246" cy="42" r="14"/></g>
-  <g><path d="M14 150 L104 150 L96 134 L22 134Z" fill="url(#st)"/><g fill="#c0402c"><circle cx="20" cy="151" r="4"/><circle cx="38" cy="151" r="4"/><circle cx="56" cy="151" r="4"/><circle cx="74" cy="151" r="4"/><circle cx="92" cy="151" r="4"/></g><rect x="18" y="152" width="3" height="40" fill="#5a3b26"/><rect x="97" y="152" width="3" height="40" fill="#5a3b26"/><rect x="12" y="172" width="94" height="22" fill="#a7744b"/><rect x="12" y="172" width="94" height="4" fill="#c99366"/><g fill="#f6e7c8" stroke="#5a3b26" stroke-width=".8"><rect x="30" y="162" width="9" height="11"/><rect x="44" y="162" width="9" height="11"/><rect x="58" y="162" width="9" height="11"/></g><g fill="#d79b2e"><rect x="31" y="166" width="7" height="6"/><rect x="45" y="166" width="7" height="6" fill="#7a4a2a"/><rect x="59" y="166" width="7" height="6" fill="#9fbf6a"/></g></g>
-  <g><path d="M292 152 L388 152 L380 136 L300 136Z" fill="url(#st2)"/><g fill="#3d6a8a"><circle cx="298" cy="153" r="4"/><circle cx="316" cy="153" r="4"/><circle cx="334" cy="153" r="4"/><circle cx="352" cy="153" r="4"/><circle cx="370" cy="153" r="4"/><circle cx="386" cy="153" r="4"/></g><rect x="296" y="154" width="3" height="40" fill="#5a3b26"/><rect x="381" y="154" width="3" height="40" fill="#5a3b26"/><rect x="290" y="174" width="98" height="22" fill="#a7744b"/><rect x="290" y="174" width="98" height="4" fill="#c99366"/><g fill="#e3a845" stroke="#7a4a2a" stroke-width=".8"><circle cx="318" cy="168" r="5"/><circle cx="330" cy="168" r="5"/><circle cx="342" cy="168" r="5"/><circle cx="354" cy="168" r="5"/></g></g>
-</g>
-<path d="M0 58 Q100 96 200 92 Q300 96 400 56" fill="none" stroke="#5a3b26" stroke-width="1"/>
-<use href="#lan" x="40" y="74"/><use href="#lan" x="82" y="86"/><use href="#lan" x="124" y="91"/><use href="#lan" x="276" y="92"/><use href="#lan" x="318" y="87"/><use href="#lan" x="360" y="74"/>
-<g font-family="LXGW WenKai TC,serif" font-weight="700" text-anchor="middle"><rect x="30" y="112" width="58" height="18" rx="3" fill="#fbf4e4" stroke="#3a291c"/><text x="59" y="125" font-size="12" fill="#3a291c">職系特調</text><rect x="306" y="114" width="68" height="18" rx="3" fill="#fbf4e4" stroke="#3a291c"/><text x="340" y="127" font-size="12" fill="#3a291c">大樹雞蛋糕</text></g>
-</svg>
-</div>
-
-<section class="band">
-  <h2>今日攤位</h2>
-  <p class="sub">點攤位玩 30 秒小遊戲，再找攤位夥伴聊聊、拿暗號蓋章。</p>
-  <div class="grid" id="grid"></div>
-</section>
-<section class="band">
-  <h2>我的市集小夥伴</h2>
-  <p class="sub">每攤蓋章會收到一位小吃夥伴，分數越高版本越稀有；集滿 4 位會遇見榕樹精靈。</p>
-  <div class="pals" id="pals"></div>
-  <a class="btn alt sm" id="arlink" href="ar.html?v=3" hidden style="margin-top:12px;text-decoration:none">開啟 AR 鏡頭，掃攤位海報</a>
-</section>
-<section class="band">
-  <h2>兌換點心</h2>
-  <p class="sub">集 2 章換大樹雞蛋糕，集滿 4 章換你的職系特調。</p>
-  <div class="rw" id="rw"></div>
-</section>
-<section class="band note">
-  <details>
-    <summary>試作版的假設與隱私說明</summary>
-    <ul>
-      <li>各單位的工作內容、職位、技能、壓力點都是假設範例，正式版請各單位提供。</li>
-      <li>蓋章用攤位夥伴口頭告知的 4 位數暗號，試玩版會直接顯示暗號。</li>
-      <li>兌換門檻（2 章、4 章）與特調名稱都是暫定。</li>
-      <li>不登入、不上傳：集章紀錄只存在這支手機的瀏覽器裡，清除瀏覽器資料就會消失。</li>
-      <li>兌換時由工作人員在玩家手機上長按核銷，屬誠實制。</li>
-      <li>其餘 8 攤先放佔位，單位名稱也是假設。</li>
-      <li>小夥伴版本：1 星以下一般版、2 星閃亮版、3 星金冠版；已蓋章的攤位可以重玩升級。</li>
-      <li>「AR 合照」目前是拍照後把小夥伴疊上去，照片不會離開手機。即時追蹤海報的 AR 要等部署到公司自己的網站後才能開相機。</li>
-    </ul>
-  </details>
-  <button class="btn alt sm" id="reset" type="button">清除試玩紀錄</button>
-</section>
-</div>
-
-<div class="modal" id="m" hidden><div class="sheet" id="sh" role="dialog" aria-modal="true"></div></div>
-
+<div class="app" id="app"></div>
 <script>
 {
-const B=[
- {id:'rev',no:'01',name:'審查部',game:'火眼金睛',type:'spot',c:'#b23a2a',code:'3721',sec:30,
-  how:'一份要保書藏了 4 個錯誤，30 秒內點出來。點錯會扣 3 秒。',
-  does:'確認每一份要保書和理賠申請資料正確、風險合理，替公司也替保戶把關。',
-  roles:['核保人員','理賠審查員','醫務審查專員','契約變更專員'],
-  skills:['細心與耐心','保險法規與條款','基礎醫學知識','風險判斷','文字溝通'],
-  stress:['案件量大、要趕時效','灰色地帶要自己下判斷','面對保戶或業務同仁的情緒'],
-  ask:['一份案件從進件到核定，中間會經過哪些人？','你遇過最難判斷的是哪一類案子？（不談個案細節）','新人最常卡在哪個技能？'],
-  tea:'火眼金睛冷萃',taste:'黑咖啡加柑橘，清醒又銳利'},
- {id:'hr',no:'02',name:'人資部',game:'職缺速配',type:'match',c:'#c2802a',code:'5108',sec:40,
-  how:'看技能卡，40 秒內判斷它最需要哪個人資職位。',
-  does:'從找人、留人到培養人，設計薪酬福利，也陪各單位處理組織和人的問題。',
-  roles:['招募專員','薪酬福利專員','員工關係專員','HRBP 人資夥伴'],
-  skills:['溝通與傾聽','勞動法規','數字與 Excel','保密意識','理解業務'],
-  stress:['用人單位急著要人','薪資季的計算與時程','夾在主管與同仁之間協調'],
-  ask:['你們怎麼判斷一個人適不適合這個職位？','一年之中最忙的是哪幾個月？','如果想轉調人資，可以先培養什麼？'],
-  tea:'識人蜜香紅茶',taste:'蜜香紅茶加一點桂花，溫和好入口'},
- {id:'edu',no:'03',name:'教育訓練部',game:'課程排排站',type:'order',c:'#3d6a8a',code:'2649',sec:30,
-  how:'把步驟依正確順序點出來，共 2 回合。點錯扣 2 秒。',
-  does:'規劃新人訓、專業證照與主管培訓，讓大家學得到、用得上。',
-  roles:['培訓規劃師','內部講師','數位學習設計師','證照輔導專員'],
-  skills:['課程設計','表達與引導','簡報與教材製作','需求訪談','成效評估'],
-  stress:['學員忙、出席率難掌握','課程要好玩又要有成效','法定訓練時數的期限'],
-  ask:['一門新課從想法到開課大概要多久？','你們怎麼知道一堂課有沒有用？','最近最受歡迎的是哪種課？'],
-  tea:'溫故知新抹茶拿鐵',taste:'抹茶加燕麥奶，越喝越有層次'},
- {id:'plan',no:'04',name:'綜合企劃部',game:'目標接接樂',type:'catch',c:'#4d7247',code:'8830',sec:30,
-  how:'左右拖曳籃子，接住綠色的「好資源」，躲開紅色的「壓力點」。',
-  does:'整合各單位的資料，擬定年度目標與策略，追蹤進度，向經營層報告。',
-  roles:['策略企劃專員','經營分析師','專案管理專員','經營會議幕僚'],
-  skills:['數據分析','簡報與報告撰寫','跨部門溝通','產業趨勢敏感度','時間管理'],
-  stress:['需求常臨時變動','要整合很多單位的資料','高層報告的時程很緊'],
-  ask:['一份年度計畫是怎麼從無到有的？','你最常用的分析工具是什麼？','哪種背景的人在這裡會如魚得水？'],
-  tea:'全局觀氣泡青檸',taste:'氣泡水加青檸和薄荷，一口看清全局'}
-];
-const MORE=['精算部','資訊部','行銷部','客服中心','法令遵循部','財務部','投資部','通路業務部'];
-const KEY='icareer-proto-v1';
-const LIVE=!!document.querySelector('meta[name=live-ar]');
-let S={stamps:{},used:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stamps)S=s}catch(e){}
+const D=[{"id":"rev","no":"01","day":"1/14","name":"審查部","intro":"把關新契約的核保與保單作業，制定核保政策，讓契約品質更好、服務更有效率。","note":"","must":["各類保險服務與諮詢","核保醫務常識","客訴案件處理","保險經營理論與實務","客訴處理及控管","行政事務處理"],"plus":["協商談判能力","客訴處理及控管","督導人員工作績效","專案採購管理","統計軟體操作"],"pos":[{"n":"審查部主管","s":1,"p":"依據公司經營政策、目標並配合法令規定，制訂及執行核保內部控管與教育訓練等相關策略，以達強化契約品質、提升作業效率及提高客戶服務滿意度之目的。","h":"持續強化核保專業、客戶服務滿意度並維持外部市場競爭力。","m":[],"b":[]},{"n":"審查企劃科主管","s":1,"p":"督導及控管新契約案件受理流程及保單作業程序，並制訂相關作業因應措施，以提升作業效率及服務滿意度。","h":"洞悉新科技/新技術之趨勢，並應用於相關實務作業","m":[],"b":[]},{"n":"審查品質科主管","s":1,"p":"擬訂本公司各項核保政策、落實政策執行及核保作業流程改善及優化，提升契約品質。","h":"兼顧風險控管與市場競爭力之核保政策，落實人員危險選擇教育訓練，以提升契約品質","m":[],"b":[]},{"n":"審查部專案協理","s":0,"p":"確認部門專案經營目標，協助部門主管及同仁執行專案工作計劃與追蹤專案進度。","h":"持續強化核保專業、客戶服務滿意度並維持外部市場競爭力。","m":[],"b":[]},{"n":"審查部專案經理","s":0,"p":"確認部門專案經營目標，協助部門同仁執行專案工作計劃與追蹤專案進度。","h":"持續強化核保專業、客戶服務滿意度並維持外部市場競爭力。","m":[],"b":[]},{"n":"審查科主管","s":1,"p":"在審查科工作職掌及分層負責規範下，確保科務效率經營，對內教育管理提升品質，對外溝通協調處理爭議，培育人才並創新改善。","h":"兼顧危險選擇及新契約巿場競爭力及提升團隊效能","m":[],"b":[]},{"n":"審查科行政專員","s":0,"p":"在核保、特約院所及保單管理作業規範下，處理科內一般性作業項目，以確保作業之正確性及時效性。","h":"爭議件處理","m":["行政事務處理","電話接聽與訪客接待事項","各類保險服務與諮詢"],"b":["協商談判能力","客訴處理及控管"]},{"n":"審查科核保專業人員","s":0,"p":"專責新契約審核，縮短核保時效，確保契約品質並提升滿意度。","h":"延謝、加費及除外等爭議件處理","m":["客訴案件處理","核保醫務常識","客訴處理及控管"],"b":["協商談判能力"]},{"n":"審查企劃專業人員","s":0,"p":"為引進新受理或保單作業流程或技術，以提升e化及M化作業效率。","h":"新技術引進及運用","m":["人身保險規範","各類保險服務與諮詢","專案溝通╱整合管理"],"b":["專案採購管理","統計軟體操作"]},{"n":"審查企劃科行政專員","s":0,"p":"配合科內各工作崗之作業要求，協助優化、推動e化及M化作業。","h":"提出專案作業流程改善","m":["電話接聽與訪客接待事項","行政事務處理","郵件收發與檔案資料管理"],"b":["報表彙整與管理","各類保險服務與諮詢"]},{"n":"審查品質科審查品質企劃專業人員","s":0,"p":"規劃契約品質管理程序並定期檢視執行成效，以達成契約品質改善目標。","h":"跨部門溝通與協調、專案規劃與執行","m":["保險經營理論與實務"],"b":["核保醫務常識"]},{"n":"審查品質科行政專員","s":0,"p":"專案系統測試與契調費之核銷作業。","h":"確保作業正確性及掌握時效","m":["電話接聽與訪客接待事項","行政事務處理"],"b":[]},{"n":"審查醫師","s":0,"p":"協助公司控管核保理賠風險及提升理賠核保人員醫務專業知能。","h":"審查標準修訂","m":["核保醫務常識"],"b":[]}]},{"id":"war","no":"02","day":"1/14","name":"戰情室","intro":"結合數據、數位與科技，追蹤並推動公司數位轉型策略的執行。","note":"","must":["專案時間╱進度控管","金融科技","數據分析與市場研究","專案管理(overall)"],"plus":[],"pos":[{"n":"轉型辦公室主管","s":1,"p":"規劃國壽數位轉型發展方向，結合數據、數位、科技，及保險專業等，提出雙軌轉型推動策略，透過戰情室予以執行運作。","h":"持續引領公司數位策略、跨部門整合及溝通協調。","m":["專案時間╱進度控管","金融科技","數據分析與市場研究"],"b":[]}]},{"id":"loan","no":"03","day":"1/14","name":"放款部","intro":"推展房貸、消金與企金放款，在風險與收益之間做好徵審和貸後管理。","note":"","must":["客訴處理及控管","銀行內部控制法規與制度","辦理貸款業務的能力","執行鑑價與貸款覆審能力","產業分析與財務評估的能力","貸款專業諮詢服務"],"plus":["擔保品鑑價能力","產業分析與財務評估的能力","貸款專業諮詢服務","執行鑑價與貸款覆審能力","辦理貸款業務的能力"],"pos":[{"n":"放款部主管","s":1,"p":"依據金控集團與本公司年度策略，訂定部門推動計畫及行動方案，並建立風險與收益並重之績效管理制度；在法令遵循及徵審授信相關規範下，執行徵審政策及管理信用暨作業風險；執行各項績效考核及輪","h":"1.通路夥伴關係建立 2.外幣貸款的推展","m":[],"b":[]},{"n":"放款企劃科主管","s":1,"p":"依據公司資產配置與經營目標，協助部門發展規劃，訂定策略方針及各科績效目標，確保各科業務運作；在法令遵循與相關授信規範及作業辦法下，規劃、執行與修訂授信政策、徵審規範、放款系統與作業","h":"1.目標調整因應 2.內外部溝通協調 3.人員培育","m":[],"b":[]},{"n":"放款業務推展科主管","s":1,"p":"依據公司資產配置與經營目標，協助部門推展消金、企金業務，提升放款資產收益。","h":"1.消金、企金業務開發與推展 2.績效引導","m":[],"b":[]},{"n":"放款資產管理科主管","s":1,"p":"督導放款資產維護、防止清償流失及提升放款資產收益，在工作職掌及各項事務分層負責表的規範下督導相關事項，並協助規劃資產管理貸後作業及相關系統，以確保單位年度目標達成。","h":"與貸款關係人保持良好互動並以利益最大化，達成年度放款收益目標","m":[],"b":[]},{"n":"放款企劃科帳務行政專員","s":0,"p":"為控管房貸餘額，依據各類會計處理準則，製作帳務總表呈報主管並處理帳務相關作業，以及行政事務。","h":"帳務問題解決及跨單位溝通協調","m":["行政事務處理","報表彙整與管理","問題處理時效追蹤掌控能力(問題單、簡覆表)"],"b":["客訴處理及控管"]},{"n":"放款企劃專業人員","s":0,"p":"為了取得市場競爭優勢，提升放款契約徵審品質，於法令遵循規劃、公司政策及巿場需求下，規劃並執行房貸商品、徵審流程及辦法等相關專案，以降低風險、協助消金房貸業務推動並完成年度各項經營指","h":"1.內外部溝通協調2.確保改善措施成效得以延續及成效追蹤之落實性","m":["專案管理(overall)","數據分析與管理","業務邏輯、畫面流程與資訊規格 (含法規調研)之梳理與執行"],"b":[]},{"n":"企金AO專業人員","s":0,"p":"負責企金業務開發，並強化客戶關係維護。","h":"1.業務開拓2.報告撰寫","m":["國內外業務或通路開發","客戶資料更新維護","廣告業務銷售能力"],"b":["業績目標分配與績效達成"]},{"n":"消金AO專業人員","s":0,"p":"配合轄區單位運作，輔導、培育業務同仁放款各項技能，銜接並落實公司各項放款相關措施順利推展，完成轄區單位年度放款總動員。","h":"在放款業務推展及案件審查過程中，具備攻守折衝協調能力。","m":["業績與管理報表撰寫","國內外業務或通路開發","客戶資料更新維護"],"b":["業績目標分配與績效達成"]},{"n":"貸後作業專業人員","s":0,"p":"督導與覆核放款案件清償、匯款作業、債權憑證與金庫管理作業正確性；規劃與執行客戶服務改善方案。","h":"提升貸後作業及帳務正確性，維護客戶及公司雙方權益","m":["客訴處理及控管","辦理貸款業務的能力","銀行內部控制法規與制度"],"b":[]},{"n":"放款資產管理科資產管理專業人員","s":0,"p":"為管理維護資產， 防止清償流失，依相關作業規範及分層負責，完成清償重估、變更年期、利率個調…等資產管理覆核作業，確保資產收益及安全性。","h":"客戶關係與公司權益兼顧、轄區收回及利息收益達成","m":["客訴處理及控管","執行鑑價與貸款覆審能力","辦理貸款業務的能力"],"b":[]},{"n":"企金資產管理專業人員","s":0,"p":"依據法令遵循及徵審規範下，執行企金案件之年期展期、利率個調等各項貸後變更作業。","h":"1.特殊爭議案件處理2.流程改善提案","m":["產業分析與財務評估的能力","客訴處理及控管","辦理貸款業務的能力"],"b":[]},{"n":"放款資產管理科資產管理行政專員","s":0,"p":"在公司作業規範下，執行各項貸後變更契約之掃描、文件管理、變更契約交付客戶等貸後變更有關作業及一般行政業務。","h":"1.文件管理 2.作業效率","m":["銀行內部控制法規與制度","客訴處理及控管"],"b":["擔保品鑑價能力","產業分析與財務評估的能力"]},{"n":"放款資產管理科貸後作業行政專員","s":0,"p":"於相關貸後作業規範下，執行放款案件清償、匯款作業、債權憑證與金庫作業及各項客戶服務改善方案，並協助處理客戶繳款與帳務問題。","h":"確保貸後作業正確性，提高作業效率","m":["客訴處理及控管","銀行內部控制法規與制度"],"b":["執行鑑價與貸款覆審能力","辦理貸款業務的能力"]},{"n":"放款資產管理科貸後作業專業人員","s":0,"p":"確認放款案件清償、匯款作業、債權憑證與金庫管理作業正確性；規劃與執行客戶服務改善方案。","h":"提升貸後作業及帳務正確性，維護客戶及公司雙方權益","m":["銀行內部控制法規與制度","客訴處理及控管","辦理貸款業務的能力"],"b":[]},{"n":"企金審查專業人員","s":0,"p":"在法令遵循及徵審規範下，控制授信風險，執行放款案件之授信評估工作，以確保公司債權。","h":"1.特殊爭議案件處理2.流程改善提案","m":["執行鑑價與貸款覆審能力","不動產分析與資料蒐集","產業分析與財務評估的能力"],"b":["擔保品鑑價能力","不動產估價與實務應用"]},{"n":"消金審查行政專員","s":0,"p":"在法令遵循及徵審規範下，執行放款案件之影像文件檢視、核對資料正確性、資料彙整及一般行政業務，提升作業效率及確保公司債權。","h":"1.與單位因進件問題之溝通、2.流程改善提案","m":["貸款專業諮詢服務","辦理貸款業務的能力","銀行內部控制法規與制度"],"b":["執行鑑價與貸款覆審能力","產業分析與財務評估的能力"]},{"n":"經權審查專業人員","s":0,"p":"依據法令遵循及徵審規範下，檢視、執行、追蹤徵審流程，提升時效並能確保公司債權，協助科主管達成科工作目標。","h":"1.特殊爭議案件處理2.創新改善提案","m":["貸款專業諮詢服務","辦理貸款業務的能力","產業分析與財務評估的能力"],"b":["擔保品鑑價能力"]},{"n":"授信審查科主管","s":1,"p":"依據公司資產配置與經營目標，協助部門推展消金業務，提升放款資產收益；在法令遵循及授信作業規範下，訂定科績效目標，並追蹤、協助、督導同仁達成；於金權權限內核定授信案件，落實風險控管。","h":"1.科內人員培育與管理 2.配合部內目標改變，隨時因應調整","m":[],"b":[]}]},{"id":"re","no":"04","day":"1/14","name":"不動產部門","intro":"擔保品鑑價、不動產投資，以及公司大樓的租賃、管理與修繕。","note":"放款鑑價部、不動產投資部、不動產管理部共同擺攤（2 攤位）","must":["不動產相關法規","不動產分析與資料蒐集","不動產估價與實務應用","擔保品鑑價能力","建築相關法令","不動產諮詢與服務"],"plus":["不動產投資應用能力","產業分析與財務評估的能力","不動產投資業務","金融相關法規","貸款專業諮詢服務"],"pos":[{"n":"數位專業人員","s":0,"p":"維護及管理不動產數位系統，以提升管理品質及效率。","h":"分析及擬定管理策略，進行數位系統開發","m":[],"b":[]},{"n":"圖資業務企劃專業人員","s":0,"p":"依據圖資業務需求，進行各項專案之目標與進度規劃、管理、追蹤及評核、業務連繫；並做為圖資業務人力、資訊及後勤資源整合窗口。","h":"規劃、發展以不動產專業技能為基礎擴展之部門圖資專案企劃業務服務","m":[],"b":[]},{"n":"不動產管理部主管","s":1,"p":"為達成不動產管理部部門目標，依據法令遵循及不動產相關法規規範下，核定督導所屬規劃執行各項不動產租賃、管理及修繕業務計畫，有效運用公司資產，提升大樓服務品質，以達成公司核定收益目標","h":"督導部門完成大樓租賃管理及大樓修繕之年度計劃專案","m":[],"b":[]},{"n":"不動產管理部幕僚","s":0,"p":"協助部門主管於不動產相關法規規範下，規劃各項不動產租賃、管理及修繕計畫，達成公司核定收益目標","h":"督導部門完成大樓租賃管理及大樓修繕之年度計劃專案","m":[],"b":[]},{"n":"不動產管理一科主管","s":1,"p":"依年度工作計劃，規劃執行各項不動產租賃及管理業務，有效運用公司資產，達成租金收益目標。","h":"有效運用公司資產，達成租金收益目標","m":[],"b":[]},{"n":"地產技術整合科主管","s":1,"p":"為服務不動產出租業務及確保修繕資產效率及品質，依據法令遵循及公司相關辦法，規劃、執行、追蹤與修訂科業務。","h":"在有限人力下，發揮最大作業能力","m":[],"b":[]},{"n":"不動產管理一科幕僚/專案主管","s":1,"p":"協助科主管於不動產相關法規規範下，規劃各項不動產租賃、管理計畫，達成公司核定收益目標","h":"督導科完成大樓租賃管理之年度計劃專案","m":[],"b":[]},{"n":"放款鑑價部主管","s":1,"p":"本職位存在的目的 配合公司營運目標，規劃、督導部門發展藍圖執行方案，並透過培育部門人才持續發展部門業務；管理部門營運業務，控管放款資產風險。","h":"依公司業務需求目標(資產品質)，持續發展部門業務並打造符合需求執行團隊。","m":[],"b":[]},{"n":"放款鑑價企劃科主管","s":1,"p":"配合公司營運目標，協助部門主管訂定部門發展藍圖、策略規劃、鑑價業務及各專案之發展企劃執行方案；訂定科級績效目標及評核表，透過有效分派任務，確保業務運作達成科級績效目標；管理部門營運","h":"規劃及執行部門發展藍圖方案，並確保業務資源可有效支援業務達成及績效目標","m":[],"b":[]},{"n":"放款鑑價一科主管","s":1,"p":"本職位存在的目的 訂定科級績效目標及評核表，追蹤、協助、督導、並評核同仁達成度，完成部門工作績效目標；透過協調溝通、有效分派任務、流程改善及資源整合，確保業務運作運暢、達成績效目標","h":"兼顧業務及風控要求下，進行內外部溝通協調，並督導同仁達成績效","m":[],"b":[]},{"n":"不動產投資科帳務行政專員","s":0,"p":"不動產之投資相關之稅務、帳務等行政業務","h":"帳務、稅務處理正確性","m":["郵件收發與檔案資料管理","會計核算和帳務處理","採購並維護辦公事物及庶務用品"],"b":["零用金管理"]},{"n":"不動產投資專業人員","s":0,"p":"不動產投資分析與購置業務及管理業務之執行","h":"專案執行正確性與績效完成度","m":["擔保品鑑價能力","不動產估價與實務應用","不動產投資業務"],"b":["不動產投資應用能力","房屋買賣仲介服務"]},{"n":"不動產投資部不動產專案管理師","s":0,"p":"執行部門擬定之年度計劃，協助專案控管與業務推展","h":"銜接部門投資策略與執行落差，維持業務動能","m":["專案成本╱品質╱風險管理","不動產分析與資料蒐集","專案管理(overall)"],"b":["協商談判能力","危機與議題管理"]},{"n":"不動產開發科帳務行政專員","s":0,"p":"協助科內會計帳務","h":"","m":["行政事務處理","採購及維護事務機器及家電用品","文件或資料輸入建檔處理"],"b":[]},{"n":"不動產開發專業人員","s":0,"p":"不動產開發專案之業務執行","h":"專案執行正確性與績效完成度","m":["不動產相關法規","AutoCAD","建築相關法令"],"b":["AutoCad 3D","Revit"]},{"n":"工程專業人員","s":0,"p":"為維護及提昇公司持有之資產品質，依照政府法令及公司修繕管理辦法等相關規定，辦理有關修繕工程之建築工程部份規劃、審核及簽辦，以提供客戶服務及員工舒適之辦公職場並增加公司租金收益。","h":"案件進度追蹤管理，及協調作業","m":["消防相關法規","工程管理作業","建築相關法令"],"b":["結構設計說明書製作","Revit"]},{"n":"地產技術整合科行政專業人員","s":0,"p":"為維護及保管公司重要資料，在公司法令之規範下執行資料管理。","h":"協助單位辦理零星修繕業務，及溝通施作內容","m":["行政事務處理","文書處理","電話接聽與訪客接待事項"],"b":["文件檔案資料處理、轉換及整合工作","會議室借用安排"]},{"n":"不動產管一科出租管理專業人員","s":0,"p":"執行促租計畫及大樓管理維護計畫，以完成租金收益及維護大樓品質","h":"擬定個別大樓促租計畫，降低大樓空置率","m":["提案與簡報技巧","不動產諮詢與服務","客戶資料更新維護"],"b":["行銷成本控管","產業分析與財務評估的能力"]},{"n":"不動產管一科行政專業人員","s":0,"p":"依據公司各類會計處理準則，執行不動產租賃帳務管理、費用核銷及日常事務協辦。","h":"租金收取、銷帳及管理統計，不動產帳務系統優化。","m":["編製帳務報表","結帳作業與帳務處理","電話接聽與訪客接待事項"],"b":["會計或審計專業知識","客訴處理及控管"]},{"n":"法務專業人員","s":0,"p":"為了協助大樓出租業務順利推行並合乎法令遵循之要求，依據公司出租合約及相關規範，規劃執行不動產出租業務及租金催收法律事務及修正相關契據規定。","h":"需就不同個案衍生之問題，研判風險性後，協助出租管理專員與客戶協議及修改合約條文，以促成新租業務並維護公司權益。","m":["辦理不動產相關業務","撰寫法律、貸款及保險等相關報告書","檢驗各項文件之法律效力"],"b":["規劃、組織、指導及協調組織內部行政作業","工程管理作業"]},{"n":"中南區督導專業人員","s":0,"p":"開拓中南區客源、掌握市場行情，維護大樓安全，達成出租及管理成效","h":"分析判斷租賃市場趨勢、掌握競爭大樓現況，以協助推動促租策略及專案規劃","m":["租賃契約書擬定","客戶資料更新維護","不動產諮詢與服務"],"b":["業績目標分配與績效達成","業績與管理報表撰寫"]},{"n":"放款鑑價一科鑑價專業人員","s":0,"p":"覆核鑑價報告以及督導不動產區域行情蒐集調查以確保公司資產品質；並進行內外部業務溝通協調、分派、指導、教育訓練及相關工作問題改善企劃，以期提昇部門績效效能，與教育訓練。","h":"覆核並督導同仁完成評估報告、並進行內外部溝通協調","m":["不動產相關法規","不動產估價與實務應用","銀行內部控制法規與制度"],"b":["金融相關法規","不動產投資業務"]},{"n":"放款鑑價一科行政專員","s":0,"p":"依公司不動產鑑價作業規範，完成消金不動產鑑價報告、評估案件合理市場價格；協助相關行政事務處理。","h":"於兼顧公司不動產債權確保與業務推動需求下，評估合理市價","m":["擔保品鑑價能力","執行鑑價與貸款覆審能力","客訴處理及控管"],"b":["貸款專業諮詢服務","產業分析與財務評估的能力"]},{"n":"智能鑑價專業人員","s":0,"p":"以不動產專業職能為基礎，透過智能鑑價業務專案合作(如跨部門服務串接與場域應用、不動產自動估價模型開發、命中率監控與重訓練機制、規畫社區資料庫維運與建置)，擴展部門智能業務發展；並協","h":"規劃、發展以不動產專業技能為基礎擴展之部門智能鑑價業務服務","m":["建築相關法令","不動產分析與資料蒐集","不動產相關法規"],"b":["金融相關法規","不動產投資應用能力"]},{"n":"放款鑑價企劃科行政專員","s":0,"p":"本職位存在的目的 依公司不動產鑑價作業規範，完成消金不動產鑑價報告、評估案件合理市場價格；協助相關行政事務處理。","h":"於兼顧公司不動產債權確保與業務推動需求下，評估合理市價","m":["文件檔案資料處理、轉換及整合工作","零用金管理","會議室借用安排"],"b":["MapGIS","GIS"]},{"n":"專案業務企劃專業人員","s":0,"p":"具專案執行能力，輔以數據與圖資技能，透過專案業務合作(如協助相關部室培育鑑價基礎、放款區域市場分析、投資專案)，擴展部門業務發展；並協助各科人力資源規劃管理。","h":"以不動產專業技能為基礎，擴展部門業務發展(培訓、市場分析、專案評估)","m":["電腦繪圖軟體操作","Python","Tableau"],"b":["SAS","專案管理(overall)"]},{"n":"鑑價業務企劃專業人員","s":0,"p":"鑑價業務之流程、技術、法規等專業職能管理，並負責各鑑價科業務問題解決、職能提昇執行面之追蹤；以及土建融及大型企金案件覆核及內外部鑑價業務技術諮詢。","h":"各科鑑價職能提昇及鑑價業務問題解決，以提昇整體鑑價業務績效。","m":["不動產相關法規","不動產分析與資料蒐集","建築相關法令"],"b":["不動產投資應用能力","不動產投資業務"]},{"n":"放款鑑價業務企劃專業人員","s":0,"p":"鑑價業務人力職能提昇、鑑價業務技術及專業層面企劃；做為各鑑價科業務連繫、問題解決及資源整合窗口，協助各科進行業務績效及品質管理、追蹤改善。","h":"持續提昇部門整體鑑價專業職能，以擴展部門鑑價業務","m":["不動產相關法規","建築相關法令","擔保品鑑價能力"],"b":["不動產經紀營業","不動產諮詢與服務"]},{"n":"不動產投資部主管","s":1,"p":"擬訂與執行部門投資策略與執行計劃，確保年度目標之達成","h":"兼顧公司財務投資操作及維持投資業務競爭力","m":[],"b":[]},{"n":"不動產投資科主管","s":1,"p":"承接部門年度計劃，確實執行年度目標與組織團隊績效達成","h":"承接公司投資策略及維持組織業務推動動能","m":[],"b":[]},{"n":"不動產開發科主管","s":1,"p":"擬訂與執行開發科之策略與營運計畫，以確保部門年度目標之達成","h":"落實開發職能","m":[],"b":[]}]},{"id":"dai","no":"05","day":"1/14","name":"數據暨人工智慧發展部","intro":"用資料科學和 AI 解決商業問題，也建立公司的 AI 與資料治理制度。","note":"","must":["Python","Xgboost","SAS","業績目標達成","專案溝通╱整合管理","Spark"],"plus":["Spark","GIS","Tableau","R","大數據工程技術"],"pos":[{"n":"資料治理科科主管","s":1,"p":"建立公司 AI 與數據應用所需的AI治理、資料治理及AI素養能力基礎，協助各單位安全、有效地運用 AI 與數據，支持公司 AI 賦能政策。","h":"協調跨部門溝通議題，確保專案順利推動","m":[],"b":[]},{"n":"數據AI治理專業人員","s":0,"p":"掌握數據AI治理法規與趨勢，規劃公司數據AI治理制度、AI數據學院、ChatGPT管理行動方案，以達成部門目標。","h":"具備良好的企劃規劃、問題分析、專案管理能力，熟悉法遵與合規管理，可獨立或指導團隊完成專案工作，確保在創新技術運用與風險管理及合規性之間達到平衡。","m":[],"b":[]},{"n":"數據治理專業人員","s":0,"p":"掌握AI資料治理相關法規與趨勢，規劃公司AI資料治理制度及行動方案，以達成部門目標。","h":"具備良好的企劃規劃、問題分析及團隊協作能力，確保在創新技術運用與風險管理及合規性之間達到平衡。","m":[],"b":[]},{"n":"技術經理","s":0,"p":"統籌公司人工智慧技術研究與架構發展，掌握AI技術趨勢與應用潛力，建立AI品質驗證與風險控管機制，推動AI系統化落地與技術治理，以強化公司AI研發能量與應用效益，達成部門目標","h":"協調跨部門溝通議題，確保專案順利推動","m":[],"b":[]},{"n":"商業智能科商業分析專業人員","s":0,"p":"運用資料科學方法釐清商業問題並提出改善規劃，協助公司提升客戶經營效率，以達成部門目標。","h":"透過數據分析產生洞見、提出新構想與行動方案建議","m":["業績目標達成","專案溝通╱整合管理","R"],"b":[]},{"n":"資料科學專業人員","s":0,"p":"運用資料科學方法，釐清商業問題並提出改善規劃，協助公司提升營運效能，以達成部門目標。","h":"提升團隊資料科學新技術研究風氣，確保團隊專業能力與時俱進","m":["業績目標達成","專案溝通╱整合管理","Spark"],"b":[]},{"n":"數據工程專業人員","s":0,"p":"運用數據工程技術處理資料科學問題並提出改善規劃，協助公司提升營運效能，以達成部門目標。","h":"理解系統架構流程及原理，特殊異常問題處理","m":["Linux","Python"],"b":["大數據工程技術","容器技術"]},{"n":"資料治理科行政幕僚","s":0,"p":"執行科內日常例行業務運作，以確保科內行政業務處理之完成。","h":"以創新思維執行行政業務","m":["行政事務處理","郵件收發與檔案資料管理","會議室借用安排"],"b":[]},{"n":"數據暨人工智慧發展部部門主管","s":1,"p":"領導部門進行國壽客群經營管理事項，並透過數據分析以內部顧問之角色，與各部門合作研擬行動專案以促進營收獲利成長、強化產品/服務品質、提升營運作業效率。","h":"確保相關各部門對於所推動專案之支持及協助","m":[],"b":[]},{"n":"客戶智能科科主管","s":1,"p":"發展公司以資料科學方式優化客戶品牌體驗、行銷服務策略，協助各通路達成年度目標。","h":"確保科內所推動專案之支持及協助，及指導啟發同仁專案規劃及執行。","m":[],"b":[]},{"n":"商業智能科科主管","s":1,"p":"發展公司以資料科學方式優化核心業務、業務營運策略，協助其他部門達成年度目標。","h":"透過數據分析產生洞見及領導團隊成員成長","m":[],"b":[]}]},{"id":"cs","no":"06","day":"1/14","name":"智能客服中心","intro":"透過電話客服和智能助理即時解決保戶需求，讓服務更方便、更聰明。","note":"","must":["各類保險服務與諮詢","保險相關法規","電話禮儀、接聽/外撥電話SOP","客訴案件處理","報表彙整與管理","採購並維護辦公事物及庶務用品"],"plus":["接聽電話服務效率(接聽通數、完成問卷數)","問題處理時效追蹤掌控能力(問題單、簡覆表)","總公司大樓設備維護保養","會計核算和帳務處理","提案與簡報技巧"],"pos":[{"n":"智能工作台運營配置師","s":0,"p":"透過系統化方式或邏輯架構，並運用客服經驗，把客戶需求及客服痛點轉化成有效的解決方案，並配置於智能工作台中。","h":"梳理業務流程，跳脫傳統思維，依據邏輯架構設計流程於系統中。","m":["各類保險服務與諮詢"],"b":["新業務推動或爭議件檢視(工作台)","評估專案規劃導入工作台服務引導"]},{"n":"電話客服一科品質管理人員","s":0,"p":"協助輔導新進簽辦同仁，暨規劃保戶關係維繫專案推動，並以服務支援業務，創造客戶良好體驗。","h":"","m":[],"b":[]},{"n":"電話客服中心部主管","s":1,"p":"強化電話客服中心功能，協助客服人員服務執行之績效與品質，並了解客戶需求，主動聯繫相關部室研擬改善，提供客戶便捷智能化服務以提昇滿意度，建立公司良好形象及電話客服中心服務價值。","h":"前瞻性客服中心服務規劃，提升公司市場競爭力","m":[],"b":[]},{"n":"諮詢企劃科主管","s":1,"p":"提升客戶滿意度與忠誠度，建立公司優良品牌形象，精進客服中心服務品質。","h":"規劃各式保戶關懷事項與服務專案，提升公司市場競爭力","m":[],"b":[]},{"n":"電話客服一科主管","s":1,"p":"提升客戶滿意度與忠誠度，建立公司優良品牌形象，充分反應客戶心聲與需求，即時解決客戶服務需求，精進客服中心效能與品質，成為業界最佳客服中心。","h":"維持各項服務指標水準","m":[],"b":[]},{"n":"智能助理訓練師","s":0,"p":"透過標註、訓練等作業強化智能助理語意理解，並運用客服經驗提供客戶體驗建議，創造客戶良好體驗。","h":"跳脫傳統思維，將客服經驗融入模型訓練中","m":["語句(音)標註及定期校標確保智能客服品質","保險相關法規","定期調研國內外智能客服"],"b":["專案管理(overall)","運用RPA巡檢盤點並調整智能客服品質"]},{"n":"電話客服一科Inbound客服專員","s":0,"p":"依據電話客服中心運作管理辦法作業，提供保戶優質客戶服務，並以服務支援業務，創造客戶良好體驗。","h":"與不理性客戶之溝通與互動","m":["電話禮儀、接聽/外撥電話SOP","各類保險服務與諮詢","客訴案件處理"],"b":["接聽電話服務效率(接聽通數、完成問卷數)","問題處理時效追蹤掌控能力(問題單、簡覆表)"]},{"n":"電話客服一科行政專員","s":0,"p":"處理例行行政作業、維護統計報表等庶務","h":"調換班處理正確性、溝通協調力及電腦設備管理盤點汱換","m":["報表彙整與管理","採購並維護辦公事物及庶務用品","行政事務處理"],"b":["總公司大樓設備維護保養","會計核算和帳務處理"]},{"n":"電話客服一科客服管理人員","s":0,"p":"依據電話客服中心運作管理辦法作業，提供一線客服專員業務諮詢及教育輔導，提升客戶滿意度，減少申訴案件，建立公司良好形象。","h":"複雜案件之溝通與處理及人員績效管理統計","m":["各類保險服務與諮詢","電話禮儀、接聽/外撥電話SOP","保險相關法規"],"b":["小額爭議撰寫能力"]},{"n":"質檢專員","s":0,"p":"藉由電話側聽、影音質檢、高齡錄音覆審作業，確保招攬作業流程合乎規範","h":"熟稔多樣商品及銷售技巧","m":["執行高齡錄音覆審"],"b":["保險相關法規","電話禮儀、接聽/外撥電話SOP"]},{"n":"電話客服二科品質管理人員","s":0,"p":"負責規劃相關教育訓練教材，提供公司相關部門強化服務流程作業之建議，進行分析檢討；執行排/輪班、現場管控、建立風險預警機制及定期檢視各項業務作業流程，以確保服務品質及精進客戶服務體驗","h":"建立風險預警機制、客戶服務品質控管、現場管控機制人力調配及爭議件處理。","m":["保險相關法規","電話禮儀、接聽/外撥電話SOP","各類保險服務與諮詢"],"b":["提案與簡報技巧"]},{"n":"諮詢企劃專業人員","s":0,"p":"協助輔導新進簽辦同仁，並強化客服中心功能，暨規劃保戶關係維繫專案推動，以提昇服務滿意度，建立公司良好形象。","h":"輔導新進簽辦人員了解客服系統、流程及制度，使其得以迅速適應企劃工作","m":["專案規劃執行╱範圍管理","專案溝通╱整合管理","專案時間╱進度控管"],"b":["Tableau"]},{"n":"諮詢企劃科行政專員","s":0,"p":"處理例行資料、維護統計報表等庶務","h":"","m":["郵件收發與檔案資料管理","文書處理"],"b":["行政事務處理","報表彙整與管理"]}]},{"id":"ovs","no":"07","day":"1/14","name":"海外事業部","intro":"擬定海外事業發展策略，協助海外保險與投資事業的經營管理。","note":"","must":["數據分析與市場研究","專案時間╱進度控管","專案溝通╱整合管理","專案成本╱品質╱風險管理","專案管理(overall)","金融相關法規"],"plus":["通路營運計畫與管理","執行公司法令解析","財務金融與風險管理","部門績效目標管理","財務報表分析"],"pos":[{"n":"海外事業部主管","s":1,"p":"擬訂公司海外事業發展策略，拓展海外市場並協助海外事業發展","h":"發展成功的海外事業運營 SOP","m":[],"b":[]},{"n":"投資事業科主管","s":1,"p":"擬定公司保險相關事業投資策略及落實追蹤各項計劃執行狀況，達成策略投資目標","h":"1. 掌握海外市場動態，並洞察風險及商機 2. 跨公司及部門之協調溝通配合","m":[],"b":[]},{"n":"投資事業科企劃專業人員","s":0,"p":"負責作業流程優化及跨部門協調、指導新人","h":"兼顧母公司經營理念，制定與協調海外保險事業業務發展計劃","m":["工作任務╱業績項目分配","金融相關法規","督導人員工作績效"],"b":["部門績效目標管理","財務報表分析"]},{"n":"投資事業科行政專員","s":0,"p":"各項行政事務之協助","h":"依規定時限內正確完成事務","m":["郵件收發與檔案資料管理","報表彙整與管理","規劃、組織、指導及協調組織內部行政作業"],"b":[]},{"n":"保險事業科主管","s":1,"p":"整合公司資源，協助海外保險事業擬定經營策略及落實追蹤各項計劃執行狀況，並提供海外保險事業建議與管理支援。","h":"1. 掌握海外市場動態，並洞察風險及商機 2. 跨公司及部門之協調溝通配合","m":[],"b":[]},{"n":"北京代表處主管","s":1,"p":"對大陸產、官、學界之公關交流、關係建立，並參與各項活動和會議，協助兩岸互訪交流。","h":"代表處人力培養與實務經驗之傳承","m":[],"b":[]},{"n":"北京代表處資深專業人員","s":0,"p":"對大陸產、官、學界之公關交流、金融保險資訊蒐集及相關專案調研之協助","h":"熟悉大陸民情，深入公關交流，專案研究，蒐集公司的商機","m":["數據分析與市場研究","公關活動規劃與執行","專案時間╱進度控管"],"b":["執行公司法令解析","財務金融與風險管理"]},{"n":"香港辦事處代表","s":0,"p":"對香港產、官、學界之公關交流、資訊蒐集及相關專案訪談之協助","h":"熟悉香港民情，深入公關交流，專案研究，蒐集公司的商機","m":["公關活動規劃與執行","專案成本╱品質╱風險管理","專案時間╱進度控管"],"b":["通路營運計畫與管理","執行公司法令解析"]},{"n":"東京事務所代表","s":0,"p":"對日本產、官、學界之公關交流、資訊蒐集及相關專案訪談之協助","h":"熟悉日本民情，廣泛理解集團業務，獨當一面代表集團處理日本相關事務","m":["數據分析與市場研究","專案成本╱品質╱風險管理","公關活動規劃與執行"],"b":["通路營運計畫與管理","執行公司法令解析"]}]},{"id":"law","no":"08","day":"1/14","name":"法務室","intro":"審閱合約與法律文件、處理訴訟與債權追償，替公司降低法律風險。","note":"","must":["金融相關法規","電子試算表軟體操作","收租、呆帳催款業務","客訴處理及控管","保險相關法規","人身保險規範"],"plus":["撰寫法律、貸款及保險等相關報告書","組織內部溝通","專利相關業務","智慧財產權相關業務","撰寫契約及審閱法律文件"],"pos":[{"n":"法務室主管","s":1,"p":"為控制與降低公司經營之法律及作業風險，以及提升逾期放款之催收績效，在相關法令之規範下，妥適積極辦理公司涉法及逾期放款債權追償事務，以維護及確保公司權益。","h":"激發團隊力量，追求更好績效。","m":[],"b":[]},{"n":"合約審查科主管","s":1,"p":"確保公司資金運用相關法律文件及英文合約之適法性及周延性，避免法律風險、預防及解決爭議，以維護公司權益。","h":"在有限時間資源內兼顧人員訓練與任務達成。","m":[],"b":[]},{"n":"合約審查科審閱專業人員","s":0,"p":"協助科主管確保本科業務處理之正確妥當、作業品質及效率、規劃人員教育訓練制度、代理科主管職務。 依各部室之業務需求及相關法令規定，審閱修訂各類對外合約。","h":"熟悉各對外合約及金融商品的架構/流程/風險，並以合約文字進行控管。","m":["金融相關法規","組織文化建立與推廣","組織內部溝通"],"b":[]},{"n":"法律事務科主管","s":1,"p":"確保公司所有文書(涉外合約及文件)之適法性及周延性，掌握國內外市場金融及保險法令變動，維護公司各項策略之適法性與權益，避免法律風險、預防及解決爭議。","h":"科內作業品質之控管及掌握市場趨勢，將合約文件、商品內容精準文字化並降低可能的爭議。","m":[],"b":[]},{"n":"法律事務科審閱專業人員","s":0,"p":"協助科主管確保本科業務處理之正確妥當、作業品質及效率、規劃人員教育訓練制度、代理科主管職務。","h":"1.時間分配(即如何兼顧人員教育訓練與科內業務作業品質)，並與科內人員建立良好的合作關係。2.協助同仁就各類型商品(如新型態)之給付內容精準文字化、降低可能的爭議。","m":["投資型保險商品業務","人身保險規範","檢驗各項文件之法律效力"],"b":["撰寫法律、貸款及保險等相關報告書","專利相關業務"]},{"n":"法律事務科行政專員","s":0,"p":"為使業務順利進行，在科主管指導下處理科內文書、統計報表及一般行政事務等庶務。","h":"作業正確性。","m":["中文打字50~75","行政事務處理","工作任務╱業績項目分配"],"b":["英文打字50~75"]},{"n":"法律諮詢暨訴訟科主管","s":1,"p":"依據保險法、金融控股公司法及保險業內部控制及稽核制度實施辦法等相關法令之規定，在部室主管指導下，規劃及督導各項業務之執行並複核各類書狀，以維護公司權益，避免公司經營之法律風險。為提","h":"解決各部室創新改善提案之相關法律問題。房貸案件追償績效之最大化及訴訟案件之教育訓練。","m":[],"b":[]},{"n":"諮詢訴訟專業人員","s":0,"p":"提升業務推動效率、協助新人培育、代理科主管職務，在科主管指導下，協助科內業務分派督導與規劃新人培育課程及覆核各類書狀。","h":"對話力的學習，讓指導更順利","m":["勞動法令","金融相關法規","人身保險規範"],"b":["撰寫契約及審閱法律文件","組織文化建立與推廣"]},{"n":"債權執行專業人員","s":0,"p":"為維護公司權益，依相關法律規定，辦理訴訟及強制執行等追償之法律事務。","h":"深化學習熱忱，建立合作夥伴團隊。","m":["收租、呆帳催款業務","金融相關法規","法律辯護及問題諮詢業務"],"b":["組織文化建立與推廣","撰寫契約及審閱法律文件"]},{"n":"法律諮詢暨訴訟科行政專員","s":0,"p":"為使業務順利進行，處理科內文書、帳務及法務執行等相關庶務。","h":"作業迅速且正確。","m":["文件或資料輸入建檔處理","採購並維護辦公事物及庶務用品","電話接聽與訪客接待事項"],"b":["人事作業執行"]},{"n":"債權管理科主管","s":1,"p":"為提升效率並確保公司債權之收回，依據相關法令及公司作業規定，規劃、管理及追蹤公司債權收回業務 (含消費者債務清理事件)以及轉銷呆帳、資產分類作業，並提出相關分析及因應措施。","h":"作業品質與呆帳收回極大值之挑戰。","m":[],"b":[]},{"n":"債權企劃專業人員","s":0,"p":"分析、追蹤及檢討各項債管業務之執行情形，並依相關法令及公司作業規定進行資產分類業務與規劃、改善各項債管作業流程，以提升工作效能。","h":"研擬查找、追償方案，以提高拍不足呆帳追償績效。","m":["電子試算表軟體操作","金融相關法規","收租、呆帳催款業務"],"b":[]},{"n":"更生清算專業人員","s":0,"p":"依據消費者債務清理條例及作業規定，辦理消費者債務清理事件，減少公司債權可能發生的減損。","h":"兼顧公司債權確保，評估最佳債權收回方案。","m":["金融相關法規","客訴處理及控管","收租、呆帳催款業務"],"b":[]},{"n":"電催人員","s":0,"p":"處理科內催收事務，並定期提供相關報表，以利科主管控管或評估科務之執行情形。","h":"習慣性慢繳戶之催理。","m":["客訴處理及控管","收租、呆帳催款業務","電子試算表軟體操作"],"b":[]},{"n":"債權管理科行政專員","s":0,"p":"為使業務順利進行，處理科內文書、帳務等庶務。","h":"作業迅速且正確。","m":["簡報軟體操作","電子試算表軟體操作","金融相關法規"],"b":[]},{"n":"公司治理科主管","s":1,"p":"統籌進行人員調度、規章制度修訂及董事會業務及公司治理規劃，以達成任務","h":"臨時交付任務之協調溝通處理與即時完成的壓力。","m":[],"b":[]},{"n":"公司治理人員","s":0,"p":"辦理董事會議事及管理公司重要印信，確保公司業務順利運作。協助強化公司治理。","h":"對於突發狀況提供迅速解決問題的能力。能掌握及提出公司治理各構面流程，精進改善之切入點。","m":["洗錢防制法令"],"b":["永續獎項/評鑑參與","永續資訊揭露"]},{"n":"公司治理科秘書","s":0,"p":"溝通協調並彙總主管所需完整資訊，以協助主管將時間做最有效運用。","h":"隨時掌握主管所需，以提供迅速解決問題的能力。","m":["國際制裁遵循"],"b":[]},{"n":"公司治理科助理秘書","s":0,"p":"協助秘書並維繫部門例行運作，以確保業務運作順暢","h":"團隊合作即時解決問題的能力。","m":[],"b":[]},{"n":"公司治理科服務專員","s":0,"p":"處理庶務及清潔維護，維持職場正常運作","h":"現場突發狀況之應對處理。","m":[],"b":[]},{"n":"法務室專案主管","s":1,"p":"協助部主管確保本室業務處理之正確妥當、作業品質及效率、代理部主管職務。","h":"","m":[],"b":[]}]},{"id":"hr","no":"09","day":"1/14","name":"人力資源部","intro":"從選才、任用、培育關懷到績效獎酬，規劃公司的人才制度。","note":"","must":["具備人力資源相關知識","專案管理(overall)","專案時間╱進度控管","蒐集與分析就業市場資訊","行政事務處理","勞動法令"],"plus":["職涯探索","教練技巧","職業心理測驗分析","追蹤永續趨勢","職務分析與職等設計(GGS)"],"pos":[{"n":"任用發展專業人員","s":0,"p":"為提升組織人力運用效率及規劃員工職涯發展，在任用發展科科主管指導下，協助規劃有效公平的選才、留才及任用制度，培育新人並督導同仁，使科內順利推展各項人力資源策略。","h":"確保科內所推動專案順利完成，及指導新進同仁專案規劃及執行。","m":["執行招募作業","組織設計/檢視","活動規劃與執行"],"b":["職涯探索","職務分析與職等設計(GGS)"]},{"n":"任用發展行政專員","s":0,"p":"為協助公司招募活動順利運行，協助內外部招募活動之進行與安排及並執行派遣人員的招募與管理，以利招募活動進行及人員的迅速補位，另為維持任用發展科基礎作業項目運作，在公司制度與法令規範下","h":"注重細節、掌握相關作業準則","m":["行政事務處理","報表彙整與管理","文書處理"],"b":["執行招募作業","具備人力資源相關知識"]},{"n":"人力運營數據分析專業人員","s":0,"p":"運用數據分析檢視人力運營情形、釐清問題並提出改善規劃，協助提升組織與人力運營效率、達成公司經營目標。","h":"了解現行人力運營作業程序及原理，並具備創新思維，透過數據分析產生洞見、提出新構想與行動方案建議","m":["具備人力資源相關知識","SAS","蒐集與分析就業市場資訊"],"b":["職業心理測驗分析","資料結構"]},{"n":"培育關懷專業人員","s":0,"p":"在科主管指導下，規劃科內新人培育課程，並協助科內業務分派與督導，以培育科內新人並提昇科內業務推展效能。","h":"指導新人熟悉組織文化及如何評估專案成果，並協助新人展現個人工作價值","m":["具備人力資源相關知識","培訓規劃與執行(overall)","培訓成效評估與檢討"],"b":["教練技巧","永續獎項/評鑑參與"]},{"n":"培育關懷科行政專員","s":0,"p":"協助執行各項教育訓練案及關懷措施，以確保滿足員工發展需求，並建立融洽工作氛圍。","h":"計畫執行須兼顧時效與品質，跨單位人脈建立","m":["文書處理","行政事務處理","具備人力資源相關知識"],"b":[]},{"n":"績效獎酬專業人員","s":0,"p":"依據公司經營策略及人力資源部策略與目標，在績效獎酬科科主管指導下，協助規劃及推動績效管理、薪酬福利相關制度，整合跨單位需求、處理複雜管理議題，並提供指導與經驗傳承，協助科內任務調配","h":"1.複雜議題分析與決策建議：面對缺乏既定處理原則或涉及多方利益之管理議題，須綜合評估法令規範、制度合理性及實務影響，提出可行建議。 2.須有效溝通協調、整合資源，促進制度及工作計劃","m":["專案管理架構及專案說明","具備人力資源相關知識","專案規劃執行╱範圍管理"],"b":["組織文化建立與推廣","教練技巧"]},{"n":"績效獎酬科專業人員","s":0,"p":"依據公司經營策略及人力資源部策略與目標，進行薪酬福利與績效管理相關議題分析、制度規劃及優化，以支持組織人才管理與發展，並維護勞資雙方權益。","h":"1.如何透過制度設計與管理機制，引導主管進行公正、一致的績效評核，並落實績效回饋與溝通。 2.須綜合考量外部市場、內部薪酬公平性及公司成本，分析並提出適切的薪酬建議。 3.面對法令","m":["海外子公司人事制度監督及駐外人員薪酬福利管理","具備人力資源相關知識","專案時間╱進度控管"],"b":["教練技巧","組織內部溝通"]},{"n":"績效獎酬行政專員","s":0,"p":"依循相關法令及公司薪酬管理制度，辦理員工薪資、獎金、津貼及各項人事費用之核算、檢核與發放作業，確保薪酬給付正確、及時，以維護員工權益。","h":"薪酬作業涉及多項給付規範及大量資料檢核，須具備高度細心與數字敏感度，並能在固定時程內完成作業，妥善處理異常情形，確保薪酬核發正確性。","m":["文件或資料輸入建檔處理","行政事務處理","文件檔案資料處理、轉換及整合工作"],"b":["研究及分析各類勞資議題"]},{"n":"人力資源部主管","s":1,"p":"為確保人力資源之各項政策及運作可以適切引才、留才及發展人才，依據組織經營方針，規劃人力資源中長期策略，並創建相關制度，以達成企業經營目標。","h":"與各部門溝通協調及分工合作，凝聚共識創造績效","m":[],"b":[]},{"n":"任用發展科主管","s":1,"p":"為提升組織人力運用效率及規劃員工職涯發展，依據公司年度經營主題及目標，彈性配置組織合理人力，設計有效公平的選才、留才及任用制度，以提高員工向心力及整體行政效能。","h":"確保科內所推動專案之支持及協助，及指導啟發同仁專案規劃及執行","m":[],"b":[]},{"n":"績效獎酬科主管","s":1,"p":"依據公司年度經營主題及目標，規劃與指導績效管理、薪酬福利、勞動條件及海外管理相關制度，以落實職責為基礎之績效發展、確保薪酬競爭力及兼顧企業經營合宜成本、促進和諧勞資關係及健全海外人","h":"1. 在快速變化的環境下，確保相關制度符合產業趨勢、企業經營政策、法令規範並兼顧經營合宜成本。 2. 取得利害關係人認同，以順利推動相關制度。","m":[],"b":[]},{"n":"培育關懷科主管","s":1,"p":"在公司年度經營重點及人力資源政策的規範下，規劃、指導、協調員工培育、員工關係建立與專案進行，以促進公司經營目標實現與人才發展。","h":"說服決策者並取得利害關係人認同，以順利推動人力資源管理與發展新制度。","m":[],"b":["追蹤永續趨勢","永續政策回應"]},{"n":"通用職位","s":0,"p":"本職位為因系統操作需求而設置之通用職位","h":"試各職缺安排","m":[],"b":[]}]},{"id":"prem","no":"10","day":"1/15","name":"保費部","intro":"訂定保費目標、開發與維護繳費管道，推動電子化的保費服務。","note":"","must":["行政事務處理","報表彙整與管理","各類保險服務與諮詢","專案成本╱品質╱風險管理","專案規劃執行╱範圍管理","專案溝通╱整合管理"],"plus":["投資型保險商品業務","保險經營理論與實務","人身保險規範","保險相關法規","金融相關法規"],"pos":[{"n":"保費部主管","s":1,"p":"部務管理與督導、人才培育暨部務發展轉型規劃","h":"領導能力與創新能力","m":[],"b":[]},{"n":"保費企劃科主管","s":1,"p":"科務管理與督導、人才培育暨科務發展轉型規劃","h":"創新、領導、溝通與協調","m":[],"b":[]},{"n":"保費企劃行政人員","s":0,"p":"維持保費相關作業運作順暢，處理日常行政事務。","h":"溝通、協調、敏銳度與抗壓性","m":["文件或資料輸入建檔處理","行政事務處理","文件檔案資料處理、轉換及整合工作"],"b":["客戶情報蒐集","投資型保險商品業務"]},{"n":"保費企劃專業人員","s":0,"p":"保費目標訂定、繳費管道開發與維護、E/M化保費服務推動和保費教育宣導之規劃。","h":"創新思維、溝通與協調","m":["報表彙整與管理","零用金管理","行政事務處理"],"b":["客戶情報蒐集","Scrum Master專業知識（PSM）"]},{"n":"保費企劃駐點主管","s":1,"p":"為維繫保費業務推動，執行相關業務之教育訓練、宣導追蹤、控管異常交易紀錄與業務覆核","h":"創新思維、溝通與協調","m":["業績目標達成","客戶情報蒐集","客訴案件處理"],"b":["培育人員職涯發展","人身保險規範"]},{"n":"保費企劃駐點專員","s":0,"p":"為維繫保費業務推動，執行相關業務之教育訓練、宣導追蹤、控管異常交易紀錄","h":"創新思維、溝通與協調","m":["報表彙整與管理","客訴案件處理","客戶情報蒐集"],"b":["保險經營理論與實務","投資型保險商品業務"]},{"n":"保費管理企劃專業人員","s":0,"p":"保費通知整合規劃、保費催墊停作業制定，優化作業流程與提升作業效率。","h":"創新思維、溝通與協調","m":["各類保險服務與諮詢","會議室借用安排","行政事務處理"],"b":["SAS","負責文件更新、發行、審核與跟催作業"]}]},{"id":"sales","no":"11","day":"1/15","name":"業務部","intro":"規劃業務員通路的策略、制度與獎勵活動，協助業務目標達成。","note":"","must":["電子試算表軟體操作","支給辦法","專案管理(overall)","文件或資料輸入建檔處理","文件檔案資料處理、轉換及整合工作","行政事務處理"],"plus":["問卷設計","保險相關法規","數據分析與市場研究","SAS","具備人力資源相關知識"],"pos":[{"n":"業務部主管","s":1,"p":"規劃與執行部門策略與營運計劃，以確保業務員通路年度目標之達成。","h":"兼顧制度辦法之公平性及激勵效果並維持適當的彈性與創新經營模式，確保策 略前瞻性","m":[],"b":[]},{"n":"業務部專案經理","s":0,"p":"規劃與執行業務部法遵、業務管理與業務經營推動之專案與交辦事項。","h":"各部室跨、串、通之協調、溝通與整合工作，規劃具體、有效、創新、可執行 之專案工作內容","m":[],"b":[]},{"n":"業務企劃科主管","s":1,"p":"規劃與執行部內中長期營運計劃，以協助部門年度目標之達成。","h":"確保工作彈性帶領團隊成功並具前瞻性策略規劃","m":[],"b":[]},{"n":"業務企劃專業人員","s":0,"p":"評估與制定業務員通路中長期業務策略與制度，以協助科內年度目標之達成。","h":"工作排程與人員輔導技巧","m":["專案時間╱進度控管","電子試算表軟體操作","專案管理(overall)"],"b":["Adobe Photoshop","人才規格建置"]},{"n":"業務企劃行政專員","s":0,"p":"處理日常行政事務、支援科內作業，確保行政作業順暢。","h":"業務制度辦法之認識","m":["文件或資料輸入建檔處理","文件檔案資料處理、轉換及整合工作","行政事務處理"],"b":["會議室借用安排","電話接聽與訪客接待事項"]},{"n":"業務發展科主管","s":1,"p":"規劃與執行部內短期推動方案及獎勵活動，以協助部門年度目標之達成。","h":"創新經營模式與兼顧制度辦法之公平性及激勵效果並維持適當的彈性","m":[],"b":[]},{"n":"業務發展專業人員","s":0,"p":"評估與制定業務通路短期推動方案及獎勵活動，以協助科內年度目標之達成。","h":"預算平衡管控、獎勵措施成效與及人員輔導培育","m":["電子試算表軟體操作","預算編製與成本控管","SAS"],"b":["Scrum Master專業知識（PSM）","生成式AI探索家"]},{"n":"整合行銷科主管","s":1,"p":"規劃與執行共同行銷推動方案，以協助整合行銷業務目標之達成。","h":"關係企業溝通與合作並具前瞻性策略規劃","m":[],"b":[]},{"n":"整合行銷專業人員","s":0,"p":"評估與制定整合行銷業務推動方案，以協助整合行銷業務目標之達成。","h":"掌握各業務及專案推動成效，並提供具體執行策略與專案建議","m":["工作任務╱業績項目分配","業績目標達成","業績目標分配與績效達成"],"b":["金融相關法規","各項債券、證券業務處理"]},{"n":"業務管理一科主管","s":1,"p":"統籌專招外務人事、考核、薪津、出勤及獎懲管理事宜，以維護專招業務系統之有效運作。","h":"兼顧制度辦法之公平性並維持適當的管理與作業彈性","m":[],"b":[]},{"n":"業管一科人事行政專業人員","s":0,"p":"規劃與執行專招外務人事、薪津、出勤及獎懲管理事宜，以維護系統之有效運作並持續改善、創新，以提升工作效率。","h":"兼顧公司業務制度公平性及營業單位競爭力","m":["工作說明書撰寫","支給辦法","法遵與客權維護"],"b":["具備人力資源相關知識","問卷設計"]},{"n":"業管一科人事行政行政專員","s":0,"p":"處理一般人事及薪津作業，確保單位運營並維護員工權益。","h":"資料回覆時效性及相關作業正確性不斷提升，外勤同仁對權益要求之個案件逐漸提升。","m":["人事作業執行","文件檔案資料處理、轉換及整合工作","電話接聽與訪客接待事項"],"b":[]},{"n":"業務管理二科主管","s":1,"p":"統籌展業外務人事、考核、薪津、出勤及獎懲管理事宜，以維護展業業務系統之有效運作。","h":"兼顧制度辦法之公平性及激勵效果並維持適當的彈性、建立成功團隊","m":[],"b":[]},{"n":"業管二科營運通路法務專員","s":0,"p":"協助營運管理部門遵守適用之法律、法規、行政命令及主管機關規定，避免因違規而遭受罰鍰","h":"掌握通路營運風險及人事作業流程合法性","m":["工作說明書撰寫","研究及分析各類勞資議題","支給辦法"],"b":["具備人力資源相關知識","問卷設計"]},{"n":"業管二科人事行政專業人員","s":0,"p":"規劃與執行業務通路外務人事、出勤管理及獎懲管理事宜。 審核人事相關業務執行進度，配合法令異動修訂作業辦法，確保人事作業有效運作。","h":"問題解決時效性及相關作業正確性不斷提升。","m":["勞動法令","人事作業系統開發","支給辦法"],"b":["問卷設計","具備人力資源相關知識"]}]},{"id":"risk","no":"12","day":"1/15","name":"風險管理二部","intro":"建立公司整體與作業風險的管理機制，控管投資、保險和清償等風險。","note":"","must":["報表彙整與管理","金融相關法規","保險業務管理","企業風險管理","保險經營理論與實務","保險相關法規"],"plus":["永續獎項/評鑑參與","永續資訊揭露","永續政策回應","永續專案/活動規劃與執行","活動規劃與執行"],"pos":[{"n":"風險管理二部主管","s":1,"p":"協助風控長規畫公司風險管理制度，建立並監督風險管理機制運作，達成風險管理目標","h":"掌握橫跨資產與負債及整體風險樣貌並促動與相關部門的合作機制","m":[],"b":[]},{"n":"風險管理專案主管","s":1,"p":"提供部門主管各項風險管理專案規畫建議，協調各相關部室，並帶領專案團隊達成目標","h":"橫跨資產與負債對公司主要風險的了解，並促動跨部室的溝通協調","m":[],"b":[]},{"n":"企業風險管理科主管","s":1,"p":"協助部門主管規劃整體性風險管理機制，建立並落實機制之運作，達成整體性風險管理目標。","h":"橫跨資產與負債、整體風險的了解，並促進相關部門間的溝通協調","m":[],"b":["永續獎項/評鑑參與","永續資訊揭露"]},{"n":"企業風險管理專業人員","s":0,"p":"提供投資、保險、清償風險等整體風險控管方式，並指導資淺同仁執行業務，使公司有效控管各類風險。","h":"對公司各風險項目具有一定程度了解，並能運用相關工具分析與評估整體風險架構能力。","m":["報表彙整與管理","金融相關法規","保險業務管理"],"b":["永續獎項/評鑑參與","永續專案/活動規劃與執行"]},{"n":"企業風險管理科行政專員","s":0,"p":"執行科內日常例行業務運作、文件歸檔等庶務，以確保科內行政業務處理之完成。","h":"","m":["行政事務處理","資產移轉╱盤點管理規劃","會議室借用安排"],"b":[]},{"n":"作業風險管理科主管","s":1,"p":"協助部門主管規劃作業風險、個資保護等管理機制，建立並落實機制之運行，達成作業風險管理目標。","h":"橫跨保險與資訊領域，了解各項業務運作的流程關鍵","m":[],"b":["永續獎項/評鑑參與","永續專案/活動規劃與執行"]},{"n":"作業風險管理專業人員","s":0,"p":"協助指導作業風險控管及維持營運持續等相關作業，並協調相關事宜，及帶領同仁進行日常例行業務維護工作，以提升科內整體行政效能。","h":"對公司內各業務跨領域或跨產業專業的了解對以及作業風險管理相關事務的專案評估與協調溝通","m":["保險業務管理","企業內部控制","保險相關法規"],"b":["永續政策回應","具備財金專業知識"]},{"n":"作業風險管理科行政專員","s":0,"p":"協助執行個資及作業風險機制例行作業及科內行政事務處理。","h":"對作業風險通報事件之追蹤管理及協調溝通","m":["Adobe Acrobat","行政事務處理","Base"],"b":[]}]},{"id":"digi","no":"13","day":"1/15","name":"數位發展部","intro":"經營數位通路與新業務平台，開發創新的數位行銷和保險服務。","note":"","must":["專案使用者需求收集","業務邏輯、畫面流程與資訊規格 (含法規調研)之梳理與執行","專案管理(overall)","國際數位獎項撰寫","新型態排程軟體應用","NPS"],"plus":["網路公關及輿情調研","SEO/SMO趨勢研究","消費者歷程分析","使用者體驗","數位工具推廣"],"pos":[{"n":"法令遵循","s":0,"p":"","h":"","m":[],"b":[]},{"n":"數位商務發展科主管","s":1,"p":"依據年度經營目標及市場趨勢，制訂客戶數位經營策略，並提出創新數位行銷及服務方案及推動策略，達到強化公司商品及服務優勢以提升接觸或購買意願的目的，同時並導入業界進步的數位團隊運作模式","h":"持續掌握公司業務經營策略及推動辦法跨部門協調溝通配合","m":[],"b":[]},{"n":"行銷企劃與產品開發專業人員","s":0,"p":"保險業官方網站、網路投保或創新數位業務之推廣，包含市場調研、法令突破、客群及產品設計、行銷企劃與廣宣投放，並擬訂公司數位行銷發展策略及計畫，擴大獲客來源與提升業績。","h":"數位環境變動快速","m":[],"b":[]},{"n":"業務平台科主管","s":1,"p":"以「新業務平台」(New Agent Platform, NAP)為業務通路整體解決方案，領導團隊持續完善NAP，追求業務同仁工作最佳體驗。","h":"跨部門協調溝通配合","m":[],"b":[]},{"n":"數位專案管理專業人員","s":0,"p":"新業務平台之敏捷開發與運作，銜接公司策略進行跨部門合作，端到端統籌產品規劃，從需求規劃到上線相關事宜，以提升外勤員工使用滿意度與產能為目標。","h":"跨部門協調溝通配合","m":[],"b":[]},{"n":"商業規劃師","s":0,"p":"因應集團及公司保險+生態圈策略，積極開拓保險+新商業模式，帶給客戶融入生活場景的優質保險服務體驗。","h":"與異業洽談合作的溝通力與談判力開發新商業模式的創造力、想像力及衝撞既有監管體制的果敢力","m":[],"b":[]},{"n":"數位發展部主管","s":1,"p":"規劃數位發展部經營發展方向，並提出創新改善方案及推動策略，透過組織分工予以執行運作。","h":"持續引領公司經營方向、跨部門整合。","m":[],"b":[]},{"n":"數位客戶經營科行政專員","s":0,"p":"提高各項行政事務處理之效能，協助各項帳務、行政事務處理及文件資料歸檔","h":"熟悉公司各項行政系統的作業功能與對應權責單位與行政管理作業相關人員(會計、總務等)溝通協調","m":["郵件收發與檔案資料管理","零用金管理","文書處理"],"b":["Outlook"]},{"n":"數位支援科主管","s":1,"p":"依據年度經營目標及市場趨勢，制訂公司業務通路數位化發展策略，並提出創新數位業務支援方案及推動策略，達到經營效率化、強化競爭力的目的。","h":"持續掌握公司業務經營策略及推動辦法跨部門協調溝通配合","m":[],"b":[]},{"n":"數位專案管理專業人員(業務員數位輔銷端)","s":0,"p":"保險業數位服務趨勢研究，並擬訂業務通路數位工具發展策略及計畫，提高通路運作效率及銷售競爭力。","h":"深入了解業務端需求、跨部門溝通協調","m":["Google Search Console","設計思考","行銷廣告投放及監控"],"b":["使用者介面與體驗設計(UIUX)","專案管理軟體操作"]},{"n":"使用者體驗設計師","s":0,"p":"因應公司數位化的發展策略，將會有越來越多運用軟體介面與消費者和內部同仁溝通，並根據使用者需求、痛點以及客群做妥適的UI/UX設計，讓消費者體驗為最佳。","h":"持續掌握公司業務經營策略及推動辦法法規面的限制讓設計需要調整","m":["視覺設計相關知識","數位溝通設計手法","專案使用者需求收集"],"b":["使用者體驗","系統開發規劃"]}]},{"id":"fin","no":"14","day":"1/15","name":"財務部","intro":"管理公司資金收付與調度，確保有價證券交割和資金安全。","note":"","must":["專案溝通╱整合管理","專案規劃執行╱範圍管理","專案管理(overall)","跨行資金調度","辦理檔案調出、收回、催還、整理及上架","輸入資料與原始文件檔案比對審核"],"plus":["編製帳務報表","出納帳務處理","辦理現金增資股票事務","股務作業法規","股務相關作業"],"pos":[{"n":"財務部專案經理","s":0,"p":"1. 根據部門發展需求，負責發展、維護和協調各種業務合作關係，確保各項專案的積極拓展和正常執行。 2. 協助部門主管執行與督導內控業務，建立並監督內控管理機制運作，以完善內控面向、","h":"對部門各科業務、流程與控制措施及內規外法的了解，協助各項事務的溝通與協調。","m":[],"b":[]},{"n":"財務部主管","s":1,"p":"為了有效落實所管轄部工作職掌及年度工作計畫，依據公司分層負責表賦予之權限和責任，在保障公司資金安全、防範內控風險、作業正確及時、服務客戶、兼顧資金流動性及收益下，監督並執行本公司資","h":"兼顧資金流量之安全與有效運用","m":[],"b":[]},{"n":"出納科主管","s":1,"p":"督導管理公司各種款項收付之正確與安全並妥善調度運用可用資金確保流動性安全，及檢討改善作業流程、各項作業辦法，以提昇作業效益。","h":"問題整合、創新改善、良好溝通、執行力及具未來性。","m":[],"b":[]},{"n":"出納科出納作業管理專業人員","s":0,"p":"規劃改善作業流程，並執行覆核各項作業遵循與新人培育，以確保作業效率提昇及專業知識傳承。","h":"統計分析、創新改善、各項業務流程疏理能力","m":["分析管理會計資訊","專案溝通╱整合管理","出納帳務核定"],"b":["編製帳務報表","出納帳務處理"]},{"n":"出納科出納作業管理行政專員","s":0,"p":"辦理出納業務收支作業與帳務控管，及執行作業規範、法令遵循，以確保作業正確姓及時效性。","h":"誠信為基本，當責創新較具挑戰、細心謹慎","m":["出納給付款項處理","出納帳務處理","大額通貨申報"],"b":["規劃檢討會計作業流程","分析管理會計資訊"]},{"n":"財務作業管理科主管","s":1,"p":"為了有效落實所管轄科工作職掌及年度工作計畫，依據公司分層負責表賦予之權限和責任，在保障公司有價證券交割安全、防範內控風險、作業正確及時、兼顧資金流動性及收益下，監督並執行本公司資金","h":"","m":[],"b":[]},{"n":"財務作業管理專業人員","s":0,"p":"為了確保國內、外有價證券交割安全及執行交割業務，在處理程序的規範(指導)下，完成各項國內、外有價證券交割及專案開發作業。。","h":"","m":["辦理檔案調出、收回、催還、整理及上架","輸入資料與原始文件檔案比對審核","各項債券、證券業務處理"],"b":["辦理現金增資股票事務","股務作業法規"]},{"n":"財務作業管理行政專員","s":0,"p":"為了確保國內有價證券交割安全及執行交割業務，在處理程序的規範(指導)下，完成各項國內有價證券交割作業。","h":"","m":["輸入資料與原始文件檔案比對審核","辦理檔案調出、收回、催還、整理及上架","各項債券、證券業務處理"],"b":[]}]},{"id":"site","no":"15","day":"1/15","name":"據點服務發展部","intro":"規劃全台服務中心的服務流程與據點發展，在第一線服務保戶。","note":"","must":["報表彙整與管理","規劃、組織、指導及協調組織內部行政作業","電話接聽與訪客接待事項","櫃檯接洽與服務","行政事務處理","零用金管理"],"plus":["活動主持與場控","展場會場佈置規劃與執行","活動規劃與執行","報表彙整與管理","庶務採購管理與策略規劃"],"pos":[{"n":"據點服務發展部主管","s":1,"p":"為優化客戶服務體驗進而引客、獲客、留客，依國內外同異業服務發展趨勢及公司經營主題，設定服務中心未來發展方向，以提升客戶滿意度，達成企業經營目標。","h":"兼顧客戶服務滿意度及作業品質，並維持外部市場競爭力與公司幸福企業形象","m":[],"b":[]},{"n":"據點服務企劃科主管","s":1,"p":"統籌服務中心業務，依國內外同異業服務發展趨勢及公司經營主題，規劃服務中心服務流程、據點發展、人員職能及內控等各式服務專案，以提升客戶滿意度。","h":"跨部門統籌服務中心各項作業並協助服務中心達成公司設定之效率目標","m":[],"b":[]},{"n":"分公司/服務中心主管","s":1,"p":"統籌轄區內人力分配，並依工作目標推動各項專案，維持客戶服務及案件受理品質，以提升客戶滿意度。","h":"人力調配發揮最大效能，激勵部屬工作實績表現並提升內外部客戶滿意度","m":[],"b":[]},{"n":"分公司/服務中心客服專員","s":0,"p":"以客戶需求為中心，提供完善保險規劃服務及各項保險業務受理，並執行維護客戶關係之各項專案。","h":"有效並正確的受理櫃檯業務","m":[],"b":[]},{"n":"分公司/服務中心客服經理","s":0,"p":"為達成業務推動效率及提升客戶滿意度，指導所屬人員即時且正確地執行各項保險業務作業，並協助改善作業流程及執行教育訓練。","h":"提升內外部客戶滿意度","m":["零用金管理","規劃、組織、指導及協調組織內部行政作業","電話接聽與訪客接待事項"],"b":["報表彙整與管理","庶務採購管理與策略規劃"]},{"n":"客服督導","s":0,"p":"為達成業務推動，協助服務中心主管/客服副理提升人員職能及案件受理品質，並協助營業單位之教育、宣導等相關作業。","h":"提升內外部客戶滿意度","m":["文書處理","文件檔案資料處理、轉換及整合工作","規劃、組織、指導及協調組織內部行政作業"],"b":["展場會場佈置規劃與執行"]},{"n":"據點服務企劃科行政專員","s":0,"p":"協助科內業務及行政作業，並確實有效執行。","h":"需有良好的溝通能力並細心負責","m":["郵件收發與檔案資料管理","文件或資料輸入建檔處理","報表彙整與管理"],"b":["電話接聽與訪客接待事項"]},{"n":"據點服務企劃科服務推展專業人員","s":0,"p":"服務中心多元業務發展規劃，並追蹤、檢視服務中心執行績效，提升客戶滿意度與服務價值。","h":"配合創新科技與法令規劃服務中心多元發展並凸顯服務差異化","m":["報表彙整與管理"],"b":["活動主持與場控","活動規劃與執行"]}]},{"id":"inv","no":"16","day":"1/15","name":"投資管理部","intro":"責任投資小組：建立並精進責任投資機制，兼顧投資績效與永續。","note":"責任投資小組","must":["永續資訊揭露","專案規劃執行╱範圍管理","Adobe Acrobat","專案時間╱進度控管","電子試算表軟體操作","專案管理(overall)"],"plus":["永續政策回應","永續策略藍圖制定","永續組織/協會參與","永續獎項/評鑑參與","永續演講/研討會參與"],"pos":[{"n":"責任投資專案主管","s":1,"p":"建立並持續精進責任投資機制在兼顧公司投資績效與社會利益下，讓公司成為臺灣責任投資的領航者。","h":"","m":[],"b":["永續政策回應","永續策略藍圖制定"]},{"n":"責任投資專案人員","s":0,"p":"掌握國際責任投資趨勢，協助精進及完善責任投資機制、落實責任投資精神。","h":"","m":["永續資訊揭露","專案規劃執行╱範圍管理","Adobe Acrobat"],"b":["金融相關法規","活動規劃與執行"]}]},{"id":"plan","no":"17","day":"1/15","name":"綜合企劃部","intro":"規劃公司短中長期的經營方向與策略，推動重大專案和通路經營計畫。","note":"","must":["專案管理(overall)","行銷專案規劃與執行","顧客關係管理","問卷設計","數據分析與市場研究","行銷成本控管"],"plus":["新型態商業模式發展與應用","新型態數位發品開發","網路公關及輿情調研","行銷媒體投放","系統架構規劃"],"pos":[{"n":"數位專案管理專業人員","s":0,"p":"釐清數位產品需求，與企劃和IT開發團隊溝通協調最佳解決方案。進行數位平台開發、執行與維護之專案管理，並規劃優化數位流程以提升執行效率。","h":"1.有效進行數位專案管理（包含需求討論、流程規則確認、專案時程掌控）。 2.具備有良好溝通能力，協調企劃端與IT開發端相關需求與資源最適配運用。","m":["專案成本╱品質╱風險管理","專案使用者需求收集","數位平台企劃開發"],"b":["新型態商業模式發展與應用","新型態數位發品開發"]},{"n":"商業分析師","s":0,"p":"探索用戶需求及市場機會，評估、規劃與執行生態圈異業發展策略。","h":"1.掌握市場脈動。 2.產品規劃發想。 3.商業模式規劃及評估。 4.異業合作開發。","m":["系統功能測試","國內外業務或通路開發","專案使用者需求收集"],"b":["新型態商業模式發展與應用","新型態數位發品開發"]},{"n":"綜合企劃部主管","s":1,"p":"規劃公司短中長期經營發展方向，並提出創新改善方案及推動策略，透過組織分工予以執行運作。","h":"持續引領公司經營方向、跨部門整合。","m":[],"b":[]},{"n":"綜合企劃部專案主管","s":1,"p":"輔助部門主管管理各項重大專案規劃與執行進度，以達成部門年度目標。","h":"持續掌握公司業務經營策略跨部門協調溝通配合","m":[],"b":[]},{"n":"營業企劃科主管","s":1,"p":"掌握內外部市場動態、通路運營、法令規範等資訊，研究分析並規劃公司短期經營方向與發展策略，協助公司整體經營目標之達成。","h":"持續掌握公司業務經營策略跨部門協調溝通配合","m":[],"b":[]},{"n":"經營企劃專業人員","s":0,"p":"提出公司通路經營策略並訂定各業務系統年度計劃，並配合未來發展趨勢(社會、政策等)及公司重點策略推動方向，研究可行推動模式，以提經營價值及競爭力。","h":"觀察市場及通路動態，評估影響性並提出因應作法","m":["行銷專案規劃與執行","行銷成本控管","問卷設計"],"b":["產品碳足跡管理","溫室氣體盤查及管理"]},{"n":"營業企劃科行政專員","s":0,"p":"為使圖書室管理、公關事務與企劃工作能順利執行，在科主管及副主管的指導下，處理圖書室及科內相關企劃工作，以提高各項事務的效率。","h":"1.熟悉公司各項行政系統的作業功能與對應權責單位。2.與行政管理作業相關人員(會計、總務等)溝通協調。","m":["文書處理","郵件收發與檔案資料管理","文件或資料輸入建檔處理"],"b":["報表彙整與管理"]},{"n":"行銷企劃科主管","s":1,"p":"結合客群經營推動，指導所屬同仁進行行銷相關專案規劃、策略訂定及落實對業務同仁對重點客群之行銷教育，以提升行銷力道與績效產出，協助公司達成年度目標。","h":"1.行銷工具及教育模式需具備一定市場性以滿足業務同仁行銷需求。2.管理行銷專案並定期監控成效，配合市場反應提出檢討或精進方案。","m":[],"b":[]},{"n":"行銷企劃專業人員","s":0,"p":"加強客群行銷推動及貼近市場需求，訂定客群之行銷策略、推動方案規劃及落實教育，並進行重要業務事項覆核與專業知識傳承","h":"1將行銷推動專案有效傳遞至內部業務同仁或外部一般客戶，並引發關注。2.設計符合業務通路需求及法令規範之客群行銷推動專案與教育行銷文件3.評估行銷推動專案成效並進行優化建議。","m":["行銷專案規劃與執行","品牌知名度推廣","問卷設計"],"b":[]},{"n":"行銷企劃科行政專員","s":0,"p":"為提高各項行政事務處理之效能，協助各項帳務處理、文件資料歸檔，並協調解決商品行銷相關作業。","h":"1.熟悉公司各項行政系統的作業功能與對應權責單位。2.與行政管理作業相關人員(會計、總務等)溝通協調。3.熟悉商品內容。","m":["零用金管理","庶務採購管理與策略規劃","文書處理"],"b":["報表彙整與管理"]},{"n":"策略規劃科主管","s":1,"p":"協助部主管完成部內工作－研議公司中長期發展策略、新事業/新領域研究執行POC及負責公司數位轉型專案。","h":"將抽象的中長期策略規劃與經營研究，轉換為具體可行的階段性成果","m":[],"b":[]},{"n":"策略企劃專業人員","s":0,"p":"協助公司擬定新事業、新市場及公司中長期經營發展策略","h":"1.有效掌握新事業、新市場及保險業長期發展趨勢，協助公司擬定經營發展策略並轉化為公司的具體執行計畫 2.熟悉公司各部門及功能並發現組織內關鍵問題，以顧問角色引導相關部門並協力落地執","m":["數據分析與市場研究","顧客關係管理","行銷專案規劃與執行"],"b":["金融相關法規","保險相關法規"]},{"n":"策略規劃科行政專員","s":0,"p":"協助部內各項行政事務處理，使部門運作效能得以提高","h":"1.檢視例行事務有無簡化可能，使部內人力資源運用效率提升 2.需檢視集團月會資料並比對去年度及前月資料，若有明顯問題須主動提出","m":["文書處理","文件檔案資料處理、轉換及整合工作","報表彙整與管理"],"b":["會議室借用安排","郵件收發與檔案資料管理"]},{"n":"通用職位","s":0,"p":"本職位為因系統操作需求而設置之通用職位","h":"試各職缺安排","m":[],"b":[]}]},{"id":"isd","no":"18","day":"1/15","name":"資訊策略發展部","intro":"規劃公司的資訊化策略與系統架構，統籌系統開發專案的品質與時程。","note":"","must":["EBAF","SAML","FTP","Oracle","IIS","伺服器網站管理維護"],"plus":["EBAF","問題處理時效追蹤掌控能力(問題單、簡覆表)","問題追蹤處理(Bug tracking)","系統架構規劃","Linux"],"pos":[{"n":"資訊策略發展部主管","s":1,"p":"規劃各項資訊化策略及落實各項資訊系統開發計劃之執行，並確保各系統維運符合公司業務目標。","h":"掌握資通訊技術發展趨勢，並協助業務單位擬訂高價值之資訊應用計劃，及協同跨部資訊資源運用，以有效推動各項資訊作業。","m":["EBAF"],"b":[]},{"n":"資訊策略規劃科主管","s":1,"p":"指導協調科內同仁工作項、掌握工作進度，完成資訊策略規劃及行動化等相關系統之規劃、建置與維護，以達成部室目標及協助業務行銷的推動。","h":"研究科技新技術之發展趨勢，適時導入提升公司競爭力","m":[],"b":[]},{"n":"資訊策略規劃科系統專案管理師","s":0,"p":"依據資訊策略規劃及行動化等相關系統議定之需求優先順序，規劃與協調開發專案工作及人力分配，以確保專案品質與時程目標之逹成。","h":"新開發技術研究與協助同仁特殊異常問題處理","m":[],"b":["問題處理時效追蹤掌控能力(問題單、簡覆表)","問題追蹤處理(Bug tracking)"]},{"n":"資訊策略規劃科資深系統管理師","s":0,"p":"依據資訊策略規劃及行動化等相關系統議定之需求優先順序，企劃公司資訊策略的方向及目標。","h":"資訊領域很廣，難以完整的評估","m":[],"b":["EBAF"]},{"n":"資訊架構發展科主管","s":1,"p":"指導協調科內同仁工作項、掌握工作進度，完成資訊架構發展及數據分析等相關系統之規劃、建置與維護。","h":"研究科技新技術之發展趨勢，適時導入以提升公司競爭力","m":[],"b":[]},{"n":"資訊架構發展科技術經理","s":0,"p":"審查及協助各單位系統設計規劃，確認技術選型及資安設計皆符合公司規範","h":"制定符合公司之最佳系統設計之技術選型","m":["系統維護操作","EBAF","系統整合分析"],"b":["Mac╱Macintosh","Mac OS"]},{"n":"資訊架構發展科系統專案管理師","s":0,"p":"依據資訊架構發展及數據分析等相關系統議定之需求優先順序，規劃與協調開發專案工作及人力分配，以確保專案品質與時程目標之逹成。","h":"新開發技術研究與協助同仁特殊異常問題處理","m":["SAML","FTP","Oracle"],"b":["UNIX","Linux"]},{"n":"專案及資訊治理科主管","s":1,"p":"指導協調科內同仁工作項、掌握工作進度，完成系統之規劃、建置與維護，以達成部室目標。","h":"加強同仁專案管理能力，適時導入提升公司競爭力","m":["EBAF"],"b":[]},{"n":"專案及資訊治理科技術經理","s":0,"p":"對資訊部門的法遵作業進行監督、管理、及審查，以利資訊作業符規","h":"排解與各單位在法規上的意見衝突","m":["EBAF"],"b":["法遵之教育訓練及宣導","法遵風險之控管"]},{"n":"專案及資訊治理科專案管理師","s":0,"p":"對各資訊部門的重大工作專案進行專案管理，適時的呈報主管以利主管掌握各項專案之進度","h":"協助同仁特殊異常問題處理","m":[],"b":["系統架構規劃","EBAF"]},{"n":"專案及資訊治理科資訊合作夥伴","s":0,"p":"負責跟公司BU溝通協調資訊需求的項目內容及時程規劃，幫助資訊專案的工作安排及排解與BU的溝通衝突","h":"兼顧系統功能上線時程","m":["系統架構規劃","EBAF"],"b":["RWD 網頁切版","SEO"]},{"n":"資訊行政科主管","s":1,"p":"提升整體資訊部門管理績效並提升資訊人員專業技能，並對上協助經理部室工作，對下指導科同仁工作項目，統籌資訊相關流程、制度與規範。","h":"研究科技新技術之發展趨勢，適時導入提升公司競爭力","m":[],"b":[]},{"n":"資訊行政科系統專案管理師","s":0,"p":"資訊部門內部作業流程與系統開發符合相關規範並持續進行流程改善，督導並執行相關作業控制，以確保作業正確且順利完成。","h":"新開發技術研究與協助同仁特殊異常問題處理","m":[],"b":["問題處理時效追蹤掌控能力(問題單、簡覆表)","問題追蹤處理(Bug tracking)"]},{"n":"資訊行政科資深系統分析師","s":0,"p":"協助規劃資訊部門整體發展方向及制定內部管理制度, 配合公司發展方向，擬訂可行方案協助推動執行。","h":"兼顧系統功能上線時程及新開發技術研究","m":[],"b":["EBAF","系統架構規劃"]},{"n":"資訊行政科系統分析師","s":0,"p":"使資訊內部流程合乎標準、提升整體資訊服務效率並滿足資訊內部流程需求，分析、開發並維護相關應用系統。","h":"兼顧系統功能上線時程","m":["系統整合分析","系統維護操作","EBAF"],"b":["Linux","Cisco"]},{"n":"資訊科技發展科主管","s":1,"p":"為統籌資訊科技應用規劃與評估，對上協助經理部室工作，對下指導科同仁工作項目。並在工作計畫的規範下，監督系統管理作業以及統籌管理任務。","h":"有效運用資源，時間內完成專案目標","m":[],"b":[]},{"n":"資訊科技發展科系統專案管理師","s":0,"p":"為了協助新人培育、代理科主管職務、提升業務推動效率，在科主管指導下，規劃新人培育課程並協助科內業務分派與督導。","h":"培育資訊人才及適時引進合宜的資訊科技","m":["FTP","主流 Cloud Service 操作","HTTP"],"b":["UNIX","Linux"]},{"n":"資訊科技發展科資深系統管理師","s":0,"p":"為了規劃發展系統，增進系統效率，降低維運成本，在各項資訊系統計畫章則的規範下，達成作業需求","h":"將人力及時間有效分配到各項專案，並如期完成任務","m":["Oracle","HTTP","SAML"],"b":["問題處理時效追蹤掌控能力(問題單、簡覆表)","Windows 10"]},{"n":"資訊科技發展科系統管理師","s":0,"p":"為了維護系統穩定性，在各項資訊系統計畫章則的規範下，達成作業需求。","h":"將人力及時間有效分配到各項專案，並如期完成任務","m":["FTP","HTTP","IIS"],"b":["Linux","Windows 10"]}]}];
+const Q=['你們主要負責哪些業務？','一天、一季、一年的工作日常？','工作中最有趣、有成就感的事？','工作最大的挑戰？新人常見的挫折？','加入你們必備的能力或經驗？','哪些特質、能力或經驗會加分？'];
+const KEY='icareer-2027';
+let S={played:{},notes:{}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.played)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=q=>document.querySelector(q);
-const M=$('#m'),SH=$('#sh');
-let stopGame=null;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const stamp=(b,cls)=>`<svg class="stamp ${cls||''}" viewBox="0 0 100 100" style="--r:${(b.no*7)%16-8}deg"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50" y="${b.name.length>3?50:52}" text-anchor="middle" font-size="${b.name.length>3?15:19}" font-weight="700" fill="currentColor" font-family="LXGW WenKai TC,serif">${b.name}</text><text x="50" y="68" text-anchor="middle" font-size="10" fill="currentColor" font-family="LXGW WenKai TC,serif">職涯生活節</text></svg>`;
-const n=()=>Object.keys(S.stamps).length;
-const best=()=>{let r=null;B.forEach(b=>{const s=S.stamps[b.id];if(s&&(!r||s.stars>S.stamps[r.id].stars))r=b});return r};
-const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const RW=[{k:'cake',need:2,name:'大樹雞蛋糕',d:'現烤一份，榕樹葉造型'},{k:'drink',need:4,name:'職系特調',d:'依你最拿手的攤位調配'}];
-
-const face=(x,y)=>`<g transform="translate(${x} ${y})"><circle cx="-9" cy="0" r="3.8" fill="#2b1d12"/><circle cx="9" cy="0" r="3.8" fill="#2b1d12"/><circle cx="-8" cy="-1.4" r="1.3" fill="#fff"/><circle cx="10" cy="-1.4" r="1.3" fill="#fff"/><ellipse cx="-16" cy="7" rx="4.5" ry="2.6" fill="#ee8270" opacity=".75"/><ellipse cx="16" cy="7" rx="4.5" ry="2.6" fill="#ee8270" opacity=".75"/><path d="M-4 6 Q0 10.5 4 6" stroke="#2b1d12" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
-const kern=()=>{let s='';for(let y=18;y<=96;y+=8)for(let x=40;x<=80;x+=8){const dx=(x-60)/26,dy=(y-58)/46;if(dx*dx+dy*dy<.82)s+=`<rect x="${x-3}" y="${y-3}" width="6.5" height="6.5" rx="2.5" fill="#f7d56a" stroke="#d9a72e" stroke-width=".8"/>`}return s};
-const BODY={
- rev:()=>`<line x1="92" y1="16" x2="72" y2="46" stroke="#c9a46a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="108" rx="36" ry="5" fill="#3a291c" opacity=".15"/><circle cx="60" cy="68" r="38" fill="#cf8f4e"/><path d="M60 106 A38 38 0 0 1 22 68 Q40 96 60 98Z" fill="#a8693a" opacity=".6"/><path d="M23 62 Q28 31 60 30 Q92 31 97 62 Q88 52 76 58 Q64 48 52 58 Q40 50 23 62Z" fill="#5e3219"/><path d="M34 46 L43 40 L51 46 L60 38 L69 46 L78 40 L87 47" stroke="#fff6e0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6f9a3c"><circle cx="40" cy="40" r="1.8"/><circle cx="66" cy="34" r="1.8"/><circle cx="82" cy="48" r="1.8"/><circle cx="52" cy="50" r="1.6"/></g><path d="M56 34 q4 -6 8 0 q-4 3 -8 0Z" fill="#f2b6a0"/>${face(60,74)}<circle cx="104" cy="88" r="12" fill="#dff1f7" fill-opacity=".7" stroke="#3a291c" stroke-width="3.5"/><path d="M99 83 q3 -3 7 -2" stroke="#fff" stroke-width="2" fill="none"/><line x1="95" y1="97" x2="86" y2="109" stroke="#3a291c" stroke-width="5" stroke-linecap="round"/>`,
- hr:()=>`<ellipse cx="60" cy="112" rx="30" ry="5" fill="#3a291c" opacity=".15"/><ellipse cx="60" cy="56" rx="27" ry="47" fill="#e9b93c"/>${kern()}<path d="M37 30 L83 22 M37 92 L83 84" stroke="#8a4f22" stroke-width="4" opacity=".5" stroke-linecap="round"/><path d="M60 112 Q32 102 30 64 Q44 92 60 96Z" fill="#7ea35a"/><path d="M60 112 Q88 102 90 64 Q76 92 60 96Z" fill="#5f8a44"/><rect x="44" y="50" width="32" height="20" rx="9" fill="#f7d56a"/>${face(60,58)}`,
- edu:()=>`<line x1="60" y1="14" x2="60" y2="118" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="114" rx="22" ry="4" fill="#3a291c" opacity=".15"/><g fill="#cf3434"><circle cx="60" cy="26" r="11"/><circle cx="60" cy="50" r="14"/><circle cx="60" cy="84" r="22"/></g><g fill="#fff" opacity=".55"><ellipse cx="55" cy="21" rx="3" ry="4"/><ellipse cx="53" cy="44" rx="3.5" ry="5"/><ellipse cx="49" cy="74" rx="5" ry="7"/></g><path d="M40 10 L60 2 L80 10 L60 18Z" fill="#2b1d12"/><path d="M47 13 L47 20 Q60 25 73 20 L73 13" fill="#3a291c"/><line x1="78" y1="10" x2="80" y2="24" stroke="#e2b04a" stroke-width="2"/><circle cx="80" cy="25" r="2.5" fill="#e2b04a"/>${face(60,88)}`,
- plan:()=>`<ellipse cx="60" cy="110" rx="44" ry="5" fill="#3a291c" opacity=".15"/><path d="M16 76 Q60 70 104 76 Q100 106 60 106 Q20 106 16 76Z" fill="#fbf4e4" stroke="#d9c7a6" stroke-width="2"/><path d="M14 72 Q60 60 106 72 L104 80 Q60 70 16 80Z" fill="#7a3f22"/><g fill="#7fb05a"><ellipse cx="22" cy="70" rx="6" ry="3.5" transform="rotate(-20 22 70)"/><ellipse cx="98" cy="70" rx="6" ry="3.5" transform="rotate(20 98 70)"/><ellipse cx="74" cy="66" rx="5" ry="3"/></g><g fill="#e8c27a"><circle cx="40" cy="68" r="1.6"/><circle cx="50" cy="66" r="1.6"/><circle cx="86" cy="67" r="1.6"/></g><path d="M14 72 Q14 30 60 30 Q106 30 106 72 Q60 62 14 72Z" fill="#fffaf0" stroke="#d9c7a6" stroke-width="2"/><path d="M28 44 Q40 36 52 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>${face(60,52)}<line x1="108" y1="62" x2="108" y2="24" stroke="#3a291c" stroke-width="2.5"/><path d="M108 24 L126 30 L108 36Z" fill="#4d7247"/>`,
- tree:()=>`<ellipse cx="60" cy="114" rx="36" ry="5" fill="#3a291c" opacity=".15"/><path d="M50 80 Q48 98 40 112 M56 82 Q56 100 54 114 M64 82 Q64 100 66 114 M70 80 Q72 98 80 112" stroke="#6b4a30" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="46" y="70" width="28" height="18" rx="8" fill="#7a5638"/><g fill="#4f7a48"><circle cx="60" cy="46" r="34"/><circle cx="30" cy="56" r="18"/><circle cx="90" cy="56" r="18"/><circle cx="44" cy="22" r="16"/><circle cx="76" cy="22" r="16"/></g><g fill="#8fb06a"><circle cx="48" cy="30" r="10"/><circle cx="36" cy="50" r="6"/><circle cx="80" cy="34" r="7"/></g><ellipse cx="60" cy="54" rx="22" ry="16" fill="#a9c47f"/>${face(60,52)}<path d="M60 12 q8 -10 14 -4 q-8 2 -14 4Z" fill="#9fc46a"/>`
+const A=$('#app');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let day=(()=>{const d=new Date();return d.getMonth()===0&&d.getDate()===15?'1/15':'1/14'})();
+const hasNote=id=>{const n=S.notes[id];return !!(n&&((n.t&&n.t.trim())||(n.q&&n.q.length)))};
+const noteCount=()=>D.filter(b=>hasNote(b.id)).length;
+const ICON={
+ who:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#D6E6F2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#3F6FA8" stroke-width="3"/><path d="M21 21l6 6" stroke="#3F6FA8" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ hard:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#FBE4C2"/><path d="M8 27l6-10 4 6 3-4 7 8z" fill="#E0663A"/><circle cx="25" cy="11" r="3" fill="#F2B836"/></svg>',
+ skill:'<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#D5E8D2"/><path d="M9 11h8v15H9zM19 11h8v15h-8z" fill="#fff" stroke="#4F9A5B" stroke-width="2"/><path d="M11 15h4M11 19h4M21 15h4M21 19h4" stroke="#4F9A5B" stroke-width="1.6"/></svg>'
 };
-const PAL=[
- {id:'rev',snack:'章魚燒',name:'審查小丸',line:'八隻腳一起翻文件，一個錯字都逃不掉！'},
- {id:'hr',snack:'烤玉米',name:'人資玉米仔',line:'每一顆玉米粒都是不同的人才，排在一起才最香。'},
- {id:'edu',snack:'糖葫蘆',name:'學習串串',line:'一顆一顆往上學，裹上糖衣就不怕難。'},
- {id:'plan',snack:'刈包',name:'企劃包包',line:'各單位的好料我都包得住，還要剛剛好。'},
- {id:'tree',snack:'榕樹精靈',name:'榕榕',line:'每一條氣根，都是一段職涯故事。謝謝你來聽。'}
-];
-const TN=['一般版','閃亮版','金冠版'];
-const tierOf=id=>{if(id==='tree')return n()>=4?Math.min(2,Math.floor(B.reduce((a,b)=>a+(S.stamps[b.id]?S.stamps[b.id].stars:0),0)/5)):0;const s=S.stamps[id];return s?(s.stars>=3?2:s.stars>=2?1:0):0};
-const has=id=>id==='tree'?n()>=4:!!S.stamps[id];
-const spark=(x,y,r)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="#f2c14e"/>`;
-const pal=(id,t)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -24 148 148">${t>=2?'<circle cx="60" cy="62" r="62" fill="#f7dc8a" opacity=".55"/><circle cx="60" cy="62" r="62" fill="none" stroke="#d79b2e" stroke-width="3"/>':''}${BODY[id]()}${t>=1?spark(-2,30,9)+spark(118,6,7)+spark(124,96,8)+spark(4,100,6):''}${t>=2?'<path d="M42 -6 L47 -20 L54 -9 L60 -23 L66 -9 L73 -20 L78 -6Z" fill="#e2b04a" stroke="#8a5a14" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="-13" r="2.5" fill="#cf3434"/>':''}</svg>`;
+const SH='<filter id="ps" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.4" flood-color="#5A4628" flood-opacity=".28"/></filter>';
+const person=(x,y,shirt,hair,long)=>`<g transform="translate(${x} ${y})">
+ ${long?`<path d="M-17 -26 a17 17 0 0 1 34 0 v24 q-17 5 -34 0z" fill="${hair}"/>`:''}
+ <rect x="-14" y="-6" width="28" height="34" rx="9" fill="${shirt}"/>
+ <path d="M-6 -6 L0 8 L6 -6" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="-3.5" y="7" width="7" height="8" rx="1" fill="#fff"/>
+ <circle cx="0" cy="-26" r="15" fill="#F6D2B4"/>
+ <path d="M-15 -28 q2 -18 15 -17 q14 0 15 17 q-6 -9 -15 -9 q-9 0 -15 9z" fill="${hair}"/>
+ <circle cx="-5" cy="-24" r="1.7" fill="#3A2A1F"/><circle cx="5" cy="-24" r="1.7" fill="#3A2A1F"/>
+ <ellipse cx="-9" cy="-19" rx="3" ry="1.8" fill="#F09A8A" opacity=".7"/><ellipse cx="9" cy="-19" rx="3" ry="1.8" fill="#F09A8A" opacity=".7"/>
+ <path d="M-3 -18 q3 3 6 0" stroke="#3A2A1F" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`;
+const legs=(x,y)=>`<rect x="${x-11}" y="${y+26}" width="10" height="20" rx="3" fill="#3F6FA8"/><rect x="${x+1}" y="${y+26}" width="10" height="20" rx="3" fill="#3F6FA8"/>`;
+const sky=`<rect width="400" height="230" fill="url(#sk)"/><g fill="#fff"><ellipse cx="300" cy="34" rx="24" ry="8"/><ellipse cx="314" cy="28" rx="13" ry="8"/><ellipse cx="60" cy="52" rx="20" ry="7"/></g>
+ <path d="M0 140 Q90 108 190 128 T400 118 V230 H0z" fill="#B7CF9F"/><path d="M0 160 Q120 138 240 156 T400 150 V230 H0z" fill="#A3BE88"/><rect y="176" width="400" height="54" fill="#E3D0A4"/>`;
+const defs=(c1,c2,w)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3EA"/><stop offset="1" stop-color="#E7EFDD"/></linearGradient><pattern id="aw" width="${w*2}" height="40" patternUnits="userSpaceOnUse"><rect width="${w}" height="40" fill="${c1}"/><rect x="${w}" width="${w}" height="40" fill="${c2}"/></pattern>${SH}</defs>`;
+const homeScene=`<svg viewBox="0 0 400 230" role="img" aria-label="紙雕風插圖：大榕樹下的廟口市集">${defs('#D9503A','#F6F0E0',12)}${sky}
+<g filter="url(#ps)">
+ <g transform="translate(232 118)"><rect x="8" y="22" width="104" height="36" fill="#C9473A"/><rect x="24" y="32" width="18" height="26" fill="#8E2E26"/><rect x="50" y="32" width="20" height="26" fill="#8E2E26"/><rect x="78" y="32" width="18" height="26" fill="#8E2E26"/><path d="M-6 24 Q60 4 126 24 Q118 12 128 4 Q60 -8 -8 4 Q2 12 -6 24z" fill="#D9503A"/><path d="M14 2 Q60 -14 106 2 L100 -6 Q60 -20 20 -6z" fill="#3E8E50"/><circle cx="60" cy="-14" r="4" fill="#F2B836"/></g>
+ <path d="M70 200 Q80 150 88 120 Q74 104 62 98 L82 96 Q92 104 98 112 Q106 96 120 88 L132 94 Q116 108 112 126 Q114 170 128 200z" fill="#9A6A40"/>
+ <path d="M80 138 Q99 130 118 138 L117 148 Q99 142 82 148z" fill="#D9503A"/><circle cx="99" cy="143" r="6" fill="#F2B836"/>
+ <g stroke="#8A5E3A" stroke-width="1.6" fill="none"><path d="M52 82 Q54 110 50 132"/><path d="M146 84 Q144 112 148 128"/><path d="M40 90 Q42 108 40 118"/><path d="M160 92 Q158 106 160 116"/></g>
+ <g fill="#5E9A4E"><ellipse cx="98" cy="54" rx="70" ry="38"/><ellipse cx="48" cy="72" rx="36" ry="24"/><ellipse cx="150" cy="72" rx="38" ry="24"/></g>
+ <g fill="#7FB45E"><ellipse cx="84" cy="40" rx="34" ry="18"/><ellipse cx="132" cy="54" rx="22" ry="12"/><ellipse cx="44" cy="62" rx="18" ry="10"/></g>
+ <g fill="#4A8540"><ellipse cx="110" cy="82" rx="34" ry="10"/><ellipse cx="60" cy="88" rx="20" ry="7"/></g>
+ <g><line x1="36" y1="92" x2="36" y2="102" stroke="#6B4A30"/><ellipse cx="36" cy="109" rx="6" ry="8" fill="#D9503A"/><line x1="166" y1="94" x2="166" y2="104" stroke="#6B4A30"/><ellipse cx="166" cy="111" rx="6" ry="8" fill="#D9503A"/></g>
+ ${person(150,166,'#3E9A93','#3A2A1F',false)}${legs(150,166)}
+ ${person(200,166,'#F2B836','#3A2A1F',true)}${legs(200,166)}
+ <g transform="translate(296 132)"><rect x="4" y="16" width="5" height="50" fill="#A9784A"/><rect x="83" y="16" width="5" height="50" fill="#A9784A"/><path d="M-4 0 H96 L102 18 H-10z" fill="url(#aw)"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${-4+i*14.5}" cy="18" r="7" fill="${i%2?'#F6F0E0':'#D9503A'}"/>`).join('')}<rect x="-6" y="42" width="104" height="30" rx="3" fill="#B98A5A"/><rect x="-6" y="42" width="104" height="5" fill="#CFA171"/><g fill="#E9B95A"><circle cx="22" cy="37" r="5"/><circle cx="34" cy="37" r="5"/><circle cx="46" cy="37" r="5"/></g></g>
+</g></svg>`;
+const boothScene=b=>`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(b.name)}攤位插圖">${defs('#4F9A5B','#F6F0E0',17)}${sky}
+<g filter="url(#ps)">
+ <rect x="236" y="84" width="7" height="104" fill="#A9784A"/><rect x="361" y="84" width="7" height="104" fill="#A9784A"/>
+ <path d="M226 60 H378 L388 90 H216z" fill="url(#aw)"/>
+ ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${225+i*19.5}" cy="90" r="9.8" fill="${i%2?'#F6F0E0':'#4F9A5B'}"/>`).join('')}
+ ${person(302,150,'#3E9A93','#3A2A1F',false)}
+ <rect x="252" y="130" width="12" height="16" rx="1" fill="#F6F0E0"/><rect x="266" y="132" width="11" height="14" fill="#F2B7A0"/><rect x="336" y="130" width="11" height="16" fill="#CFE3B4"/>
+ <rect x="226" y="144" width="152" height="48" rx="4" fill="#B98A5A"/><rect x="226" y="144" width="152" height="6" fill="#CFA171"/>
+ <rect x="258" y="157" width="88" height="27" rx="5" fill="#F8EEDC"/>
+ <text x="302" y="177" text-anchor="middle" font-family="Huninn,Noto Sans TC,sans-serif" font-size="16" fill="#E0663A">來聊聊</text>
+ ${person(120,160,'#F2B836','#3A2A1F',true)}${legs(120,160)}
+ <g transform="translate(152 78)"><path d="M-16 -16 h32 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-10 l-6 7 l-6 -7 h-10 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6z" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-family="Huninn,sans-serif" font-size="20" fill="#E0663A">?</text></g>
+</g></svg>`;
 
-function render(){
-  $('#cnt').textContent=n();
-  if(LIVE)$('#arlink').hidden=false;
-  $('#pals').innerHTML=PAL.map(p=>{const h=has(p.id);return `<button type="button" class="pal ${h?'':'lock'}" ${h?`data-pal="${p.id}"`:'disabled'} aria-label="${h?p.name:'尚未收集'}">${pal(p.id,h?tierOf(p.id):0)}${h?p.snack:'？？？'}</button>`}).join('');
-  $('#grid').innerHTML=B.map(b=>{const s=S.stamps[b.id];return `<button class="booth" type="button" data-id="${b.id}" style="--c:${b.c}"><span class="no">${b.no}</span><b>${b.name}</b><small>${s?'已蓋章':b.game}</small>${s?stamp(b):''}</button>`}).join('')+
-    MORE.map((m,i)=>`<div class="booth off"><span class="no">${String(i+5).padStart(2,'0')}</span><b>${m}</b><small>內容待提供</small></div>`).join('');
-  $('#rw').innerHTML=RW.map(r=>{const u=S.used[r.k],ok=n()>=r.need;const nm=r.k==='drink'&&ok&&best()?best().tea:r.name;
-    return `<button type="button" class="cp ${u?'used':ok?'ready':''}" data-cp="${r.k}" ${ok?'':'disabled'}><b>${nm}</b><small>${r.k==='drink'&&ok?'職系特調':r.d}</small><span class="tag">${u?'已兌換 '+hhmm(u):ok?'點我兌換':'還差 '+(r.need-n())+' 章'}</span></button>`}).join('');
+function home(){
+  const L=D.filter(b=>b.day===day),nc=noteCount();
+  A.innerHTML=`<div class="scene">${homeScene}</div>
+  <div class="title"><span class="tag">2027 iCareer</span><h1>職涯<em>生活</em>節</h1><p>大樹下，讓故事相遇，讓可能發生</p>
+  <div class="date"><span>1/14（四）・1/15（五）</span><span>13:30–16:30</span><span>仁愛大樓一樓大廳</span></div></div>
+  <div class="band"><div class="how paper"><div><b>玩一玩</b>小遊戲認識單位</div><div><b>聊一聊</b>挑 1–2 題問</div><div><b>蓋個章</b>蓋在探索護照</div></div>
+  <button type="button" class="notebtn paper" data-notes><span><b>我的職涯筆記</b><small>${nc?`已記下 ${nc} 個單位`:'每一攤問到的，都會收在這裡'}</small></span><span class="go">打開 →</span></button></div>
+  <div class="band"><span class="tag">今天的攤位</span>
+  <div class="tabs" role="group" aria-label="選擇日期">${['1/14','1/15'].map(d=>`<button type="button" data-day="${d}" aria-pressed="${d===day}">${d}（${d==='1/14'?'四':'五'}）・${D.filter(b=>b.day===d).length} 個單位</button>`).join('')}</div>
+  <div class="list">${L.map(b=>`<button type="button" class="bt paper" data-go="${b.id}"><span class="ic">${b.no}</span><span><b>${esc(b.name)}</b><small>${esc(b.note||b.intro)}</small></span>${hasNote(b.id)?'<span class="ok">有筆記</span>':S.played[b.id]?'<span class="ok">玩過了</span>':''}</button>`).join('')}</div></div>`;
+  window.scrollTo(0,0);
 }
-function open(html,c){SH.style.setProperty('--c',c||'#b23a2a');SH.innerHTML='<div class="sh-aw"></div><button class="x" type="button" data-act="close" aria-label="關閉">×</button>'+html;M.hidden=false;SH.scrollTop=0}
-function close(){if(stopGame){stopGame();stopGame=null}M.hidden=true;SH.innerHTML='';render()}
 
-function intro(b){
-  open(`<div class="kicker">攤位 ${b.no}・${b.name}</div><h3>${b.game}</h3><p>${b.how}</p><p class="kicker">分數只是暖身，不影響蓋章；玩完再去跟攤位夥伴聊聊。</p>
-  <div class="row"><button class="btn" type="button" data-act="play" data-id="${b.id}">開始 ${b.sec} 秒挑戰</button><button class="btn alt" type="button" data-act="chat" data-id="${b.id}">先聊聊再玩</button></div>`,b.c);
+function cards(b){
+  const own=b.pos.filter(p=>!p.s),pool=own.length>=2?own:b.pos;
+  const others=D.filter(x=>x.id!==b.id).flatMap(x=>x.pos.filter(p=>!p.s));
+  const used=new Set(),C=[];
+  const opts=(ans,key)=>{const o=[ans.n],txt=new Set([ans[key]]);
+    for(const p of sh(pool).concat(sh(others))){if(o.length>=3)break;if(!o.includes(p.n)&&!txt.has(p[key])){o.push(p.n);txt.add(p[key])}}return sh(o)};
+  for(const p of sh(pool.filter(p=>p.p))){if(C.length>=2)break;used.add(p.n);C.push({i:'who',k:'猜猜我是誰',t:p.p,o:opts(p,'p'),a:p.n})}
+  for(const p of sh(pool.filter(p=>p.h&&!used.has(p.n)))){if(C.length>=4)break;used.add(p.n);C.push({i:'hard',k:'這是哪個職位最大的挑戰？',t:p.h,o:opts(p,'h'),a:p.n})}
+  const mp=sh(pool.filter(p=>p.m.length))[0];
+  if(mp){const mine=new Set(b.pos.flatMap(p=>p.m));const ans=mp.m[Math.floor(Math.random()*mp.m.length)];
+    const dis=sh([...new Set(others.flatMap(p=>p.m))].filter(s=>!mine.has(s))).slice(0,2);
+    if(dis.length===2)C.push({i:'skill',k:'這個職位必備哪一項能力？',t:mp.n,o:sh([ans,...dis]),a:ans})}
+  for(const p of sh(pool.filter(p=>p.p&&!used.has(p.n)))){if(C.length>=5)break;used.add(p.n);C.push({i:'who',k:'猜猜我是誰',t:p.p,o:opts(p,'p'),a:p.n})}
+  return C.slice(0,5);
 }
-function timer(sec,cb){const bar=$('#tbar'),lab=$('#tl');const st=performance.now();let id,pen=0;
-  const f=()=>{const left=sec-(performance.now()-st)/1000-pen;bar.style.width=Math.max(0,left/sec*100)+'%';lab.textContent=Math.max(0,Math.ceil(left))+' 秒';if(left<=0){cb();return}id=requestAnimationFrame(f)};
-  id=requestAnimationFrame(f);return{stop:()=>cancelAnimationFrame(id),add:s=>{pen+=s}}}
-function play(b){
-  open(`<div class="gh"><b>${b.game}</b><div class="tb"><i id="tbar"></i></div><span id="tl">${b.sec} 秒</span></div><div id="ga"></div><div class="kicker" id="sc"></div>`,b.c);
-  G[b.type](b,(s,max)=>{stopGame=null;result(b,s,max)});
+
+function shell(b,step,inner){
+  A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${boothScene(b)}</div>
+  <div class="btitle"><small>攤位 ${b.no}・${b.day}</small><h1>${esc(b.name)}</h1></div>
+  <div class="band" style="padding-top:4px"><div class="steps">${['玩一玩','聊一聊','蓋個章'].map((s,i)=>`<span class="${i===step?'on':i<step?'done':''}">${i+1} ${s}</span>`).join('')}</div>${inner}</div>`;
+  window.scrollTo(0,0);
 }
-const G={
- spot(b,end){
-  const F=shuffle([['被保險人','林小榕',0],['出生日期','民國 84 年 2 月 30 日',1,'2 月沒有 30 日'],['身分證字號','A12345678',1,'少一碼，應為 10 碼'],['投保年齡','30 歲',0],['受益人','林大樹（父）',0],['要保人簽名','（空白）',1,'要保人沒有親簽'],['保險金額','100 萬元',0],['職業類別','辦公室行政・第 1 類',0],['填寫日期','2026 年 3 月 1 日',0],['契約生效日','2026 年 2 月 1 日',1,'生效日早於填寫日期'],['聯絡電話','0912-345-678',0]]);
-  let found=0,over=false,T;const ga=$('#ga');
-  ga.innerHTML=`<p class="gq">要保書（虛構範例）：點出 4 個錯誤</p><div class="form">${F.map((r,i)=>`<button type="button" class="fr" data-i="${i}"><span>${r[0]}</span><b>${r[1]}</b><em></em></button>`).join('')}</div>`;
-  const fin=()=>{if(over)return;over=true;T.stop();end(found,4)};
-  ga.onclick=e=>{const el=e.target.closest('.fr');if(!el||over||el.classList.contains('ok'))return;const r=F[+el.dataset.i];
-   if(r[2]){el.classList.add('ok');el.querySelector('em').textContent='✓ '+r[3];found++;$('#sc').textContent='找到 '+found+' / 4';if(found===4)setTimeout(fin,900)}
-   else{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');T.add(3);$('#sc').textContent='這欄沒問題喔，扣 3 秒'}};
-  T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
- },
- match(b,end){
-  const R=['招募專員','薪酬福利專員','員工關係專員','HRBP 人資夥伴'];
-  const C=shuffle([['面談技巧與識人眼光',0],['經營人才社群與校園合作',0],['Excel 與薪資計算',1],['勞健保與勞基法規',1],['傾聽與溝通協調',2],['規劃員工活動與關懷',2],['理解業務單位的需求',3],['組織發展與人力規劃',3]]);
-  let i=0,ok=0,over=false,busy=false,T;const ga=$('#ga');
-  ga.innerHTML=`<p class="gq">這項技能，哪個職位最需要？</p><div class="card" id="cd"></div><div class="opts">${R.map((r,k)=>`<button type="button" class="btn" data-k="${k}">${r}</button>`).join('')}</div>`;
-  const show=()=>{const cd=$('#cd');cd.className='card';cd.innerHTML=`<small>技能卡 ${i+1} / ${C.length}</small>${C[i][0]}`};
-  const fin=()=>{if(over)return;over=true;T.stop();end(ok,C.length)};
-  ga.onclick=e=>{const el=e.target.closest('[data-k]');if(!el||over||busy)return;const cd=$('#cd'),k=+el.dataset.k,a=C[i][1];busy=true;
-   if(k===a){ok++;cd.classList.add('good');cd.innerHTML=`<small>答對了</small>${C[i][0]}`}else{cd.classList.add('bad');cd.innerHTML=`<small>比較需要</small>${R[a]}`}
-   $('#sc').textContent='答對 '+ok;setTimeout(()=>{busy=false;i++;if(i>=C.length)fin();else if(!over)show()},k===a?450:1000)};
-  show();T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
- },
- order(b,end){
-  const RD=[['設計一門新課程',['訪談單位需求','擬定課程大綱','製作教材','開班授課','課後成效評估']],['辦一場內部講座',['確認主題與講師','開放報名','準備場地設備','講座當天','回收問卷']]];
-  let r=0,step=0,ok=0,over=false,T;const ga=$('#ga');
-  const draw=()=>{const [t,s]=RD[r];const pool=shuffle(s.map((x,k)=>[x,k]));
-   ga.innerHTML=`<p class="gq">第 ${r+1} 回合：${t}</p><div class="slots">${s.map((x,k)=>`<div class="slot" id="s${k}"><i>${k+1}</i>？</div>`).join('')}</div><div class="pool">${pool.map(p=>`<button type="button" class="btn" data-k="${p[1]}">${p[0]}</button>`).join('')}</div>`};
-  const fin=()=>{if(over)return;over=true;T.stop();end(ok,10)};
-  ga.onclick=e=>{const el=e.target.closest('[data-k]');if(!el||over)return;const k=+el.dataset.k;
-   if(k===step){const sl=$('#s'+k);sl.classList.add('fill');sl.innerHTML=`<i>${k+1}</i>${el.textContent}`;el.remove();step++;ok++;$('#sc').textContent='排對 '+ok+' / 10';
-    if(step===5){r++;step=0;if(r>=RD.length)setTimeout(fin,500);else setTimeout(()=>{if(!over)draw()},500)}}
-   else{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');T.add(2)}};
-  draw();T=timer(b.sec,fin);stopGame=()=>{over=true;T.stop()};
- },
- catch(b,end){
-  const GD=['市場數據','年度目標','跨部門共識','客戶的聲音','法規更新','經營會議結論'],BD=['臨時改需求','資料缺漏','會議撞期','明天就要'];
-  const ga=$('#ga');ga.innerHTML=`<div class="arena" id="ar"><div class="bk" id="bk">企劃籃</div></div><div class="legend"><span>綠色 +1 好資源</span><span>紅色 −1 壓力點</span></div>`;
-  const ar=$('#ar'),bk=$('#bk');let items=[],score=0,over=false,raf,last=performance.now(),sp=0,bx=ar.clientWidth/2,T;
-  const mv=e=>{const rc=ar.getBoundingClientRect();bx=Math.max(48,Math.min(rc.width-48,e.clientX-rc.left))};
-  ar.onpointerdown=e=>{mv(e);ar.setPointerCapture&&ar.setPointerCapture(e.pointerId)};ar.onpointermove=mv;
-  const spawn=()=>{const g=Math.random()<.62,t=g?GD[Math.floor(Math.random()*GD.length)]:BD[Math.floor(Math.random()*BD.length)];const el=document.createElement('span');el.className='fall'+(g?'':' b');el.textContent=t;ar.appendChild(el);const w=el.offsetWidth,W=ar.clientWidth;items.push({el,g,w,x:w/2+Math.random()*Math.max(1,W-w),y:-30,v:95+Math.random()*70})};
-  const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;sp-=dt;if(sp<=0){spawn();sp=.6+Math.random()*.4}
-   const H=ar.clientHeight;bk.style.transform=`translateX(${bx-48}px)`;
-   items.forEach(it=>{it.y+=it.v*dt;if(it.y+28>=H-42&&it.y<H-14&&Math.abs(it.x-bx)<it.w/2+44){it.done=1;it.el.remove();score=Math.max(0,score+(it.g?1:-1));bk.classList.add(it.g?'hit':'ouch');setTimeout(()=>bk.classList.remove('hit','ouch'),180);$('#sc').textContent='得分 '+score}
-    else if(it.y>H){it.done=1;it.el.remove()}else it.el.style.transform=`translate(${it.x-it.w/2}px,${it.y}px)`});
-   items=items.filter(it=>!it.done);if(!over)raf=requestAnimationFrame(step)};
-  const fin=()=>{if(over)return;over=true;cancelAnimationFrame(raf);T.stop();end(Math.min(score,12),12)};
-  raf=requestAnimationFrame(step);T=timer(b.sec,fin);stopGame=()=>{over=true;cancelAnimationFrame(raf);T.stop()};
- }
-};
-function result(b,s,max){
-  const r=s/max,st=r>=.8?3:r>=.5?2:s>0?1:0;b._st=Math.max(b._st||0,st);
-  const msg=['沒關係，攤位夥伴會告訴你訣竅！','有點樣子了，去問問他們平常怎麼做。','很不錯！你可能有這個職系的天分。','太強了，攤位夥伴可能想挖角你。'][st];
-  const sp=S.stamps[b.id],p=PAL.find(x=>x.id===b.id);let up='';
-  if(sp){const before=tierOf(b.id);if(st>sp.stars){sp.stars=st;save()}const after=tierOf(b.id);
-    up=after>before?`<p>${p.name}升級成<b>${TN[after]}</b>了！</p>${pal(b.id,after).replace('<svg','<svg class="hero"')}`:`<p class="kicker">${p.name}目前是${TN[after]}${after<2?'，拿到 '+(after?3:2)+' 星可以升級':''}。</p>`}
-  else up=`<p class="kicker">蓋章後會收到小夥伴「${p.name}」，${st>=3?'這個分數能拿到金冠版！':st>=2?'這個分數能拿到閃亮版！':'2 星以上會是閃亮版。'}</p>`;
-  open(`<div class="res"><div class="kicker">${b.name}・${b.game}</div><div class="stars" aria-label="${st} 顆星">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h3>${s} / ${max}</h3><p>${msg}</p>${up}</div>
-  <div class="row">${sp?`<button class="btn" type="button" data-act="close">回市集地圖</button>`:`<button class="btn" type="button" data-act="chat" data-id="${b.id}">去找攤位夥伴聊聊</button>`}<button class="btn alt" type="button" data-act="play" data-id="${b.id}">再玩一次</button></div>`,b.c);
+function booth(b){
+  const C=cards(b);
+  shell(b,0,`<div class="panel paper"><span class="tag">認識${esc(b.name.length>8?'這個單位':b.name)}</span><p class="intro">${esc(b.intro)}</p>${b.note?`<p class="note">${esc(b.note)}</p>`:''}</div>
+  <div class="panel paper"><h2>玩一玩：<em>職位猜猜樂</em></h2><p class="note">${C.length} 題，看描述猜猜是哪個職位，猜錯也沒關係。</p>
+  <div class="row"><button class="btn" type="button" data-play>開始玩</button><button class="btn alt" type="button" data-chat>先跳過，直接聊一聊</button></div></div>`);
+  A.querySelector('[data-play]').addEventListener('click',()=>play(b,C));
+}
+function play(b,C){
+  let i=0,ok=0;const marks=C.map(()=>'');
+  shell(b,0,`<div class="panel paper"><div class="dots" id="dots"></div><div id="g"></div></div>`);
+  const g=$('#g');
+  const dots=()=>{$('#dots').innerHTML=C.map((_,k)=>`<i class="${marks[k]||(k===i?'c':'')}"></i>`).join('')};
+  const show=()=>{dots();const c=C[i];g.dataset.done='';g.innerHTML=`<div class="kind">${ICON[c.i]}<span>第 ${i+1} / ${C.length} 題・${c.k}</span></div><div class="clue">${esc(c.t)}</div><div class="opts">${c.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`};
+  g.onclick=e=>{
+    if(e.target.closest('[data-next]')){i++;if(i>=C.length){S.played[b.id]=1;save();result(b,ok,C.length)}else show();return}
+    const el=e.target.closest('.opt');if(!el||g.dataset.done)return;g.dataset.done='1';
+    const c=C[i],right=c.o[+el.dataset.k]===c.a;if(right)ok++;marks[i]=right?'r':'w';
+    g.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(c.o[+x.dataset.k]===c.a)x.classList.add('r');else if(x===el)x.classList.add('w')});
+    const fb=$('#fb');fb.className='fb '+(right?'r':'w');fb.textContent=right?'答對了！':'正確答案是：'+c.a;
+    $('#nx').innerHTML=`<button class="btn" type="button" data-next>${i+1<C.length?'下一題':'看結果'}</button>`;dots()};
+  show();
+}
+function result(b,ok,n){
+  const m=ok===n?'全對！你可能比你想的更懂這個單位。':ok>=n/2?'不錯喔，剩下的直接問攤位夥伴吧。':'沒關係，答案就在攤位夥伴身上。';
+  shell(b,0,`<div class="panel paper res"><span class="tag o">職位猜猜樂</span><div class="big">${ok} / ${n}</div><p>${m}</p><div class="row"><button class="btn" type="button" data-chat>下一步：聊一聊</button><button class="btn alt" type="button" data-replay>再玩一次</button></div></div>`);
 }
 function chat(b){
-  open(`<div class="kicker">攤位 ${b.no}</div><h3>和${b.name}聊聊</h3><span class="flag">以下為假設範例，待單位確認</span>
-  <h4>我們在做什麼</h4><p style="margin:0">${b.does}</p>
-  <h4>有哪些職位</h4><div class="chips">${b.roles.map(x=>`<span>${x}</span>`).join('')}</div>
-  <h4>需要的技能</h4><div class="chips">${b.skills.map(x=>`<span>${x}</span>`).join('')}</div>
-  <h4>工作上比較有壓力的時候</h4><div class="chips">${b.stress.map(x=>`<span>${x}</span>`).join('')}</div>
-  <h4>挑一題問問攤位夥伴</h4><ol class="ask">${b.ask.map(x=>`<li>${x}</li>`).join('')}</ol>
-  <h4>聊完拿暗號蓋章</h4>${S.stamps[b.id]?`<p>這攤已經蓋過章囉。</p><div class="row"><button class="btn sm" type="button" data-act="play" data-id="${b.id}">重玩升級小夥伴</button><button class="btn alt sm" type="button" data-pal="${b.id}">看我的小夥伴</button></div>`:`<form class="code" id="cf"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="攤位暗號" placeholder="0000"><button class="btn" type="submit">蓋章</button></form><div class="msg" id="msg"></div><div class="kicker">試玩暗號：${b.code}（正式版由攤位夥伴口頭告知）</div>`}
-  ${b._st===undefined&&!S.stamps[b.id]?`<div class="row"><button class="btn alt sm" type="button" data-act="play" data-id="${b.id}">還沒玩？先玩 ${b.sec} 秒小遊戲</button></div>`:''}`,b.c);
-  const f=$('#cf');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#code').value.trim();
-   if(v===b.code){S.stamps[b.id]={at:Date.now(),stars:b._st||0};save();stamped(b)}else $('#msg').textContent='暗號不對喔，再問一次攤位夥伴。'};
+  const own=b.pos.filter(p=>!p.s),list=(own.length?own:b.pos).slice(0,12);
+  const n=S.notes[b.id]||{q:[],t:''};
+  shell(b,1,`<div class="panel paper"><h2>有好奇，<em>當面問</em></h2><p class="note">挑 1–2 題，照著問攤位夥伴。</p>
+  <div class="qs">${Q.map((q,i)=>`<button type="button" class="q" aria-pressed="${(n.q||[]).includes(i)}" data-q="${i}"><b>Q${i+1}</b><span>${q}</span></button>`).join('')}</div>
+  <label class="lb" for="nt">我問到的</label>
+  <textarea id="nt" placeholder="把聽到的重點記下來，例如：新人前半年最常卡在……">${esc(n.t||'')}</textarea>
+  <div class="saved" id="sv" aria-live="polite"></div>
+  <details><summary>想多認識這個單位？</summary>
+  ${b.must.length?`<p class="sub" style="margin-top:0">常見的必備能力</p><div class="chips">${b.must.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+  ${b.plus.length?`<p class="sub">常見的加分能力</p><div class="chips p">${b.plus.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+  ${list.length?`<p class="sub">這個單位的職位</p>${list.map(p=>`<div class="pos"><b>${esc(p.n)}</b>${p.p?`<p>${esc(p.p)}</p>`:''}</div>`).join('')}`:''}</details>
+  <div class="row"><button class="btn" type="button" data-stamp>聊完了，去蓋章</button></div></div>`);
+  const keep=()=>{const sel=[...A.querySelectorAll('.q[aria-pressed=true]')].map(q=>+q.dataset.q);S.notes[b.id]={q:sel,t:$('#nt').value,at:Date.now()};save();$('#sv').textContent='已存到「我的職涯筆記」'};
+  A.querySelectorAll('.q').forEach(q=>q.onclick=()=>{const on=q.getAttribute('aria-pressed')==='true';if(!on&&A.querySelectorAll('.q[aria-pressed=true]').length>=2)return;q.setAttribute('aria-pressed',String(!on));keep()});
+  $('#nt').addEventListener('input',keep);
 }
-function stamped(b){
-  const left=B.filter(x=>!S.stamps[x.id]);const k=n();
-  const tip=k>=4?'集滿 4 章！可以去兌換職系特調了。':k>=2&&!S.used.cake?'已經可以兌換大樹雞蛋糕囉。':'再集 '+(k<2?2-k:4-k)+' 章就能兌換點心。';
-  const p=PAL.find(x=>x.id===b.id),t=tierOf(b.id);
-  open(`<div class="res"><div class="mini">${stamp(b)}<div style="text-align:left"><div class="kicker">蓋章成功</div><b>${b.name} 集章完成</b></div></div>
-  <h3 style="margin-top:14px">你收到了${p.snack}夥伴「${p.name}」</h3><span class="tier t${t}">${TN[t]}</span>${pal(b.id,t).replace('<svg','<svg class="hero"')}<p>${p.line}</p><p class="kicker">${tip}${k>=4?' 榕樹精靈也出現在你的收集冊了！':''}</p></div>
-  <div class="row"><button class="btn" type="button" data-act="ar" data-id="${b.id}">AR 合照：拍攤位海報</button>${left.length?`<button class="btn alt" type="button" data-act="intro" data-id="${left[0].id}">下一攤：${left[0].name}</button>`:''}<button class="btn alt" type="button" data-act="close">回市集地圖</button></div>`,b.c);
+function stamp(b){
+  const next=D.filter(x=>x.day===b.day&&x.id!==b.id&&!S.played[x.id]&&!hasNote(x.id))[0];
+  shell(b,2,`<div class="panel paper"><div class="stamp"><div class="seal">${esc(b.name.length>4?b.name.slice(0,4):b.name)}<br>已逛</div><div><h2>帶著<em>探索護照</em>蓋章</h2><p class="note">把護照交給攤位夥伴，說說你剛剛聊到什麼，就能蓋章。</p></div></div>
+  <div class="row">${next?`<button class="btn" type="button" data-go="${next.id}">下一攤：${esc(next.name)}</button>`:''}<button class="btn alt" type="button" data-notes>看我的職涯筆記</button><a class="btn alt" href="#">回全部攤位</a></div></div>`);
 }
-function palView(id){
-  const p=PAL.find(x=>x.id===id),t=tierOf(id),b=byId(id);
-  open(`<div class="res"><div class="kicker">${b?b.name+'・':''}${p.snack}</div><h3>${p.name}</h3><span class="tier t${t}">${TN[t]}</span>${pal(id,t).replace('<svg','<svg class="hero"')}<p>${p.line}</p>
-  <div class="vers">${TN.map((v,i)=>`<div class="${i<=t?'':'no'}">${pal(id,i)}${v}</div>`).join('')}</div>
-  <p class="kicker">${id==='tree'?'4 攤總星數越高，榕榕越稀有。':t<2?'回攤位重玩，拿到更多星就能升級。':'已經是最稀有的版本！'}</p></div>
-  <div class="row"><button class="btn" type="button" data-act="ar" data-id="${id}">AR 合照</button><button class="btn alt" type="button" data-act="close">回市集地圖</button></div>`,b?b.c:'#4d7247');
+function noteText(){
+  const L=D.filter(b=>hasNote(b.id));
+  return ['iCareer 職涯生活節｜我的職涯筆記',''].concat(L.flatMap(b=>{const n=S.notes[b.id];const r=['【'+b.name+'】'];
+    if(n.q&&n.q.length)r.push('我問了：'+n.q.map(i=>'Q'+(i+1)+' '+Q[i]).join('／'));
+    if(n.t&&n.t.trim())r.push(n.t.trim());r.push('');return r})).join('\n');
 }
-function ar(id){
-  const p=PAL.find(x=>x.id===id),t=tierOf(id);
-  open(`<h3>和${p.name}合照</h3><p>對著攤位海報（或任何地方）拍一張照，${p.name}會跳進照片裡。點照片可以換${p.name}的位置。</p>
-  ${LIVE?'<a class="btn" href="ar.html?v=3" style="text-decoration:none;margin:0 10px 10px 0">開啟即時 AR 鏡頭</a>':''}<label class="btn filebtn"><input type="file" id="ph" accept="image/*" capture="environment">開相機拍照</label>
-  <div id="out"></div><p class="kicker">照片只在你的手機裡處理，不會上傳。完成後長按照片即可儲存。</p>
-  <div class="row"><button class="btn alt sm" type="button" data-act="close">回市集地圖</button></div>`,'#4d7247');
-  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pal(id,t));
-  let photo=null,pos={x:.72,y:.78};
-  const draw=()=>{if(!photo)return;if(!im.complete){im.onload=draw;return}const sc=Math.min(1,1280/Math.max(photo.width,photo.height)),W=Math.round(photo.width*sc),H=Math.round(photo.height*sc);
-    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(photo,0,0,W,H);
-    const sz=Math.min(W,H)*.48;x.drawImage(im,pos.x*W-sz/2,pos.y*H-sz/2,sz,sz);
-    x.fillStyle='rgba(251,244,228,.88)';x.fillRect(0,H-Math.max(28,H*.06),W,Math.max(28,H*.06));x.fillStyle='#3a291c';x.font=`700 ${Math.max(14,H*.032)}px "LXGW WenKai TC",sans-serif`;x.textBaseline='middle';x.fillText(`iCareer 職涯生活節・${p.name}（${TN[t]}）`,12,H-Math.max(28,H*.06)/2);
-    let src;try{src=cv.toDataURL('image/jpeg',.88)}catch(e){}
-    const o=$('#out');o.innerHTML='';if(src){const i=new Image();i.className='shot';i.alt=p.name+'合照';i.src=src;i.onclick=e=>{const r=i.getBoundingClientRect();pos={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};draw()};o.appendChild(i)}else{cv.className='shot';o.appendChild(cv)}};
-  $('#ph').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const ph=new Image();ph.onload=()=>{photo=ph;draw()};ph.onerror=()=>{$('#out').innerHTML='<p class="msg">這張照片打不開，換一張試試。</p>'};ph.src=u};
+function notes(){
+  const L=D.filter(b=>hasNote(b.id));
+  A.innerHTML=`<div class="scene"><a class="back" href="#">← 全部攤位</a>${homeScene}</div>
+  <div class="title"><span class="tag o">彙整</span><h1>我的<em>職涯</em>筆記</h1><p>${L.length?`你在 ${L.length} 個單位記下的重點都在這裡。`:'還沒有筆記。到攤位聊完後，在「我問到的」寫下重點，就會出現在這裡。'}</p></div>
+  <div class="band">${L.map(b=>{const n=S.notes[b.id];return `<div class="nb paper"><h3>${esc(b.name)}</h3>${n.q&&n.q.length?`<p class="qq">${n.q.map(i=>'Q'+(i+1)+' '+esc(Q[i])).join('<br>')}</p>`:''}${n.t&&n.t.trim()?`<p>${esc(n.t.trim())}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-edit="${b.id}" style="min-height:44px;font-size:15px">修改</button></div></div>`}).join('')}
+  ${L.length?`<div class="row"><button class="btn" type="button" data-mail>寄到我的信箱</button><button class="btn alt" type="button" data-dl>下載成文字檔</button><button class="btn alt" type="button" data-copy>複製全部筆記</button></div><div class="toast" id="ts" aria-live="polite"></div>`:`<div class="row"><a class="btn" href="#">去逛攤位</a></div>`}</div>`;
+  window.scrollTo(0,0);
 }
-function coupon(k){
-  const r=RW.find(x=>x.k===k),bb=best(),u=S.used[k];
-  const nm=k==='drink'&&bb?bb.tea:r.name,ds=k==='drink'&&bb?bb.taste+'（依你在「'+bb.name+'」的表現調配，名稱為示意）':r.d;
-  open(`<div class="kicker">兌換券</div><h3>${r.name}</h3><div class="ticket"><div class="kicker">iCareer 職涯生活節</div><b>${nm}</b><p style="margin:6px 0 0">${ds}</p><p class="kicker" style="margin:6px 0 0">已集 ${n()} 章</p></div>
-  ${u?`<p style="text-align:center;font-size:20px;color:var(--red)">已於 ${hhmm(u)} 兌換完成</p>`:`<button class="btn hold" id="hold" type="button"><span>工作人員長按 1.5 秒核銷</span></button><p class="kicker">請把手機交給點心攤工作人員操作。</p>`}`,'#d79b2e');
-  const hb=$('#hold');if(!hb)return;let ht;const cancel=()=>{clearTimeout(ht);hb.classList.remove('on')};
-  hb.onpointerdown=()=>{hb.classList.add('on');ht=setTimeout(()=>{S.used[k]=Date.now();save();render();coupon(k)},1500)};
-  hb.onpointerup=cancel;hb.onpointerleave=cancel;hb.onpointercancel=cancel;hb.oncontextmenu=e=>e.preventDefault();
+function route(){
+  const id=location.hash.slice(1);
+  if(id==='notes')return notes();
+  const b=D.find(x=>x.id===id);
+  b?booth(b):home();
 }
-const byId=id=>B.find(b=>b.id===id);
-document.addEventListener('click',e=>{
-  const bt=e.target.closest('.booth[data-id]');if(bt){const b=byId(bt.dataset.id);S.stamps[b.id]?chat(b):intro(b);return}
-  const cp=e.target.closest('[data-cp]');if(cp){coupon(cp.dataset.cp);return}
-  const pl=e.target.closest('[data-pal]');if(pl){palView(pl.dataset.pal);return}
-  const a=e.target.closest('[data-act]');if(!a)return;const b=byId(a.dataset.id);
-  if(a.dataset.act==='close')close();else if(a.dataset.act==='ar')ar(a.dataset.id);else{if(stopGame){stopGame();stopGame=null}({play,chat,intro})[a.dataset.act](b)}
+A.addEventListener('click',e=>{
+  const t=e.target;
+  const g=t.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  if(t.closest('[data-notes]')){location.hash='notes';return}
+  const d=t.closest('[data-day]');if(d){day=d.dataset.day;home();return}
+  const ed=t.closest('[data-edit]');if(ed){location.hash=ed.dataset.edit;setTimeout(()=>{const b=D.find(x=>x.id===ed.dataset.edit);chat(b)},60);return}
+  if(t.closest('[data-mail]')){location.href='mailto:?subject='+encodeURIComponent('iCareer 職涯生活節｜我的職涯筆記')+'&body='+encodeURIComponent(noteText());return}
+  if(t.closest('[data-dl]')){const u=URL.createObjectURL(new Blob(['\ufeff'+noteText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='iCareer職涯筆記.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+  if(t.closest('[data-copy]')){const ts=$('#ts');if(navigator.clipboard)navigator.clipboard.writeText(noteText()).then(()=>{ts.textContent='已複製，可以貼到記事本或 LINE Keep'},()=>{ts.textContent='無法自動複製，請改用下載或寄信'});else ts.textContent='無法自動複製，請改用下載或寄信';return}
+  const b=D.find(x=>x.id===location.hash.slice(1));if(!b)return;
+  if(t.closest('[data-chat]'))chat(b);
+  else if(t.closest('[data-stamp]'))stamp(b);
+  else if(t.closest('[data-replay]'))play(b,cards(b));
 });
-M.addEventListener('click',e=>{if(e.target===M)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
-const rs=$('#reset');let armed=false;
-rs.onclick=()=>{if(!armed){armed=true;rs.textContent='再按一次確認清除';setTimeout(()=>{armed=false;rs.textContent='清除試玩紀錄'},3000);return}S={stamps:{},used:{}};B.forEach(b=>delete b._st);save();armed=false;rs.textContent='已清除';render()};
-const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>S);
-const start=d=>{if(d&&d.stamps)S=d;render()};
-hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+window.addEventListener('hashchange',route);
+route();
 }
 </script>
 </body>
