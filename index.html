@@ -219,7 +219,7 @@ ovs:{type:'scene',title:'海外出差任務',scenes:[
  ['第一次去當地拜訪，你最想先了解？',['當地的保險法規和市場','哪裡好吃','購物中心在哪'],0,'了解法規和市場，才能規劃發展策略（好吃的也可以順便）。']]},
 hr:{type:'mix',title:'人資任務挑戰',how:'第一關：你要幫同仁開一堂課，照順序點出要做的事！',steps:['盤點同仁的學習需求','訂出課程目標','設計內容、邀請講師','開放報名、宣傳課程','課後收回饋、看成效'],scenes:[
  ['第二關：想讓更多年輕人才認識公司，你會選哪個管道宣傳雇主品牌？',['在 IG、LinkedIn 分享同仁的真實工作故事','只在官網貼職缺公告','在路口發傳單'],0,'真實的同仁故事最能打動人，也最適合年輕人常用的平台。'],
- ['第三關：要把績效獎金明細寄給主管，你會怎麼做？',['直接寄到部門群組信箱','檔案加密，密碼另外傳給主管','印出來放在主管桌上'],1,'薪酬和人事資料都是機密，傳送一定要加密，密碼分開給。']]},
+ ['第三關：同仁要徵調到子公司，你得把他的人事資料寄給子公司窗口，你會怎麼做？',['直接附檔寄出，比較快','檔案加密，密碼用另一個管道提供','傳 LINE 給對方'],1,'人事資料屬於機敏資訊，寄給公司外的單位一定要加密，密碼另外提供。']]},
 sales:{type:'scene',title:'業務競賽企劃',scenes:[
  ['要辦一場業務競賽，你最先想的是？',['獎品要多大','這次想推動什麼目標','海報顏色'],1,'先有目標，競賽才會有方向。'],
  ['業務夥伴反映新制度太複雜，你會？',['聽聽他們卡在哪，再調整說明','叫他們多看幾次','直接取消'],0,'制度要讓第一線看得懂、用得上。'],
@@ -431,10 +431,11 @@ async function makeCard(){
     y+=h+28});
   x.fillStyle='#6E6A5E';x.font=F(28);x.fillText('大樹下，讓故事相遇，讓可能發生',P,H-56);
   cv.toBlob(bl=>{const u=URL.createObjectURL(bl);const ov=document.createElement('div');ov.id='ov';ov.className='ov';
-    ov.innerHTML=`<div class="ovin paper"><p class="note" style="margin:0 0 10px">手機可以長按圖片「加入照片」或「下載圖片」。</p><img src="${u}" alt="我的職涯筆記卡"><div class="row"><button class="btn" type="button" id="sv2">儲存圖片</button><button class="btn alt" type="button" data-close>關閉</button></div></div>`;
+    ov.innerHTML=`<div class="ovin paper"><p class="note" style="margin:0 0 10px">${/iP(hone|ad|od)/.test(navigator.userAgent)?'iPhone：按「儲存圖片」後選「儲存影像」，或長按圖片選「加入照片」。':'按「儲存圖片」就會下載，手機會出現在相簿或「下載」資料夾。'}</p><img src="${u}" alt="我的職涯筆記卡"><div class="row"><button class="btn" type="button" id="sv2">儲存圖片</button><button class="btn alt" type="button" data-close>關閉</button></div></div>`;
     A.appendChild(ov);
     $('#sv2').onclick=async()=>{const f=new File([bl],'iCareer職涯筆記.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'我的職涯筆記'});return}catch(e){if(e.name==='AbortError')return}}
+      const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'我的職涯筆記'});return}catch(e){if(e.name==='AbortError')return}}
       const a=document.createElement('a');a.href=u;a.download='iCareer職涯筆記.png';document.body.appendChild(a);a.click();a.remove()}},'image/png');
 }
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
