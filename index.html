@@ -217,10 +217,9 @@ ovs:{type:'scene',title:'海外出差任務',scenes:[
  ['台北早上 9 點，要約越南同事開會，你會？',['先查時差再約','直接打過去','傳訊息說「有空回電」'],0,'越南比台灣慢 1 小時，那邊才 8 點。'],
  ['海外子公司的報告用了不同會計準則，你會？',['直接加總','先換算成同一套標準','退回不看'],1,'標準一致，數字才能比較。'],
  ['第一次去當地拜訪，你最想先了解？',['當地的保險法規和市場','哪裡好吃','購物中心在哪'],0,'了解法規和市場，才能規劃發展策略（好吃的也可以順便）。']]},
-hr:{type:'scene',title:'人資的一天',scenes:[
- ['新人報到第一天，你最先幫他準備？',['一疊厚厚的規章','電腦帳號、座位和一位帶他的學長姐','一張考卷'],1,'先讓新人安心，才能開始學。'],
- ['主管說：「我要找一個很厲害的人。」你會先問？',['要多厲害？','這個職位要做什麼、需要哪些能力','什麼星座？'],1,'先釐清職位需求，才找得到對的人。'],
- ['同仁說想轉換跑道，你會建議？',['先上 iCareer 看看有興趣的職位','直接離職','什麼都別做'],0,'先了解職位需要什麼能力，再規劃學習。']]},
+hr:{type:'mix',title:'人資任務挑戰',how:'第一關：你要幫同仁開一堂課，照順序點出要做的事！',steps:['盤點同仁的學習需求','訂出課程目標','設計內容、邀請講師','開放報名、宣傳課程','課後收回饋、看成效'],scenes:[
+ ['第二關：想讓更多年輕人才認識公司，你會選哪個管道宣傳雇主品牌？',['在 IG、LinkedIn 分享同仁的真實工作故事','只在官網貼職缺公告','在路口發傳單'],0,'真實的同仁故事最能打動人，也最適合年輕人常用的平台。'],
+ ['第三關：要把績效獎金明細寄給主管，你會怎麼做？',['直接寄到部門群組信箱','檔案加密，密碼另外傳給主管','印出來放在主管桌上'],1,'薪酬和人事資料都是機密，傳送一定要加密，密碼分開給。']]},
 sales:{type:'scene',title:'業務競賽企劃',scenes:[
  ['要辦一場業務競賽，你最先想的是？',['獎品要多大','這次想推動什麼目標','海報顏色'],1,'先有目標，競賽才會有方向。'],
  ['業務夥伴反映新制度太複雜，你會？',['聽聽他們卡在哪，再調整說明','叫他們多看幾次','直接取消'],0,'制度要讓第一線看得懂、用得上。'],
@@ -312,8 +311,8 @@ function shell(b,step,inner){
 function booth(b){play(b)}
 function play(b){
   const g=G[b.id];S.played[b.id]=S.played[b.id]||0;
-  shell(b,0,`<div class="panel paper"><span class="tag o">${{judge:'判斷快手',catch:'接接樂',order:'排順序',scene:'情境挑戰'}[g.type]}</span><h2 style="margin-top:8px">${esc(g.title)}</h2><div id="g"></div></div><div class="row"><button class="btn alt" type="button" data-chat>先跳過，直接聊一聊</button></div>`);
-  ({judge,catch:catchGame,order,scene})[g.type](b,g,$('#g'));
+  shell(b,0,`<div class="panel paper"><span class="tag o">${{judge:'判斷快手',catch:'接接樂',order:'排順序',scene:'情境挑戰',mix:'排順序＋情境挑戰'}[g.type]}</span><h2 style="margin-top:8px">${esc(g.title)}</h2><div id="g"></div></div><div class="row"><button class="btn alt" type="button" data-chat>先跳過，直接聊一聊</button></div>`);
+  ({judge,catch:catchGame,order,scene,mix})[g.type](b,g,$('#g'));
 }
 function done(b,host,big,msg){S.played[b.id]=1;save();
   host.innerHTML=`<div class="res"><div class="big">${big}</div><p>${msg}</p><div class="row"><button class="btn" type="button" data-chat>下一步：聊一聊</button><button class="btn alt" type="button" data-replay>再玩一次</button></div></div>`}
@@ -329,7 +328,7 @@ function judge(b,g,host){
     $('#nb').onclick=()=>{host.dataset.lock='';i++;i<C.length?show():done(b,host,`${ok} / ${C.length}`,ok===C.length?'全對！你很有這攤的天分。':'答案背後的眉角，問問攤位夥伴吧！')}})};
   show();
 }
-function scene(b,g,host){
+function scene(b,g,host,cb){
   const C=g.scenes;let i=0,ok=0;
   const show=()=>{const c=C[i];host.innerHTML=`<div class="dots">${C.map((_,k)=>`<i class="${k<i?'r':k===i?'c':''}"></i>`).join('')}</div>
    <div class="case"><small>情境 ${i+1} / ${C.length}</small>${esc(c[0])}</div><div class="opts">${c[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div>`;
@@ -337,18 +336,19 @@ function scene(b,g,host){
     host.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===c[2])x.classList.add('r');else if(x===p)x.classList.add('w')});
     const fb=$('#fb');fb.className='fb '+(right?'r':'w');fb.textContent=(right?'好選擇！':'換個做法看看：')+c[3];
     $('#nx').innerHTML=`<button class="btn" type="button" id="nb">${i+1<C.length?'下一個情境':'看結果'}</button>`;
-    $('#nb').onclick=()=>{host.dataset.lock='';i++;i<C.length?show():done(b,host,`${ok} / ${C.length}`,'真實工作會遇到什麼狀況？去問問攤位夥伴！')}})};
+    $('#nb').onclick=()=>{host.dataset.lock='';i++;i<C.length?show():cb?cb(ok):done(b,host,`${ok} / ${C.length}`,'真實工作會遇到什麼狀況？去問問攤位夥伴！')}})};
   show();
 }
-function order(b,g,host){
+function order(b,g,host,cb){
   let next=0,miss=0;const sl=sh(g.steps.map((s,k)=>[s,k]));
   host.innerHTML=`<p class="note">${esc(g.how)}</p><ol class="slots">${g.steps.map(()=>'<li></li>').join('')}</ol><div class="opts">${sl.map(([s,k])=>`<button type="button" class="opt" data-k="${k}">${esc(s)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p>`;
   const slots=host.querySelectorAll('.slots li');
   host.querySelectorAll('.opt').forEach(p=>p.onclick=()=>{const k=+p.dataset.k,fb=$('#fb');
     if(k===next){slots[next].textContent=g.steps[k];slots[next].className='on';p.disabled=true;p.classList.add('gone');next++;fb.className='fb r';fb.textContent='對！';
-      if(next===g.steps.length){const m=miss===0?'一次就排對，太強了！':`點錯 ${miss} 次，已經很棒了。`;setTimeout(()=>done(b,host,'完成！',m+'實際上每一步要花多久？問問攤位夥伴吧！'),0)}}
+      if(next===g.steps.length){if(cb){setTimeout(()=>cb(miss),400);return}const m=miss===0?'一次就排對，太強了！':`點錯 ${miss} 次，已經很棒了。`;setTimeout(()=>done(b,host,'完成！',m+'實際上每一步要花多久？問問攤位夥伴吧！'),0)}}
     else{miss++;p.classList.add('w');fb.className='fb w';fb.textContent='還不是這一步喔，再想想。';setTimeout(()=>p.classList.remove('w'),600)}});
 }
+function mix(b,g,host){order(b,g,host,miss=>{scene(b,g,host,ok=>done(b,host,'完成！',`排順序${miss?`點錯 ${miss} 次`:'一次就對'}，情境題答對 ${ok} / ${g.scenes.length}。人資的日常還有更多，問問攤位夥伴吧！`))})}
 function catchGame(b,g,host){
   host.innerHTML=`<p class="note">${esc(g.how)}</p><div class="field" id="fd"><div class="hud"><span id="sc">0 分</span><span id="tm">20 秒</span></div><div class="basket" id="bk">🧺</div><div class="cover" id="cv"><button class="btn" type="button" id="go" style="width:auto">開始！</button></div></div><p class="note" style="text-align:center">手指在框內左右滑動，或用鍵盤 ← →</p>`;
   const fd=$('#fd'),bk=$('#bk');let W=fd.clientWidth,H=fd.clientHeight,x=W/2,score=0,items=[],run=false,t0=0,last=0,spawn=0;
